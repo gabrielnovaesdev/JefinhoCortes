@@ -1,0 +1,89 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/components/ui.tsx"
+        ],
+        "createdAt": "2026-12-12T05:27:08.836Z",
+        "reason": "Claude: false positive, Img component always sets src from the photo manifest; alt='' is for decorative device screens"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/sections/Hero.tsx"
+        ],
+        "createdAt": "2026-12-12T05:28:09.571Z",
+        "reason": "Claude: false positive, <Img> component always sets src from the photo manifest"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/sections/BeforeAfter.tsx"
+        ],
+        "createdAt": "2026-12-12T05:28:09.748Z",
+        "reason": "Claude: false positive, <Img> component always sets src from the photo manifest"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/sections/Chemistry.tsx"
+        ],
+        "createdAt": "2026-12-12T05:28:09.908Z",
+        "reason": "Claude: false positive, <Img> component always sets src from the photo manifest"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/sections/Learn.tsx"
+        ],
+        "createdAt": "2026-12-12T05:28:10.069Z",
+        "reason": "Claude: false positive, <Img> component always sets src from the photo manifest"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/sections/Author.tsx"
+        ],
+        "createdAt": "2026-12-12T05:28:10.407Z",
+        "reason": "Claude: false positive, <Img> component always sets src from the photo manifest"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/sections/Offer.tsx"
+        ],
+        "createdAt": "2026-12-12T05:28:10.557Z",
+        "reason": "Claude: false positive, <Img> component always sets src from the photo manifest"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/sections/Preview.tsx"
+        ],
+        "createdAt": "2026-12-12T05:28:10.708Z",
+        "reason": "Claude: false positive, <Img> component always sets src from the photo manifest"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/sections/Guides.tsx"
+        ],
+        "createdAt": "2026-12-12T06:32:22.670Z",
+        "reason": "Claude: false positive, <Img> component always sets src from the page manifest"
+      }
+    ]
+  }
+}

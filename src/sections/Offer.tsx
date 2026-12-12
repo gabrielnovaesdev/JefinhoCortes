@@ -1,0 +1,92 @@
+import { useRef } from 'react'
+import { Glass } from '../components/glass'
+import { Icon, Pill } from '../components/ui'
+import { guides, offer } from '../content'
+import { gsap, MQ, useMotion } from '../lib/motion'
+
+/** Percentage off, from the two prices in content.ts ("99,90" → 99.9). */
+const toNumber = (v: string) => Number(v.replace(/\./g, '').replace(',', '.'))
+const off = offer.priceFrom ? Math.round((1 - toNumber(offer.price) / toNumber(offer.priceFrom)) * 100) : 0
+
+export function Offer() {
+  const root = useRef<HTMLElement>(null)
+
+  useMotion(root, (mm, el) => {
+    const q = gsap.utils.selector(el)
+    mm.add(MQ.motion, () => {
+      gsap.fromTo(q('.offer-wall')[0], { scale: 1.15 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'center center', scrub: true } })
+      gsap.from(q('.offer-card')[0], { y: 90, autoAlpha: 0, duration: 1.3, scrollTrigger: { trigger: q('.offer-card')[0], start: 'top 90%', once: true } })
+      gsap.from(q('.offer-list li'), { x: -16, autoAlpha: 0, stagger: 0.07, duration: 0.8, scrollTrigger: { trigger: q('.offer-card')[0], start: 'top 70%', once: true } })
+      // The old price gets struck through in front of the visitor.
+      gsap.from(q('.price-from-line'), { scaleX: 0, duration: 0.9, ease: 'expo.inOut', delay: 0.5, scrollTrigger: { trigger: q('.offer-card')[0], start: 'top 75%', once: true } })
+    })
+  })
+
+  const [main, ...bonus] = guides
+  const items = [
+    <>
+      <b>{main.title}</b>, guia principal com {main.pages} páginas
+    </>,
+    <>11 receitas com o preço de cada ingrediente</>,
+    <>4 cronogramas capilares de 4 semanas</>,
+    ...bonus.map((g) => (
+      <>
+        <b>{g.title}</b>, {g.kind.toLowerCase()} com {g.pages} páginas
+      </>
+    )),
+    <>Lê no celular, no tablet ou no computador</>,
+  ]
+
+  return (
+    <section className="section offer" id="oferta" ref={root} aria-labelledby="offer-title">
+      <div className="offer-frame">
+        <div className="offer-wall" aria-hidden />
+        <div className="offer-inner">
+          <h2 className="h2" id="offer-title">
+            Leva os três guias juntos.
+          </h2>
+          <Glass tone="dark" material="regular" refraction={36} radius={30} className="offer-card" shadow="0 50px 100px -40px rgb(0 0 0 / 0.85)">
+            <div className="offer-top">
+              {off > 0 && <span className="offer-badge">Preço de lançamento · {off}% off</span>}
+              <span className="offer-name">{offer.product} + 2 bônus</span>
+              {offer.priceFrom && (
+                <p className="price-from">
+                  De{' '}
+                  <span className="price-from-val">
+                    R$ {offer.priceFrom}
+                    <i className="price-from-line" aria-hidden />
+                  </span>{' '}
+                  por
+                </p>
+              )}
+              <p className="price">
+                <small>R$</small>
+                {offer.price}
+              </p>
+              <span className="offer-terms">Pagamento único, sem mensalidade</span>
+            </div>
+            <ul className="offer-list">
+              {items.map((it, k) => (
+                <li key={k}>
+                  <Icon n="check" />
+                  <span>{it}</span>
+                </li>
+              ))}
+            </ul>
+            <Pill href={offer.checkoutUrl} size="lg" cta="oferta" className="offer-cta">
+              Quero os 3 guias por R$&nbsp;{offer.price}
+            </Pill>
+            <div className="offer-safe">
+              <Icon n="shield" />
+              <p>
+                <b>7 dias pra desistir.</b> Não gostou? Pede o reembolso pela plataforma, como garante o Código de Defesa do Consumidor.
+              </p>
+            </div>
+            <p className="offer-fine">Depois da confirmação do pagamento, o acesso chega pela plataforma de compra.</p>
+            {import.meta.env.DEV && offer.checkoutUrl.startsWith('#') && <p className="dev-note">Falta colar a URL do checkout em src/content.ts</p>}
+          </Glass>
+        </div>
+      </div>
+    </section>
+  )
+}

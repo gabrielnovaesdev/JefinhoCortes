@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nevou • Revisão dos cortes</title>
+<style>
+*{box-sizing:border-box}body{background:#0b0d11;color:#f1eee7;font:16px/1.5 system-ui;margin:auto;padding:4vh 4vw;max-width:1650px}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+h1{font:italic clamp(44px,5vw,90px)/1 Georgia;margin:0 0 .3em;letter-spacing:-.05em}
+p,small,figcaption{color:#acb6c6}small,figcaption{font-size:12px;letter-spacing:.1em;text-transform:uppercase}main{display:grid;grid-template-columns:20fr 9fr;gap:1.1vw}
+figure{margin:0}video{display:block;width:100%;background:#08090a;border-radius:14px}figcaption{padding:12px 0}
+button,select{font:inherit;color:#edf1f6;background:#161b21;border:1px solid #373e48;padding:8px 15px;border-radius:24px;cursor:pointer}
+button:hover,button:focus-visible{border-color:#98c6ff}#go{background:#c7e0ff;color:#121822;min-width:140px}
+input{width:100%;margin:18px 0;accent-color:#dda364}output{font-variant-numeric:tabular-nums;color:#e2b17f}footer{margin-top:26px;border-top:1px solid #343a45;padding-top:18px}nav{justify-content:start}
+@media(max-width:720px){main{grid-template-columns:1fr}figure+figure{width:69%;margin:auto}button{font-size:13px;padding:8px}nav{gap:6px}}
+</style>
+<header><h1>Nevou</h1><small>JefinhoDoCorte &nbsp; / &nbsp; 12 s &nbsp; • &nbsp; 24 fps</small><select aria-label="Formato" id="codec"><option>MP4</option><option>WebM</option></select></header>
+<main>
+<figure><video muted loop playsinline preload="auto"></video><figcaption>Desktop &nbsp; 16 × 9</figcaption></figure>
+<figure><video muted loop playsinline preload="auto"></video><figcaption>Mobile &nbsp; 4 × 5</figcaption></figure>
+</main>
+<input type="range" id="slider" min="0" max="287" value="0" aria-label="Quadro">
+<nav><button id="go">Reproduzir</button><button data-n="0">Abertura</button><button data-n="60">Cristais</button><button data-n="171">Contato</button><button data-n="183">Aderência</button><button data-n="241">Revelação</button><button data-n="287">Emenda</button></nav>
+<footer><output id="time">0,000 s</output><small>← → &nbsp; Avançar por quadro &nbsp; • &nbsp; Espaço &nbsp; Reproduzir ou pausar</small></footer>
+<script>
+const clips=[...document.querySelectorAll('video')],btn=document.getElementById('go'),slider=document.getElementById('slider'),sel=document.getElementById('codec')
+let root='../out/v2/',n=0
+function frame(i){
+ n=(i+288)%288
+ slider.value=n
+ document.querySelector('output').textContent=(n/24).toFixed(3).replace('.',',')+' s   /   Quadro '+String(n).padStart(3,'0')
+}
+function pause(){clips.forEach(v=>v.pause());btn.textContent='Reproduzir'}
+function seek(i){pause();frame(i);clips.forEach(v=>v.currentTime=(n+.03)/24)}
+function load(){pause();frame(0);clips.forEach((v,i)=>{let cut=i?'mobile':'desktop';v.poster=root+'hero-poster-'+cut+'.jpg';v.src=root+'hero-'+cut+'.'+sel.value.toLowerCase()})}
+function toggle(){if(!clips[0].paused)return pause();clips.forEach(v=>v.play());btn.textContent='Pausar'}
+function tick(){if(!clips[0].paused)frame(Math.floor(clips[0].currentTime*24));requestAnimationFrame(tick)}
+sel.onchange=load;btn.onclick=toggle;slider.oninput=()=>seek(+slider.value)
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>seek(+b.dataset.n))
+window.onkeydown=e=>{if(e.target===sel)return;if(['ArrowLeft','ArrowRight',' '].includes(e.key)){e.preventDefault();if(e.key===' ')toggle();else seek(n+(e.key==='ArrowLeft'?-1:1))}}
+load();tick()
+</script>
+</html>

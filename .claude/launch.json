@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "mvp",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-I", "-m", "http.server", "3010", "--directory", "C:/Users/Pichau/AppData/Local/Temp/claude/s/243117499706/scratchpad/mvp/ready"],
+      "port": 3010
+    },
+    {
+      "name": "site",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 5173
+    }
+  ]
+}
