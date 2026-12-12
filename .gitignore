@@ -9,3 +9,6 @@ motion/out/
 motion/work/
 motion/v2/work/
 *.mov
+
+.vercel
+.env*

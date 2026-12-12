@@ -1,0 +1,10 @@
+# Only what the build needs goes to Vercel: the video masters and source art stay local.
+node_modules
+dist
+motion
+assets-src
+.impeccable
+.env*
+*.mov
+__pycache__
+*.pyc
