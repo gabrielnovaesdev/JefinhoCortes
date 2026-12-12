@@ -18,6 +18,35 @@ export const MQ = {
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
+// ─── Intro gate ──────────────────────────────────────────────────────────────
+// The liquid-glass logo reveal plays once per visit (not for reduced motion, not on a deep link).
+// Hero entrances wait for it, so the page comes in as the glass lets go.
+const decideIntro = () => {
+  try {
+    return !reduced() && !location.hash && !sessionStorage.getItem('jdc-intro')
+  } catch {
+    return false
+  }
+}
+export const intro = { pending: decideIntro() }
+const introWaiters = new Set<() => void>()
+export function releaseIntro() {
+  intro.pending = false
+  try {
+    sessionStorage.setItem('jdc-intro', '1')
+  } catch {
+    /* private mode */
+  }
+  introWaiters.forEach((f) => f())
+  introWaiters.clear()
+}
+/** Runs `fn` now, or as soon as the intro lets go of the page. */
+export function afterIntro(fn: () => void) {
+  if (!intro.pending) fn()
+  else introWaiters.add(fn)
+  return () => introWaiters.delete(fn)
+}
+
 // ─── Smooth scroll ───────────────────────────────────────────────────────────
 // Lenis drives the native scroll position, so ScrollTrigger, anchors and the glass engine
 // all keep reading window.scrollY. Off for reduced motion and for touch (native momentum wins).
@@ -52,29 +81,62 @@ export function useMotion(scope: RefObject<HTMLElement | null>, build: (mm: gsap
 }
 
 /**
- * Headline entrance: each word rises out of a soft blur, a short stagger, once.
- * The text is visible by default; the tween only runs when motion is allowed.
+ * Mask reveal: each line of a headline slides up out of its own clipping mask, a short stagger, once.
+ * Re-splits on resize (autoSplit) so the lines always match the layout.
  */
-export function wordsUp(el: Element, opts: { delay?: number; scroll?: boolean; stagger?: number; start?: string } = {}) {
+export function linesUp(
+  el: Element,
+  opts: {
+    delay?: number
+    scroll?: boolean
+    stagger?: number
+    start?: string
+  } = {},
+) {
   return SplitText.create(el, {
-    type: 'words',
-    wordsClass: 'w',
+    type: 'lines',
+    mask: 'lines',
+    linesClass: 'ln',
     autoSplit: true,
     onSplit(self) {
-      return gsap.from(self.words, {
-        yPercent: 40,
-        opacity: 0,
-        filter: 'blur(10px)',
-        duration: 1.1,
-        stagger: opts.stagger ?? 0.045,
+      return gsap.from(self.lines, {
+        yPercent: 108,
+        duration: 1.15,
+        stagger: opts.stagger ?? 0.09,
         delay: opts.delay ?? 0,
         ease: 'expo.out',
-        clearProps: 'filter',
-        scrollTrigger: opts.scroll === false ? undefined : { trigger: el, start: opts.start ?? 'top 85%', once: true },
+        scrollTrigger: opts.scroll === false ? undefined : { trigger: el, start: opts.start ?? 'top 88%', once: true },
       })
     },
   })
 }
+
+/**
+ * Crossfade with blur, for content that swaps in place (a new case, a new lesson): the old state is
+ * already gone, the new one resolves out of a short blur. Never pass anything that holds glass:
+ * a filter on a glass ancestor breaks the refraction.
+ */
+export function blurIn(targets: gsap.TweenTarget, opts: { stagger?: number; y?: number } = {}) {
+  return gsap.fromTo(
+    targets,
+    { autoAlpha: 0, filter: 'blur(8px)', y: opts.y ?? 6 },
+    {
+      autoAlpha: 1,
+      filter: 'blur(0px)',
+      y: 0,
+      duration: 0.42,
+      stagger: opts.stagger ?? 0.035,
+      ease: 'power3.out',
+      clearProps: 'filter,transform',
+    },
+  )
+}
+
+/**
+ * Rubber band (iOS): past an edge the motion keeps following the finger, ever more reluctantly.
+ * `over` is how far past the edge, `dim` the size of the track.
+ */
+export const rubber = (over: number, dim: number, c = 0.55) => Math.sign(over) * (1 - 1 / ((Math.abs(over) * c) / dim + 1)) * dim
 
 /** Quiet fade-rise for supporting copy and controls. */
 export function riseIn(targets: gsap.TweenTarget, trigger: Element, opts: { y?: number; stagger?: number; delay?: number; start?: string } = {}) {
@@ -103,8 +165,14 @@ export function useTilt(ref: RefObject<HTMLElement | null>, max = 4) {
   useEffect(() => {
     const el = ref.current
     if (!el || !matchMedia(MQ.fine).matches) return
-    const rx = gsap.quickTo(el, 'rotationX', { duration: 0.8, ease: 'expo.out' })
-    const ry = gsap.quickTo(el, 'rotationY', { duration: 0.8, ease: 'expo.out' })
+    const rx = gsap.quickTo(el, 'rotationX', {
+      duration: 0.8,
+      ease: 'expo.out',
+    })
+    const ry = gsap.quickTo(el, 'rotationY', {
+      duration: 0.8,
+      ease: 'expo.out',
+    })
     gsap.set(el, { transformPerspective: 1100 })
     const move = (e: PointerEvent) => {
       const r = el.getBoundingClientRect()

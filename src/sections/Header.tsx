@@ -112,7 +112,10 @@ export function Header() {
             size={28}
             tone={theme}
             checked={theme === 'dark'}
-            onCheckedChange={(on) => setTheme(on ? 'dark' : 'light')}
+            onCheckedChange={(on) => {
+              const r = document.querySelector('.theme-toggle')?.getBoundingClientRect()
+              setTheme(on ? 'dark' : 'light', r && { x: r.left + r.width / 2, y: r.top + r.height / 2 })
+            }}
             icons={THEME_ICONS}
             label="Modo escuro"
             className="theme-toggle"

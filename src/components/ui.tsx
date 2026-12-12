@@ -1,4 +1,4 @@
-import { type CSSProperties, type ReactNode } from 'react'
+import { type CSSProperties, type MouseEvent, type ReactNode } from 'react'
 import type { Photo } from '../content'
 import { useTheme } from '../lib/theme'
 import { GlassButton } from './glass'
@@ -26,17 +26,7 @@ export type IconName = keyof typeof paths
 
 export function Icon({ n, className, style }: { n: IconName; className?: string; style?: CSSProperties }) {
   return (
-    <svg
-      className={className}
-      style={style}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.8}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-    >
+    <svg className={className} style={style} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <path d={paths[n]} />
     </svg>
   )
@@ -93,7 +83,7 @@ type PillProps = {
   variant?: 'light' | 'dark'
   size?: 'md' | 'lg'
   href?: string
-  onClick?: () => void
+  onClick?: (e: MouseEvent<HTMLElement>) => void
   cta?: string
   icon?: IconName | null
   className?: string
@@ -114,6 +104,14 @@ export function Pill({ children, variant = 'light', size = 'md', href, onClick, 
     </span>
   )
   const cls = `pill pill-${variant} pill-${size} ${className}`
+  // Pulse to confirm: one ring leaves the pill on every press, so the tap reads as received.
+  const press = (e: MouseEvent<HTMLElement>) => {
+    const el = e.currentTarget
+    delete el.dataset.pulse
+    void el.offsetWidth
+    el.dataset.pulse = ''
+    onClick?.(e)
+  }
   return (
     <GlassButton
       asChild
@@ -125,11 +123,25 @@ export function Pill({ children, variant = 'light', size = 'md', href, onClick, 
       className={cls}
     >
       {href ? (
-        <a href={href} data-cta={cta} aria-label={ariaLabel} data-cursor="hide">
+        <a
+          href={href}
+          data-cta={cta}
+          aria-label={ariaLabel}
+          data-cursor="hide"
+          onClick={press}
+          onAnimationEnd={(e) => e.animationName === 'pill-pulse' && delete e.currentTarget.dataset.pulse}
+        >
           {inner}
         </a>
       ) : (
-        <button type="button" onClick={onClick} data-cta={cta} aria-label={ariaLabel} data-cursor="hide">
+        <button
+          type="button"
+          onClick={press}
+          data-cta={cta}
+          aria-label={ariaLabel}
+          data-cursor="hide"
+          onAnimationEnd={(e) => e.animationName === 'pill-pulse' && delete e.currentTarget.dataset.pulse}
+        >
           {inner}
         </button>
       )}

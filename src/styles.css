@@ -65,6 +65,12 @@ html:not(.dark) :is([data-appearance='dark'], .offer, .compare, .closer, .hero-s
   animation-duration: 0.5s;
   animation-timing-function: var(--ease);
 }
+/* Theme switch: the new theme opens as a circle from the toggle (clip-path animated in theme.ts). */
+html[data-vt='circle']::view-transition-old(root),
+html[data-vt='circle']::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
 
 /* ─── Base ───────────────────────────────────────────────────────────────── */
 *,
@@ -1125,7 +1131,8 @@ html:not(.dark) .brand img {
     background-color 0.4s var(--ease),
     box-shadow 0.4s var(--ease),
     translate 0.4s var(--ease),
-    scale 0.2s var(--ease);
+    scale 0.2s var(--ease),
+    opacity 0.45s var(--ease);
 }
 /* The chosen case wears a lit glass edge, like the bar up top. */
 .chem-tab::before {
@@ -2395,20 +2402,15 @@ button.guide-hit {
   color: var(--text);
   overflow: visible;
 }
-.preview[open] {
-  animation: preview-in 0.5s var(--ease) both;
-}
 .preview::backdrop {
-  background: rgb(0 0 0 / 0.55);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
+  /* Stage the focus: the page behind steps back, darker and out of focus. --veil is tweened 0 → 1. */
+  background: rgb(0 0 0 / 0.6);
+  -webkit-backdrop-filter: blur(14px) saturate(0.8);
+  backdrop-filter: blur(14px) saturate(0.8);
+  opacity: var(--veil, 1);
 }
-@keyframes preview-in {
-  from {
-    opacity: 0;
-    translate: 0 24px;
-    scale: 0.97;
-  }
+.preview-pane {
+  transform-origin: 50% 50%;
 }
 .preview-pane {
   padding: clamp(18px, 2.4vw, 28px);
@@ -2460,16 +2462,6 @@ button.guide-hit {
   gap: 12px;
   margin-top: 14px;
   font-size: 14px;
-}
-.swap-in {
-  animation: swap-in 0.45s var(--ease) both;
-}
-@keyframes swap-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-    filter: blur(4px);
-  }
 }
 
 /* ─── Tablet & phone ─────────────────────────────────────────────────────── */
@@ -2722,5 +2714,113 @@ button.guide-hit {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─── Entrance: liquid-glass logo reveal ─────────────────────────────────── */
+html.intro-lock,
+html.intro-lock body {
+  overflow: hidden;
+}
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  clip-path: inset(0% 0% 0% 0% round 0 0 0 0);
+  cursor: pointer;
+}
+.intro-mark {
+  position: absolute !important;
+  inset: 0;
+  background: transparent;
+}
+.intro-word {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + min(256px, 57vmin) * 0.46);
+  translate: -50% 0;
+  margin: 0;
+  overflow: clip;
+  font-family: var(--display);
+  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.intro-word b {
+  font-weight: 700;
+}
+.intro-word .ch {
+  display: inline-block;
+}
+.intro-skip {
+  position: absolute;
+  right: max(18px, var(--gutter));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  min-width: 48px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(127 127 127 / 0.12);
+  color: inherit;
+  font: 500 14px/1 var(--sans);
+  opacity: 0.7;
+  cursor: pointer;
+  transition: opacity 0.3s var(--ease), background-color 0.3s var(--ease);
+}
+.intro-skip:hover,
+.intro-skip:focus-visible {
+  opacity: 1;
+  background: rgb(127 127 127 / 0.2);
+}
+
+/* ─── Headlines: lines rise out of their own masks ───────────────────────── */
+/* A little room under each mask so descenders (g, p, ç) are never clipped. */
+.ln-mask {
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+/* ─── Pulse to confirm: one ring leaves a pill when it is pressed ────────── */
+.pill[data-pulse] {
+  animation: pill-pulse 0.6s var(--ease);
+}
+@keyframes pill-pulse {
+  from {
+    outline: 2px solid rgb(var(--text-rgb) / 0.55);
+    outline-offset: 0;
+  }
+  to {
+    outline: 2px solid rgb(var(--text-rgb) / 0);
+    outline-offset: 12px;
+  }
+}
+
+/* ─── Stage the focus: pointing at one card steps the others back ────────── */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .guide,
+  .receipt {
+    transition: opacity 0.45s var(--ease), scale 0.6s var(--ease);
+  }
+  .wall-item {
+    transition: opacity 0.45s var(--ease);
+  }
+  .guides:has(.guide:hover) .guide:not(:hover),
+  .receipts:has(.receipt:hover) .receipt:not(:hover) {
+    opacity: 0.45;
+    scale: 0.985;
+  }
+  .wall-track:has(.wall-item:hover) .wall-item:not(:hover) {
+    opacity: 0.4;
+  }
+  .chem-tabs:has(.chem-tab:hover) .chem-tab:not(:hover, [aria-selected='true']) {
+    opacity: 0.55;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pill[data-pulse] {
+    animation: none;
   }
 }

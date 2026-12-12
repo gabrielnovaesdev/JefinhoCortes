@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { Icon, Img, Pill } from '../components/ui'
 import { chemistry } from '../content'
-import { gsap, MQ, riseIn, useMotion } from '../lib/motion'
+import { blurIn, gsap, MQ, riseIn, useMotion } from '../lib/motion'
 
 export function Chemistry() {
   const root = useRef<HTMLElement>(null)
@@ -14,7 +14,12 @@ export function Chemistry() {
     const q = gsap.utils.selector(el)
     mm.add(MQ.motion, () => {
       riseIn(q('.chem-tab'), q('.chem-tabs')[0], { stagger: 0.07 })
-      gsap.from(stage.current, { y: 60, autoAlpha: 0, duration: 1.2, scrollTrigger: { trigger: stage.current, start: 'top 88%', once: true } })
+      gsap.from(stage.current, {
+        y: 60,
+        autoAlpha: 0,
+        duration: 1.2,
+        scrollTrigger: { trigger: stage.current, start: 'top 88%', once: true },
+      })
     })
   })
 
@@ -28,8 +33,12 @@ export function Chemistry() {
     const s = stage.current
     if (!s || matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const q = gsap.utils.selector(s)
-    gsap.fromTo(q('.chem-visual img'), { scale: 1.08, filter: 'blur(8px)' }, { scale: 1, filter: 'blur(0px)', duration: 1.1, ease: 'expo.out', clearProps: 'filter' })
-    gsap.from(q('.chem-copy > *, .chem-signs li'), { y: 18, autoAlpha: 0, stagger: 0.05, duration: 0.8 })
+    // Crossfade with blur, inside the 400 ms a tap should answer in. The pill (glass) only fades.
+    gsap.fromTo(q('.chem-visual img'), { scale: 1.05 }, { scale: 1, duration: 0.7, ease: 'expo.out' })
+    blurIn(q('.chem-visual, .chem-copy > :not(.pill), .chem-signs li'), {
+      stagger: 0.025,
+    })
+    gsap.fromTo(q('.chem-copy > .pill'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, delay: 0.12 })
   }, [i])
 
   const onKey = (e: KeyboardEvent) => {
@@ -82,7 +91,15 @@ export function Chemistry() {
             <figure className="chem-visual" key={cur.id}>
               <Img photo={cur.visual} sizes="(max-width: 960px) 92vw, 680px" />
               {cur.marks.map((m, k) => (
-                <span key={k} className={`mark ${m.x > 60 ? 'mark-l' : 'mark-r'}`} style={{ left: `${m.x}%`, top: `${m.y}%`, animationDelay: `${0.35 + k * 0.18}s` }}>
+                <span
+                  key={k}
+                  className={`mark ${m.x > 60 ? 'mark-l' : 'mark-r'}`}
+                  style={{
+                    left: `${m.x}%`,
+                    top: `${m.y}%`,
+                    animationDelay: `${0.35 + k * 0.18}s`,
+                  }}
+                >
                   <i aria-hidden />
                   <em>{m.label}</em>
                 </span>

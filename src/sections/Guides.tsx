@@ -8,7 +8,7 @@ const covers = [pages.sumario, null, pages.tipos]
 // The finishing bonus has no page capture: its cover is a still life of the kit (generated, no people).
 const kit = { src: 'finalizacao-kit', alt: '', w: 1086, h: 1448 }
 
-export function Guides({ onPreview }: { onPreview: () => void }) {
+export function Guides({ onPreview }: { onPreview: (from?: Element | null) => void }) {
   const root = useRef<HTMLElement>(null)
 
   useMotion(root, (mm, el) => {
@@ -21,7 +21,11 @@ export function Guides({ onPreview }: { onPreview: () => void }) {
         stagger: 0.12,
         duration: 1.3,
         ease: 'expo.out',
-        scrollTrigger: { trigger: q('.guides')[0], start: 'top 85%', once: true },
+        scrollTrigger: {
+          trigger: q('.guides')[0],
+          start: 'top 85%',
+          once: true,
+        },
       })
     })
   })
@@ -45,7 +49,7 @@ export function Guides({ onPreview }: { onPreview: () => void }) {
   )
 }
 
-function Guide({ g, cover, onPreview }: { g: (typeof guides)[number]; cover: (typeof covers)[number]; onPreview?: () => void }) {
+function Guide({ g, cover, onPreview }: { g: (typeof guides)[number]; cover: (typeof covers)[number]; onPreview?: (from?: Element | null) => void }) {
   const ref = useRef<HTMLLIElement>(null)
   useTilt(ref, 3.5)
   const body = (
@@ -79,7 +83,7 @@ function Guide({ g, cover, onPreview }: { g: (typeof guides)[number]; cover: (ty
   return (
     <li className="guide" ref={ref}>
       {onPreview ? (
-        <button type="button" className="guide-hit" onClick={onPreview} data-cursor-label="Ver páginas" data-cta="guia-preview">
+        <button type="button" className="guide-hit" onClick={(e) => onPreview(e.currentTarget)} data-cursor-label="Ver páginas" data-cta="guia-preview">
           {body}
         </button>
       ) : (

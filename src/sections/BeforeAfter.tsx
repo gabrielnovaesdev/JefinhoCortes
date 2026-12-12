@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, type KeyboardEvent, type PointerEvent a
 import { Glass } from '../components/glass'
 import { Icon, Img } from '../components/ui'
 import { comparisons, wall } from '../content'
-import { gsap, MQ, riseIn, ScrollTrigger, useMotion } from '../lib/motion'
+import { gsap, MQ, riseIn, rubber, ScrollTrigger, useMotion } from '../lib/motion'
 
 const clamp = (v: number) => Math.min(100, Math.max(0, v))
 type Pair = (typeof comparisons)[number]
@@ -89,10 +89,29 @@ function Compare({ pair }: { pair: Pair }) {
     intro.current = null
   }
 
+  // Rubber band: dragged past either edge, the photo follows the finger a little, ever more
+  // reluctantly, then springs back on release, so the end of the range is felt, not hit.
+  const band = useRef(0)
+  const stretch = (px: number) => {
+    band.current = px
+    if (card.current) card.current.style.translate = px ? `${px}px 0` : ''
+  }
   const fromEvent = (e: { clientX: number }) => {
     const d = drag.current
     if (!d) return
+    const over = e.clientX < d.left ? e.clientX - d.left : e.clientX > d.left + d.width ? e.clientX - d.left - d.width : 0
+    if (matchMedia(MQ.motion).matches) stretch(over ? rubber(over, d.width * 0.08) : 0)
     apply(((e.clientX - d.left) / d.width) * 100)
+  }
+  const springBack = () => {
+    if (!band.current) return
+    const o = { v: band.current }
+    gsap.to(o, {
+      v: 0,
+      duration: 0.7,
+      ease: 'elastic.out(1, 0.7)',
+      onUpdate: () => stretch(o.v),
+    })
   }
 
   const onDown = (e: RPointerEvent<HTMLDivElement>) => {
@@ -143,6 +162,7 @@ function Compare({ pair }: { pair: Pair }) {
     }
     drag.current = null
     delete card.current?.dataset.dragging
+    springBack()
   }
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {

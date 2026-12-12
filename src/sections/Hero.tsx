@@ -1,16 +1,25 @@
 import { useEffect, useRef, useState } from 'react'
 import { Glass } from '../components/glass'
 import { Img, Pill } from '../components/ui'
+import type { SplitText } from '../lib/motion'
 import { guides, offer, pages } from '../content'
-import { gsap, MQ, riseIn, useMotion, wordsUp } from '../lib/motion'
+import { afterIntro, gsap, linesUp, MQ, useMotion } from '../lib/motion'
 
 const totalPages = guides.reduce((n, g) => n + g.pages, 0)
 
 // The hero stage is a cinematic loop ("nevou": snow falls on dark hair and turns it platinum, then the care
 // seals it), made with HyperFrames/Remotion from the site's renders and real client photos. Glass sits on top.
 const film = {
-  desktop: { mp4: '/media/hero-desktop.mp4?v=2', webm: '/media/hero-desktop.webm?v=2', poster: '/media/hero-poster-desktop.jpg?v=2' },
-  mobile: { mp4: '/media/hero-mobile.mp4?v=2', webm: '/media/hero-mobile.webm?v=2', poster: '/media/hero-poster-mobile.jpg?v=2' },
+  desktop: {
+    mp4: '/media/hero-desktop.mp4?v=2',
+    webm: '/media/hero-desktop.webm?v=2',
+    poster: '/media/hero-poster-desktop.jpg?v=2',
+  },
+  mobile: {
+    mp4: '/media/hero-mobile.mp4?v=2',
+    webm: '/media/hero-mobile.webm?v=2',
+    poster: '/media/hero-poster-mobile.jpg?v=2',
+  },
 }
 
 /** Plays only while on screen, never for reduced motion; the phone gets its own portrait cut. */
@@ -42,26 +51,72 @@ function HeroFilm() {
   )
 }
 
-export function Hero({ onPreview }: { onPreview: () => void }) {
+export function Hero({ onPreview }: { onPreview: (from?: Element | null) => void }) {
   const root = useRef<HTMLElement>(null)
   const stage = useRef<HTMLDivElement>(null)
 
   useMotion(root, (mm, el) => {
     const q = gsap.utils.selector(el)
-    mm.add(MQ.motion, () => {
-      const split = wordsUp(q('.display')[0], { scroll: false, delay: 0.15, stagger: 0.06 })
-      riseIn(q('.hero-sub, .hero-actions'), el, { delay: 0.55, stagger: 0.1, start: 'top bottom' })
-      gsap.from(stage.current, { y: 80, autoAlpha: 0, duration: 1.4, delay: 0.35, ease: 'expo.out' })
+    mm.add(MQ.motion, (ctx) => {
+      // Hidden until the intro curtain starts to lift, then everything comes in under it.
+      gsap.set(q('.hero-sub, .hero-actions, .hero-proof'), { autoAlpha: 0 })
+      gsap.set(stage.current, { autoAlpha: 0 })
+      let split: SplitText | null = null
+      const enter = () =>
+        ctx.add(() => {
+          split = linesUp(q('.display')[0], {
+            scroll: false,
+            delay: 0.25,
+            stagger: 0.1,
+          })
+          gsap.fromTo(q('.hero-sub, .hero-actions, .hero-proof'), { y: 22, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9, delay: 0.6, stagger: 0.09 })
+          gsap.fromTo(
+            stage.current,
+            { y: 80, autoAlpha: 0 },
+            {
+              y: 0,
+              autoAlpha: 1,
+              duration: 1.4,
+              delay: 0.45,
+              ease: 'expo.out',
+            },
+          )
+          gsap.from(q('.hero-chip, .hero-pdf'), {
+            y: 30,
+            autoAlpha: 0,
+            stagger: 0.12,
+            duration: 1.1,
+            delay: 1.2,
+          })
+        })
+      const cancel = afterIntro(enter)
       gsap.fromTo(
         stage.current,
         { '--inset': '4.5%', '--r': '32px' },
-        { '--inset': '0%', '--r': '14px', ease: 'none', scrollTrigger: { trigger: stage.current, start: 'top 80%', end: 'top 10%', scrub: true } },
+        {
+          '--inset': '0%',
+          '--r': '14px',
+          ease: 'none',
+          scrollTrigger: {
+            trigger: stage.current,
+            start: 'top 80%',
+            end: 'top 10%',
+            scrub: true,
+          },
+        },
       )
       // The film drifts a little against the scroll, so the glass on top reads as nearer.
-      const st = { trigger: stage.current, start: 'top bottom', end: 'bottom top', scrub: true }
+      const st = {
+        trigger: stage.current,
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: true,
+      }
       gsap.fromTo(q('.hero-backdrop'), { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: st })
-      gsap.from(q('.hero-chip, .hero-pdf'), { y: 30, autoAlpha: 0, stagger: 0.12, duration: 1.1, delay: 1.1 })
-      return () => split.revert()
+      return () => {
+        cancel()
+        split?.revert()
+      }
     })
     // Pointer depth: the further forward a layer sits, the more it travels.
     mm.add(MQ.fine, () => {
@@ -104,7 +159,7 @@ export function Hero({ onPreview }: { onPreview: () => void }) {
           <Pill href="#oferta" size="lg" cta="hero">
             Quero o guia · R$&nbsp;{offer.price}
           </Pill>
-          <Pill variant="dark" size="lg" icon="eye" onClick={onPreview} cta="hero-preview">
+          <Pill variant="dark" size="lg" icon="eye" onClick={(e) => onPreview(e.currentTarget)} cta="hero-preview">
             Ver por dentro
           </Pill>
         </div>
@@ -126,7 +181,7 @@ export function Hero({ onPreview }: { onPreview: () => void }) {
           </Glass>
         </div>
         <div className="hero-float hero-float-b" data-depth="96">
-          <button type="button" className="hero-pdf-hit" onClick={onPreview} aria-label="Ver páginas do guia">
+          <button type="button" className="hero-pdf-hit" onClick={(e) => onPreview(e.currentTarget)} aria-label="Ver páginas do guia">
             <Glass tone="dark" material="regular" radius={20} className="hero-pdf">
               <span className="hero-pdf-page">
                 <Img photo={pages.sumario} page sizes="220px" alt="" />
