@@ -2041,6 +2041,8 @@ button.guide-hit {
 }
 .offer-inner {
   display: grid;
+  /* minmax(0, 1fr): a long line inside the card can never widen the column past the screen. */
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: clamp(36px, 6vh, 56px);
 }
@@ -2240,6 +2242,7 @@ button.guide-hit {
 }
 .faq-a p {
   max-width: 62ch;
+  overflow-wrap: anywhere;
   padding-bottom: 24px;
   color: var(--mute);
   font-size: 16.5px;
@@ -2822,5 +2825,67 @@ html.intro-lock body {
 @media (prefers-reduced-motion: reduce) {
   .pill[data-pulse] {
     animation: none;
+  }
+}
+
+/* ─── Robustness (break-ui) ──────────────────────────────────────────────── */
+/* Long words, prices and links break instead of pushing the layout wider than the screen. */
+body {
+  overflow-wrap: break-word;
+}
+/* Pills grow to two lines rather than overflow: the label wraps, the price stays in one piece.
+   The header button keeps its fixed one-line height. */
+.pill:not(.header-cta) {
+  max-width: 100%;
+  height: auto;
+  min-height: 50px;
+  white-space: normal;
+  text-align: center;
+  padding-block: 10px;
+}
+.pill-lg:not(.header-cta) {
+  min-height: 58px;
+}
+.pill-label {
+  min-width: 0;
+  /* If the label can't fit on one line, the price (and arrow) drop to a second line as one piece. */
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 2px;
+}
+.pill-price {
+  white-space: nowrap;
+}
+.header-cta {
+  white-space: nowrap;
+}
+/* Too few photos for a conveyor: a still row the visitor scrolls by hand, each photo once. */
+.wall-view[data-static] .wall-track {
+  animation: none;
+  width: auto;
+}
+.wall-view[data-static] {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+@media (max-width: 960px) {
+  /* The four hair types fit a 320 px phone without cutting the last one. */
+  .seg-track > button {
+    padding-inline: 10px;
+    font-size: 13.5px;
+  }
+  .offer-card {
+    padding-inline: clamp(18px, 6vw, 32px);
+  }
+}
+@media (max-width: 359px) {
+  /* The smallest phones: the bar keeps the scissors, the switch and the button; the name would be cut. */
+  .brand span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }

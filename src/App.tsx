@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Cursor } from './components/Cursor'
+import { DataToggle } from './components/DataToggle'
 import { Author } from './sections/Author'
 import { BeforeAfter } from './sections/BeforeAfter'
 import { Chemistry } from './sections/Chemistry'
@@ -74,6 +75,7 @@ export function App() {
       <Footer />
       <Dock />
       <Cursor />
+      {import.meta.env.DEV && <DataToggle />}
       {wanted && (
         <Suspense fallback={null}>
           <Preview open={preview} onOpenChange={setPreview} origin={origin} />

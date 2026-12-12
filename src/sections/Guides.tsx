@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { Glass } from '../components/glass'
 import { Icon, Img } from '../components/ui'
-import { guides, pages } from '../content'
+import { guides, pages, pagesLabel } from '../content'
 import { gsap, MQ, useMotion, useTilt } from '../lib/motion'
 
 const covers = [pages.sumario, null, pages.tipos]
@@ -61,7 +61,7 @@ function Guide({ g, cover, onPreview }: { g: (typeof guides)[number]; cover: (ty
           <div className="type-cover" aria-hidden>
             <Img photo={kit} sizes="(max-width: 960px) 92vw, 440px" alt="" />
             <span>Finalizando</span>
-            <span>meu cabelo</span>
+            <span>Meu Cabelo</span>
             <i>Topo · Laterais · Nuca</i>
           </div>
         )}
@@ -69,7 +69,7 @@ function Guide({ g, cover, onPreview }: { g: (typeof guides)[number]; cover: (ty
       <Glass tone="dark" material="regular" radius={20} className="guide-info">
         <h3>{g.title}</h3>
         <span className="guide-kind">
-          {g.kind} · {g.pages} páginas
+          {g.kind} · {pagesLabel(g.pages)}
         </span>
         <p>{g.note}</p>
         {onPreview && (

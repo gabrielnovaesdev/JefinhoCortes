@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { Glass } from '../components/glass'
 import { Icon, Pill } from '../components/ui'
-import { guides, offer } from '../content'
+import { guides, offer, pagesLabel } from '../content'
 import { gsap, MQ, useMotion } from '../lib/motion'
 
 /** Percentage off, from the two prices in content.ts ("99,90" → 99.9). */
@@ -25,13 +25,13 @@ export function Offer() {
   const [main, ...bonus] = guides
   const items = [
     <>
-      <b>{main.title}</b>, guia principal com {main.pages} páginas
+      <b>{main.title}</b>, guia principal com {pagesLabel(main.pages)}
     </>,
     <>11 receitas com o preço de cada ingrediente</>,
     <>4 cronogramas capilares de 4 semanas</>,
     ...bonus.map((g) => (
       <>
-        <b>{g.title}</b>, {g.kind.toLowerCase()} com {g.pages} páginas
+        <b>{g.title}</b>, {g.kind.toLowerCase()} com {pagesLabel(g.pages)}
       </>
     )),
     <>Lê no celular, no tablet ou no computador</>,
@@ -74,7 +74,7 @@ export function Offer() {
               ))}
             </ul>
             <Pill href={offer.checkoutUrl} size="lg" cta="oferta" className="offer-cta">
-              Quero os 3 guias por R$&nbsp;{offer.price}
+              Quero os 3 guias por <span className="pill-price">R$&nbsp;{offer.price}</span>
             </Pill>
             <div className="offer-safe">
               <Icon n="shield" />
@@ -83,6 +83,7 @@ export function Offer() {
               </p>
             </div>
             <p className="offer-fine">Depois da confirmação do pagamento, o acesso chega pela plataforma de compra.</p>
+            {import.meta.env.DEV && offer.priceIsDraft && <p className="dev-note">Preço ilustrativo: confirme o preço e o preço "de" em src/content.ts</p>}
             {import.meta.env.DEV && offer.checkoutUrl.startsWith('#') && <p className="dev-note">Falta colar a URL do checkout em src/content.ts</p>}
           </Glass>
         </div>

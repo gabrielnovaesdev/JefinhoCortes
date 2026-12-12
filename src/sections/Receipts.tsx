@@ -41,7 +41,7 @@ export function Receipts() {
           ))}
         </ol>
         <div className="receipts-foot">
-          <p>Os produtos-base do guia custam de R$ 6 a R$ 10 e rendem várias aplicações.</p>
+          <p>Os produtos-base do guia custam de R$ 6 a R$ 12 e rendem várias aplicações.</p>
           <Pill href="#oferta" cta="receitas">
             Quero as 11 receitas
           </Pill>
@@ -63,14 +63,16 @@ function Receipt({ r, n }: { r: (typeof recipes)[number]; n: number }) {
         </p>
         <h3>{r.name}</h3>
         <p className="receipt-for">Pra: {r.for}</p>
-        <ul className="receipt-items">
-          {r.items.map(([item, price]) => (
-            <li key={item}>
-              <span>{item}</span>
-              <span>R$ {price}</span>
-            </li>
-          ))}
-        </ul>
+        {r.items.length > 0 && (
+          <ul className="receipt-items">
+            {r.items.map(([item, price]) => (
+              <li key={item}>
+                <span>{item}</span>
+                <span>R$ {price}</span>
+              </li>
+            ))}
+          </ul>
+        )}
         <p className="receipt-total">
           <span>Por aplicação</span>
           <strong>{r.perUse}</strong>

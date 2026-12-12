@@ -3,6 +3,8 @@
 //  Tudo que muda sem mexer no layout fica aqui.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { applyMin, applyWorst } from './content.worst'
+
 /** ⚠ Antes de publicar: preço real e URL do checkout (Hotmart, Kiwify, Eduzz…). */
 export const offer = {
   product: 'Ressecado Nunca Mais',
@@ -14,14 +16,17 @@ export const offer = {
    */
   priceFrom: '99,90',
   checkoutUrl: '#oferta',
-  /** Enquanto for true, a página mostra o aviso de preço ilustrativo. */
+  /** Enquanto for true, o servidor de desenvolvimento mostra o aviso de preço ilustrativo no card da oferta. */
   priceIsDraft: true,
 }
 
 export const brand = {
   name: 'JefinhoDoCorte',
-  handle: '@jefinhodocorte',
+  handle: '@jefinhodocortee',
 }
+
+/** "1 página", "12 páginas". */
+export const pagesLabel = (n: number) => `${n} ${n === 1 ? 'página' : 'páginas'}`
 
 export type Photo = { src: string; alt: string; w: number; h: number; pos?: string }
 
@@ -293,7 +298,7 @@ export const faq = [
   },
   {
     q: 'Preciso comprar produto caro?',
-    a: 'Não. Os produtos-base do guia custam entre R$ 6 e R$ 10 no mercado ou na farmácia, e cada receita vem com o preço de cada ingrediente.',
+    a: 'Não. Os produtos-base do guia custam entre R$ 6 e R$ 12 no mercado ou na farmácia, e cada receita vem com o preço de cada ingrediente.',
   },
   {
     q: 'Em quanto tempo eu vejo diferença?',
@@ -340,3 +345,12 @@ export const lessons = [
     text: 'Topo, laterais e nuca têm texturas diferentes na mesma cabeça. Você aprende a acertar cada área e a técnica certa pro seu tipo.',
   },
 ]
+
+// DEV ONLY: ?data=worst / ?data=min swaps in the stress-test content (src/content.worst.ts).
+// The branch is dead code in the production build.
+if (import.meta.env.DEV) {
+  const mode = new URLSearchParams(location.search).get('data')
+  const all = { offer, brand, guides, comparisons, wall, chemistry, hairTypes, routines, recipes, faq, lessons }
+  if (mode === 'worst') applyWorst(all)
+  if (mode === 'min') applyMin(all)
+}

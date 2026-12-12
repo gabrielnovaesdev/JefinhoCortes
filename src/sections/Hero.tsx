@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Glass } from '../components/glass'
 import { Img, Pill } from '../components/ui'
 import type { SplitText } from '../lib/motion'
-import { guides, offer, pages } from '../content'
+import { guides, offer, pages, pagesLabel } from '../content'
 import { afterIntro, gsap, linesUp, MQ, useMotion } from '../lib/motion'
 
 const totalPages = guides.reduce((n, g) => n + g.pages, 0)
@@ -157,7 +157,7 @@ export function Hero({ onPreview }: { onPreview: (from?: Element | null) => void
         </p>
         <div className="hero-actions">
           <Pill href="#oferta" size="lg" cta="hero">
-            Quero o guia · R$&nbsp;{offer.price}
+            Quero o guia <span className="pill-price">· R$&nbsp;{offer.price}</span>
           </Pill>
           <Pill variant="dark" size="lg" icon="eye" onClick={(e) => onPreview(e.currentTarget)} cta="hero-preview">
             Ver por dentro
@@ -187,7 +187,7 @@ export function Hero({ onPreview }: { onPreview: (from?: Element | null) => void
                 <Img photo={pages.sumario} page sizes="220px" alt="" />
               </span>
               <strong>
-                {guides.length} guias · {totalPages} páginas
+                {guides.length} guias · {pagesLabel(totalPages)}
               </strong>
               <span>PDF pra ler no celular</span>
             </Glass>

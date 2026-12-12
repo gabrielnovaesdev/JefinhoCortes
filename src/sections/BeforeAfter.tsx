@@ -4,6 +4,7 @@ import { Icon, Img } from '../components/ui'
 import { comparisons, wall } from '../content'
 import { gsap, MQ, riseIn, rubber, ScrollTrigger, useMotion } from '../lib/motion'
 
+const conveyor = wall.length >= 6
 const clamp = (v: number) => Math.min(100, Math.max(0, v))
 type Pair = (typeof comparisons)[number]
 
@@ -36,10 +37,11 @@ export function BeforeAfter() {
             <p>Nevou e reflexo de clientes reais, direto do Instagram dele.</p>
           </div>
           {/* A conveyor: the list runs twice end to end and slides by exactly one copy, so it never jumps.
-              One copy is always wider than the screen plus a card, so a photo only comes back in after it left. */}
-          <div className="wall-view">
+              It only runs with enough photos (6+) for one copy to be wider than the widest screen plus a card,
+              so a photo only comes back in after it left. With fewer, the row stands still and scrolls by hand. */}
+          <div className="wall-view" data-static={!conveyor || undefined}>
             <div className="wall-track">
-              {[0, 1].map((copy) => (
+              {(conveyor ? [0, 1] : [0]).map((copy) => (
                 <ul key={copy} className="wall-run" aria-hidden={copy === 1 || undefined}>
                   {wall.map((w) => (
                     <li key={w.src} className="wall-item">

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import { Glass, GlassButton } from '../components/glass'
 import { Icon, Img, Pill } from '../components/ui'
-import { pages } from '../content'
+import { guides, pages, pagesLabel } from '../content'
 import { blurIn, gsap, lockScroll, scrollToId } from '../lib/motion'
 
 const list = [
@@ -115,7 +115,7 @@ export function Preview({ open, onOpenChange, origin }: { open: boolean; onOpenC
     >
       <Glass ref={pane} tone="dark" material="regular" refraction={40} radius={28} className="preview-pane" shadow="0 60px 120px -40px rgb(0 0 0 / 0.9)">
         <h2 id="preview-title">Uma espiada no guia</h2>
-        <p id="preview-desc">Páginas reais dos PDFs. O pacote completo tem 32 páginas.</p>
+        <p id="preview-desc">Páginas reais dos PDFs. O pacote completo tem {pagesLabel(guides.reduce((n, g) => n + g.pages, 0))}.</p>
         <div className="preview-page">
           <Img photo={cur.page} page sizes="(max-width: 960px) 94vw, 920px" />
         </div>

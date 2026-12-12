@@ -17,6 +17,12 @@ export function Seg({ label, value, options, onChange }: { label: string; value:
     const place = () => {
       const b = el.querySelector<HTMLElement>('[aria-checked="true"]')
       if (b) setBox({ x: b.offsetLeft, w: b.offsetWidth })
+      // When the options are wider than the phone, the row scrolls: keep the chosen one in view.
+      const sc = el.closest<HTMLElement>('.seg')
+      if (b && sc && sc.scrollWidth > sc.clientWidth) {
+        const left = b.offsetLeft - (sc.clientWidth - b.offsetWidth) / 2
+        sc.scrollTo({ left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+      }
     }
     place()
     const ro = new ResizeObserver(place)
