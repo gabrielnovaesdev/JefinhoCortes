@@ -4,7 +4,8 @@ import { gsap, intro, lockScroll, releaseIntro, SplitText } from '../lib/motion'
 import { useTheme } from '../lib/theme'
 
 // The brand's scissors (public/icon.svg), with a heavier stroke so the glass has more to bend.
-const MARK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -2 46 46" fill="none" stroke="white" stroke-width="3.4" stroke-linecap="round"><circle cx="8" cy="32" r="6"/><circle cx="31" cy="34" r="6"/><path d="M12 27 37 4Q36 9 26 16M27 29 8 3Q8 9 16 17M4 36Q1 40 0 37"/></svg>`
+// The small cut-line flourish under the left ring is left out: at this scale the glass smears it into a blob.
+const MARK = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -2 46 46" fill="none" stroke="white" stroke-width="3.4" stroke-linecap="round"><circle cx="8" cy="32" r="6"/><circle cx="31" cy="34" r="6"/><path d="M12 27 37 4Q36 9 26 16M27 29 8 3Q8 9 16 17"/></svg>`
 
 const look = {
   dark: {
@@ -71,14 +72,11 @@ export function Intro() {
     lockScroll(true)
     const split = word.current ? SplitText.create(word.current, { type: 'chars', charsClass: 'ch' }) : null
     // The name comes up from under the mark as the glass lets go (present ≈ 2.4 s).
-    if (split)
-      gsap.from(split.chars, {
-        yPercent: 110,
-        duration: 1,
-        stagger: 0.028,
-        delay: 2.35,
-        ease: 'expo.out',
-      })
+    // Explicit start and end: the name stays out of sight until its moment, whatever ran before.
+    if (split) {
+      gsap.set(word.current, { autoAlpha: 1 })
+      gsap.fromTo(split.chars, { yPercent: 110 }, { yPercent: 0, duration: 1, stagger: 0.028, delay: 2.35, ease: 'expo.out' })
+    }
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && leave(true)
     addEventListener('keydown', onKey)
     // Safety net: never hold the page longer than this, whatever the GPU does.
@@ -103,7 +101,7 @@ export function Intro() {
         logoScale={0.62}
         finalScale={0.82}
         {...c}
-        tuning={{ startZoom: 2.3 }}
+        tuning={{ startZoom: 1.3 }}
         onEnd={() => setTimeout(() => leave(), 520)}
         onFallback={() => setTimeout(() => leave(), 1400)}
       />

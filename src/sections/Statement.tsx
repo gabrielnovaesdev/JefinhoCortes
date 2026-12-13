@@ -2,7 +2,7 @@ import { useRef } from 'react'
 import { Icon } from '../components/ui'
 import { gsap, MQ, ScrollTrigger, SplitText, useMotion } from '../lib/motion'
 
-const topics = ['Pós-nevou', 'Pós-reflexo', 'Platinado', 'Mechas', 'Cacheado', 'Crespo', 'Ondulado', 'Liso']
+const topics = ['Liso', 'Ondulado', 'Cacheado', 'Crespo', 'Hidratação', 'Nutrição', 'Reconstrução', 'Pós-química']
 
 /**
  * A running band of the cases the guide covers, then the promise in one paragraph
@@ -61,7 +61,7 @@ export function Statement() {
 
       <div className="wrap manifesto">
         <p>
-          O nevou e o reflexo você faz na cadeira. O que decide se o fio fica bonito ou quebra é o que vem depois, em casa: reconstruir, hidratar e nutrir na ordem certa, com creme de mercado e constância.
+          Cabelo ressecado não é falta de produto caro. É cuidado errado pro tipo de fio. O liso quer brilho sem pesar, o ondulado quer definição sem perder a leveza, o cacheado e o crespo pedem água e óleo na medida. Acertou o tipo, acertou o cuidado.
         </p>
       </div>
     </section>

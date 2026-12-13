@@ -140,9 +140,11 @@ export const rubber = (over: number, dim: number, c = 0.55) => Math.sign(over) *
 
 /** Quiet fade-rise for supporting copy and controls. */
 export function riseIn(targets: gsap.TweenTarget, trigger: Element, opts: { y?: number; stagger?: number; delay?: number; start?: string } = {}) {
-  return gsap.from(targets, {
-    y: opts.y ?? 22,
-    autoAlpha: 0,
+  // fromTo, never from: a from-tween takes its end state from whatever the element shows when it is
+  // built, and an element still hidden by an earlier run would then animate from hidden to hidden.
+  return gsap.fromTo(targets, { y: opts.y ?? 22, autoAlpha: 0 }, {
+    y: 0,
+    autoAlpha: 1,
     duration: 0.9,
     stagger: opts.stagger ?? 0.06,
     delay: opts.delay ?? 0,

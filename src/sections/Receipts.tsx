@@ -33,7 +33,7 @@ export function Receipts() {
           <h2 className="h2" id="receipts-title">
             Cabelo de salão, conta de mercado.
           </h2>
-          <p className="sec-sub">Três das 11 receitas do guia, com o preço que ele mesmo calcula. O modo de usar está lá dentro.</p>
+          <p className="sec-sub">Os três segredos de salão do guia, com o preço que ele mesmo calcula. A medida e o modo de usar estão lá dentro, junto com as receitas de cada tipo de fio.</p>
         </header>
         <ol className="receipts">
           {recipes.map((r, k) => (

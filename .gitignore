@@ -12,3 +12,4 @@ motion/v2/work/
 
 .vercel
 .env*
+.reanimate/

@@ -1,12 +1,18 @@
 import { useRef } from 'react'
 import { Glass } from '../components/glass'
 import { Icon, Img } from '../components/ui'
-import { guides, pages, pagesLabel } from '../content'
+import { guides, pagesLabel } from '../content'
 import { gsap, MQ, useMotion, useTilt } from '../lib/motion'
 
-const covers = [pages.sumario, null, pages.tipos]
-// The finishing bonus has no page capture: its cover is a still life of the kit (generated, no people).
-const kit = { src: 'finalizacao-kit', alt: '', w: 1086, h: 1448 }
+// Each guide gets a still life of its own (generated, no people), in one series: dark stone, warm side light.
+// The title is set over the empty top third by the page, not baked into the picture.
+const covers = [
+  { img: { src: 'capa-guia', alt: '', w: 1055, h: 1491, pos: '50% 100%' }, lines: ['Ressecado', 'Nunca Mais'], tag: 'Receitas · Cronograma · Produtos' },
+  { img: { src: 'finalizacao-kit', alt: '', w: 1086, h: 1448 }, lines: ['Finalizando', 'Meu Cabelo'], tag: 'Topo · Laterais · Nuca' },
+  { img: { src: 'capa-tipos', alt: '', w: 1055, h: 1491, pos: '50% 100%' }, lines: ['Descobrindo', 'Meu Tipo'], tag: 'Liso · Ondulado · Cacheado · Crespo' },
+]
+// Real page captures exist for these two: the card opens the page viewer.
+const hasPages = [true, false, true]
 
 export function Guides({ onPreview }: { onPreview: (from?: Element | null) => void }) {
   const root = useRef<HTMLElement>(null)
@@ -14,10 +20,10 @@ export function Guides({ onPreview }: { onPreview: (from?: Element | null) => vo
   useMotion(root, (mm, el) => {
     const q = gsap.utils.selector(el)
     mm.add(MQ.motion, () => {
-      gsap.from(q('.guide'), {
-        y: 110,
-        rotation: (k: number) => [-4, 0, 4][k] ?? 0,
-        autoAlpha: 0,
+      gsap.fromTo(q('.guide'), { y: 110, rotation: (k: number) => [-4, 0, 4][k] ?? 0, autoAlpha: 0 }, {
+        y: 0,
+        rotation: 0,
+        autoAlpha: 1,
         stagger: 0.12,
         duration: 1.3,
         ease: 'expo.out',
@@ -41,7 +47,7 @@ export function Guides({ onPreview }: { onPreview: (from?: Element | null) => vo
         </header>
         <ul className="guides">
           {guides.map((g, k) => (
-            <Guide key={g.title} g={g} cover={covers[k]} onPreview={covers[k] ? onPreview : undefined} />
+            <Guide key={g.title} g={g} cover={covers[k]} onPreview={hasPages[k] ? onPreview : undefined} />
           ))}
         </ul>
       </div>
@@ -54,17 +60,14 @@ function Guide({ g, cover, onPreview }: { g: (typeof guides)[number]; cover: (ty
   useTilt(ref, 3.5)
   const body = (
     <>
-      <div className={cover ? 'guide-cover' : 'guide-cover guide-cover-type'}>
-        {cover ? (
-          <Img photo={cover} page sizes="(max-width: 960px) 92vw, 440px" alt={cover.alt} />
-        ) : (
-          <div className="type-cover" aria-hidden>
-            <Img photo={kit} sizes="(max-width: 960px) 92vw, 440px" alt="" />
-            <span>Finalizando</span>
-            <span>Meu Cabelo</span>
-            <i>Topo · Laterais · Nuca</i>
-          </div>
-        )}
+      <div className="guide-cover guide-cover-type">
+        <div className="type-cover" aria-hidden>
+          <Img photo={cover.img} sizes="(max-width: 960px) 92vw, 440px" alt="" />
+          {cover.lines.map((l) => (
+            <span key={l}>{l}</span>
+          ))}
+          <i>{cover.tag}</i>
+        </div>
       </div>
       <Glass tone="dark" material="regular" radius={20} className="guide-info">
         <h3>{g.title}</h3>

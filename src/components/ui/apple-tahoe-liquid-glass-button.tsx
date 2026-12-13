@@ -271,14 +271,14 @@ function resolveMotion(motion: GlassMotion | undefined): GlassMotion {
 const MATERIALS = {
   clear: {
     light: { shadowLift: 0.18, highlightRolloff: 0 },
-    dark: { shadowLift: 0.15, highlightRolloff: 0.2 },
+    dark: { shadowLift: 0.25, highlightRolloff: 0.2 },
   },
   regular: {
-    // Tuned down from the reference (7.33 / 23 / 21.8): same construction,
-    // less milk — content stays readable through the frost.
-    blur: 4.5,
-    light: { fillSigma: 15, fillOpacity: 0.34, tone: [0.36, 0.67, -0.1113, 1.1031] as const },
-    dark: { fillSigma: 14, fillOpacity: 0.65, tone: [0.105, 0.83, -0.2091, 1.0648] as const },
+    // Matched to iOS 26 (camera mode pill, Music tab bar): the backdrop stays
+    // legible, softened — a sharp edge spreads ≈ 5 pt (10–90 %) through it.
+    blur: 1.6,
+    light: { fillSigma: 4, fillOpacity: 0.34, tone: [0.349, 0.67, -0.1113, 1.1031] as const },
+    dark: { fillSigma: 4, fillOpacity: 0.65, tone: [0.105, 0.83, -0.2091, 1.0648] as const },
   },
 } as const;
 
@@ -309,7 +309,7 @@ function toneTable(material: GlassMaterial, appearance: GlassAppearance, nested:
       const tone = v + spec.shadowLift * (1 - v) ** 3 - spec.highlightRolloff * v ** 3;
       const tinted = dark ? 0.38 * v + 0.2 : 0.78 * v + 0.26;
       const tintWeight = dark ? 0.14 : 0.06;
-      const layerLight = dark && nested ? 0.08 * (1 - v) : 0;
+      const layerLight = nested ? (dark ? 0.08 : 0.14) * (1 - v) : 0;
       return Math.max(0, Math.min(1, (1 - tintWeight) * tone + tintWeight * tinted + layerLight));
     });
   }
@@ -584,11 +584,31 @@ interface MapCanvases {
 }
 
 const pixelScale = (w: number, h: number) =>
-  w * h > 250_000 ? 0.5 : Math.min(Math.max(window.devicePixelRatio || 1, 1), 2);
+  w * h > 250_000 ? 0.5 : Math.min(Math.max(window.devicePixelRatio || 1, 1), w * h > 60_000 ? 2 : 3);
+
+// --------------------------------------------------------------------------
+// Rim light, measured on iOS 26 (Apple's "Introducing Liquid Glass" film, 4K,
+// the camera mode pill over flat grey; see .reanimate/ios-glass/spec.md):
+//   - one device pixel wide, white;
+//   - strength by the edge normal: light from the top left, a weaker catch
+//     on the opposite corner. Measured at 3 px/pt (the phone's own density):
+//     peak alpha ≈ .40–.47 top-left, .39 top, .29 top-right, .39 bottom-right;
+//   - inside it the edge brightens +6, +4 device px, then flat;
+//   - no dark outline outside the shape.
+// --------------------------------------------------------------------------
+
+const KEY_LIGHT = [-0.8, -0.6] as const; // towards the top left (y down)
+const FILL_LIGHT = [0.8, 0.6] as const; // the opposite catch
+
+function rimStrength(nx: number, ny: number): number {
+  const key = Math.max(0, nx * KEY_LIGHT[0] + ny * KEY_LIGHT[1]);
+  const fill = Math.max(0, nx * FILL_LIGHT[0] + ny * FILL_LIGHT[1]);
+  return 0.27 + 0.3 * key ** 4 + 0.1 * fill ** 4;
+}
 
 /** Render both planes at exact size. The expensive per-pixel pass. */
 function renderCanvases(
-  w: number, h: number, radius: number, bezel: number, dark: boolean, tint?: [number, number, number]
+  w: number, h: number, radius: number, bezel: number, dark: boolean, tint?: [number, number, number], nested = false
 ): MapCanvases {
   try {
     const outline = squircleOutline(w, h, radius);
@@ -626,7 +646,8 @@ function renderCanvases(
       const width = isField ? mw : omw, height = isField ? mh : omh;
       const img = isField ? fimg : oimg;
       const data = img.data;
-      const aa = 1;
+      // Anti-alias over one device pixel, so the edge is as crisp as the screen allows.
+      const aa = 1 / scale;
       for (let j = 0; j < height; j++) {
         const py = (j + 0.5) / scale - ch / 2;
         for (let i = 0; i < width; i++) {
@@ -655,22 +676,17 @@ function renderCanvases(
             const qx = Math.abs(px) - (hw - p), qy = Math.abs(py) - (hh - p);
             if (Math.max(qx, qy) - p > pad + 6) continue;
             const coverage = sat(0.5 - d / aa);
-            const directional = pow(sat((Math.abs(ny) - COS_SPREAD) / (1 - COS_SPREAD)), 1.25);
-            const diffuseDir = pow(sat((Math.abs(ny) - COS_DIFFUSE) / (1 - COS_DIFFUSE)), 1.25);
-            const stroke = sat((d + 0.9) / aa + 0.5) * sat(0.5 - d / aa);
-            let specular = directional * stroke;
-            specular = specular / (1 + 0.5 * (1 - specular));
-            const diffuse = diffuseDir * 0.18 * pow(1 - sat(-d / 4.5), 2) * coverage;
-            const highlight = sat(specular * (dark ? 0.82 : 1) + diffuse * (dark ? 0.4 : 1));
-            const adjusted = d - 0.5;
-            const falloff = 1 - sat(-adjusted / 0.5);
-            const ramp = (falloff > 0 ? 1 : 0) * 0.25 + falloff * 0.75;
-            const outlineBand =
-              ramp * sat((adjusted + 0.5) / aa + 0.5) * sat(-adjusted / aa + 0.5);
-            const wx = sat((nx - COS_SIDE) / (1 - COS_SIDE)) * outlineBand;
-            const wy = sat((-nx - COS_SIDE) / (1 - COS_SIDE)) * outlineBand;
-            const shade =
-              (wx / (1 + 0.4 * (1 - wx)) + wy / (1 + 0.4 * (1 - wy))) * (dark ? 0.6 : 0.48);
+            // Rim: one device pixel just inside the outline (d in CSS px, < 0 inside).
+            // Nested glass (the selected segment) and glass on dark ground (the lock-screen card over
+            // dark green, film 2:04) carry a brighter rim, two device pixels wide.
+            const px1 = (nested || dark ? 1.7 : 1) / scale;
+            const rim = sat((d + px1) / px1 + 0.5) * coverage;
+            const strength = Math.min(1, rimStrength(nx, ny) * (dark ? 1.35 : 1) * (nested ? 1.45 : 1));
+            // The lens darkens its outermost pixels a little (the bend and blur reach the backdrop
+            // just outside); the glow is sized so the net edge reads like iOS: +6, +4, then flat.
+            const glow = (nested ? 0.6 : 0.55) * strength * Math.exp(Math.min(0, d + px1) / 0.85) * coverage;
+            const highlight = sat(strength * rim + glow * (1 - rim));
+            const shade = 0;
             const alpha = highlight + shade * (1 - highlight);
             if (alpha <= 0.002) continue;
             if (tint) {
@@ -778,6 +794,8 @@ interface PlaneOptions {
   bezel: number;
   dark: boolean;
   tint?: [number, number, number];
+  /** Glass inside another glass (a selected segment): brighter, wider rim. */
+  nested?: boolean;
 }
 
 function fieldURL(w: number, h: number, radius: number, o: PlaneOptions): string {
@@ -786,26 +804,26 @@ function fieldURL(w: number, h: number, radius: number, o: PlaneOptions): string
       const baked = capsuleBake(h, radius, o);
       if (baked.field) return slicedURLs(baked, w, h).field;
     }
-    return renderCanvases(w, h, radius, o.bezel, o.dark, o.tint).field?.toDataURL("image/png") ?? "";
+    return renderCanvases(w, h, radius, o.bezel, o.dark, o.tint, o.nested).field?.toDataURL("image/png") ?? "";
   });
 }
 
 function overlayURL(w: number, h: number, radius: number, o: PlaneOptions): string {
-  return remember(overlayCache, `${w}x${h}r${radius}${o.dark ? "d" : "l"}${o.tint ?? ""}`, () => {
+  return remember(overlayCache, `${w}x${h}r${radius}${o.dark ? "d" : "l"}${o.tint ?? ""}${o.nested ? "n" : ""}`, () => {
     if (capsuleShape(w, h, radius)) {
       const baked = capsuleBake(h, radius, o);
       if (baked.overlay) return slicedURLs(baked, w, h).overlay;
     }
-    return renderCanvases(w, h, radius, o.bezel, o.dark, o.tint).overlay?.toDataURL("image/png") ?? "";
+    return renderCanvases(w, h, radius, o.bezel, o.dark, o.tint, o.nested).overlay?.toDataURL("image/png") ?? "";
   });
 }
 
 function capsuleBake(h: number, radius: number, o: PlaneOptions): MapCanvases {
-  const key = `bake|h${h}|r${radius}|${o.dark ? "d" : "l"}|${o.tint ?? ""}`;
+  const key = `bake|h${h}|r${radius}|${o.dark ? "d" : "l"}|${o.tint ?? ""}|${o.nested ? "n" : ""}`;
   let baked = bakeCache.get(key);
   if (!baked) {
     // Overlay tint/dark matter, field only geometry; bake once with both.
-    baked = renderCanvases(h * 3, h, radius, o.bezel, o.dark, o.tint);
+    baked = renderCanvases(h * 3, h, radius, o.bezel, o.dark, o.tint, o.nested);
     if (bakeCache.size > 16) bakeCache.delete(bakeCache.keys().next().value!);
     bakeCache.set(key, baked);
   }
@@ -854,9 +872,16 @@ function acquireFilter(id: string, markup: string): void {
 function releaseFilter(id: string): void {
   const entry = filterRefs.get(id);
   if (!entry) return;
+  // Keep the <filter> a moment after its last user lets go: on a theme switch the old id is
+  // released before the glass re-renders with the new one, and a backdrop-filter pointing at a
+  // missing filter paints nothing for those frames (the glass blinked out).
   if (--entry.count <= 0) {
-    entry.el.remove();
-    filterRefs.delete(id);
+    setTimeout(() => {
+      if (entry.count <= 0 && filterRefs.get(id) === entry) {
+        entry.el.remove();
+        filterRefs.delete(id);
+      }
+    }, 1000);
   }
 }
 
@@ -1222,7 +1247,7 @@ function useLiquidGlass(options: LiquidGlassOptions, rootRef: React.RefObject<HT
 
     const build = (w: number, h: number, radius: number) => {
       const bz = Math.round(bezel ?? Math.min(32, Math.min(w, h) / 2));
-      const planes = { bezel: bz, dark, tint: tintRGB };
+      const planes = { bezel: bz, dark, tint: tintRGB, nested };
       const outline = squircleOutline(w, h, radius);
       const overlay = overlayURL(w, h, radius, planes);
       if (mode !== "refract") {
@@ -1398,19 +1423,8 @@ function useLiquidGlass(options: LiquidGlassOptions, rootRef: React.RefObject<HT
               }}
             />
           ) : null}
-          {refracting && material === "clear" && dark ? (
-            <span
-              aria-hidden
-              style={{
-                position: "absolute",
-                inset: 0,
-                zIndex: -1,
-                borderRadius: "inherit",
-                pointerEvents: "none",
-                backgroundColor: "rgb(8 8 10 / 0.08)",
-              }}
-            />
-          ) : null}
+          {/* iOS 26 clear glass on dark ground lifts the backdrop (+17 luminance over dark green);
+           * the old darkening veil is gone. */}
         </>
       ) : null}
       {/* Pointer glow — styles.css: --lg-glow drives position and strength. */}

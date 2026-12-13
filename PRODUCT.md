@@ -16,6 +16,9 @@ Vender "Ressecado Nunca Mais", um guia digital em PDF do barbeiro Jefinho (Jefin
 
 ## Positioning
 
+Foco principal (decisão do cliente, 2026-12-12): tratamento em casa pra todos os tipos de cabelo, liso, ondulado, cacheado e crespo, com o conteúdo do guia Ressecado Nunca Mais. Nevou e reflexo continuam na página, mas como seção secundária (com o vídeo que antes abria o hero). A landing mostra o porquê e o que o guia tem; medidas, modo de preparo e tabelas completas ficam só no PDF.
+
+
 Um barbeiro de verdade, com cadeira e clientes reais, ensinando o que ele faz na barbearia para o cliente repetir em casa com produto barato. Três crenças precisam ser conquistadas: dá para cuidar em casa gastando pouco; o Jefinho sabe do que fala; dá para fazer química sem estragar o fio.
 
 ## Capabilities and Constraints

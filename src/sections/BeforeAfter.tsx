@@ -24,7 +24,7 @@ export function BeforeAfter() {
           <h2 className="h2" id="ba-title">
             Arrasta a linha. Vê a diferença.
           </h2>
-          <p className="sec-sub">Clientes reais, na cadeira do Jefinho. Depois do corte e da química, é o cuidado em casa que mantém o resultado.</p>
+          <p className="sec-sub">Clientes reais, na cadeira do barbeiro. O que mantém o resultado depois que ele sai da barbearia é o cuidado em casa.</p>
         </header>
         <div className="ba-list">
           {comparisons.map((c) => (
@@ -33,7 +33,7 @@ export function BeforeAfter() {
         </div>
         <div className="wall" aria-labelledby="wall-title">
           <div className="wall-head">
-            <h3 id="wall-title">Na cadeira do Jefinho</h3>
+            <h3 id="wall-title">Na cadeira do barbeiro</h3>
             <p>Nevou e reflexo de clientes reais, direto do Instagram dele.</p>
           </div>
           {/* A conveyor: the list runs twice end to end and slides by exactly one copy, so it never jumps.

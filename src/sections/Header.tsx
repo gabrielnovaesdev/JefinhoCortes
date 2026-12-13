@@ -6,9 +6,10 @@ import { brand, offer } from '../content'
 import { setTheme, useTheme } from '../lib/theme'
 
 const links = [
+  ['seu-cabelo', 'Seu cabelo'],
   ['conteudo', 'Conteúdo'],
-  ['quimica', 'Química'],
-  ['antes-e-depois', 'Antes e depois'],
+  ['receitas', 'Receitas'],
+  ['quimica', 'Nevou'],
   ['duvidas', 'Dúvidas'],
 ] as const
 

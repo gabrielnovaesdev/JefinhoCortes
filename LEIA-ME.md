@@ -54,7 +54,7 @@ As imagens geradas (ChatGPT e Gemini) são só fios, texturas, objetos e cenári
 - `cuidado-hid/nut/rec`: texturas de babosa, óleo e máscara (cards do cronograma).
 - `finalizacao-kit`: capa do bônus Finalizando. `oferta-ingredientes`: fundo da oferta. `fios-onda`: cartão final.
 
-Fotos reais do Instagram @jefinhodocortee: `real-nevou-*` e `real-reflexo-*` formam o mural "Na cadeira do Jefinho" (lista `wall` em `src/content.ts`).
+Fotos reais do Instagram @jefinhodocortee: `real-nevou-*` e `real-reflexo-*` formam o mural "Na cadeira do barbeiro" (lista `wall` em `src/content.ts`).
 
 Para trocar, substitua o arquivo com o mesmo nome em `assets-src/` e rode `npm run images`.
 

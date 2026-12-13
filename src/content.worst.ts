@@ -34,7 +34,7 @@ export function applyWorst(c: Content) {
   Object.assign(c.guides[1], { title: 'Finalizando Meu Cabelo Cacheado, Crespo e Ondulado', kind: 'Bônus 01 · Exclusivo da pré-venda' })
   Object.assign(c.guides[2], { title: 'Descobrindo Meu Tipo de Cabelo e a Porosidade do Fio', pages: 148 })
 
-  Object.assign(c.comparisons[0], { note: 'Nevou global feito na cadeira do Jefinho, com matização prata e corte social degradê navalhado na lateral' })
+  Object.assign(c.comparisons[1], { note: 'Nevou global feito na cadeira do barbeiro, com matização prata e corte social degradê navalhado na lateral' })
 
   Object.assign(c.chemistry[0], {
     title: 'Pós-descoloração global',
@@ -45,8 +45,8 @@ export function applyWorst(c: Content) {
   c.chemistry[0].marks[2].label = 'Ponta abrindo e quebrando'
   c.chemistry[1].signs.push('Mecha clara arrebentando quando penteia molhado, mesmo com creme de pentear')
 
-  c.hairTypes[1].label = 'Ondulado (2C)'
-  c.hairTypes[3].label = 'Crespo (4C)'
+  c.hairTypes[1].label = c.hairTypes[1].title = 'Ondulado (2C)'
+  c.hairTypes[3].label = c.hairTypes[3].title = 'Crespo (4C)'
   c.routines[0].label = 'Opaco e sem vida'
   c.routines[3].label = 'Embaraça muito'
   c.routines[3].focus = 'Cronograma de nutrição intensiva pra crespos e cacheados com química recente'
@@ -60,7 +60,7 @@ export function applyWorst(c: Content) {
     q: 'Fiz nevou há três dias, o couro cabeludo ainda está ardendo e o cabelo está quebrando quando eu passo a mão. Posso começar o cronograma agora mesmo?',
     a: 'Com ardência, espera o couro cabeludo acalmar e fala com um dermatologista antes de qualquer tratamento. https://www.sbd.org.br/dermatologia/cabelo/doencas-e-problemas/queda-de-cabelo/',
   })
-  c.lessons[0].title = 'Descobrir o seu tipo de fio, a porosidade e a elasticidade'
+  c.lessons[2].title = 'Descobrir a curvatura real, a porosidade e a elasticidade do fio'
 }
 
 /** The least the client could ship: no reference price, one comparison, a short wall, one question. */

@@ -79,7 +79,7 @@ export const guides = [
     title: 'Ressecado Nunca Mais',
     kind: 'Guia principal',
     pages: 12,
-    note: '11 receitas com produto de mercado, 4 cronogramas capilares e a lista dos produtos baratos que salvam.',
+    note: 'Receitas caseiras pra cada tipo de cabelo, 4 cronogramas capilares e os produtos baratos que salvam.',
   },
   {
     title: 'Finalizando Meu Cabelo',
@@ -102,14 +102,6 @@ export const guides = [
  */
 export const comparisons = [
   {
-    id: 'nevou',
-    label: 'Nevou',
-    before: { ...photos.crespo, pos: '50% 10%' },
-    after: { ...photos.platinado, alt: 'O mesmo cliente depois do nevou, cabelo curto platinado', pos: '50% 58%' },
-    note: 'Nevou feito na cadeira do Jefinho',
-    demo: false,
-  },
-  {
     id: 'cachos',
     label: 'Cachos',
     before: { ...photos.cacheadoAntes, pos: '50% 45%' },
@@ -117,9 +109,17 @@ export const comparisons = [
     note: 'Corte com degradê e cacho definido mecha por mecha',
     demo: false,
   },
+  {
+    id: 'nevou',
+    label: 'Nevou',
+    before: { ...photos.crespo, pos: '50% 10%' },
+    after: { ...photos.platinado, alt: 'O mesmo cliente depois do nevou, cabelo curto platinado', pos: '50% 58%' },
+    note: 'Nevou feito na cadeira do barbeiro',
+    demo: false,
+  },
 ]
 
-/** Mural "Na cadeira do Jefinho": resultados reais de clientes, tirados do Instagram @jefinhodocortee. */
+/** Mural "Na cadeira do barbeiro": resultados reais de clientes, tirados do Instagram @jefinhodocortee. */
 export const wall: (Photo & { tag: 'Nevou' | 'Reflexo' })[] = [
   { src: 'real-nevou-perfil', alt: 'Cliente de perfil com o cabelo curto todo platinado', w: 1080, h: 1350, tag: 'Nevou' },
   { src: 'real-reflexo-barba', alt: 'Cliente de barba com reflexo em pontos loiros no cabelo crespo', w: 1080, h: 1350, tag: 'Reflexo' },
@@ -137,6 +137,7 @@ export const wall: (Photo & { tag: 'Nevou' | 'Reflexo' })[] = [
   },
 ]
 
+/** One tab of a care panel: a hair type, or a chemical process. */
 export type ChemCase = {
   id: string
   title: string
@@ -145,6 +146,7 @@ export type ChemCase = {
   text: string
   visual: Photo
   thumb: Photo
+  /** Points annotated on the visual (only on the strand renders). */
   marks: { x: number; y: number; label: string }[]
   /** How the hair tells you it needs care. */
   signs: string[]
@@ -216,38 +218,63 @@ export const chemistry: ChemCase[] = [
   },
 ]
 
-export const hairTypes = [
+// O foco da página: o guia trata os 4 tipos. A landing conta o porquê e o que tem no guia, nunca a receita inteira.
+export const hairTypes: (ChemCase & { label: string })[] = [
   {
     id: 'liso',
-    n: 1,
     label: 'Liso',
-    img: { src: 'fio-liso', alt: 'Mecha lisa e platinada vista de perto', w: 615, h: 615 },
-    tip: 'Cai reto da raiz à ponta e fica oleoso mais rápido. Tira a água com a toalha sem esfregar e usa leave-in leve.',
-    chem: 'Platinado, o estrago aparece na ponta, que fica áspera e arrepiada. Leave-in todo dia e reconstrução quando o fio esticar molhado.',
+    title: 'Liso',
+    kicker: 'Tipo 1',
+    diagnosis: 'Raiz oleosa, ponta seca.',
+    text: 'No fio reto a oleosidade desce fácil e pesa na raiz, enquanto a ponta fica sem nada. O cuidado do liso é dar brilho e maciez sem deixar o cabelo murcho.',
+    visual: photos.liso,
+    thumb: photos.liso,
+    marks: [],
+    signs: ['Raiz oleosa já no segundo dia', 'Ponta áspera e sem brilho', 'Fica murcho com creme pesado'],
+    guide: ['Duas receitas caseiras feitas pro liso', 'Onde passar o produto e onde não passar', 'Cronograma pra fio opaco e sem vida'],
+    avoid: 'Máscara na raiz e lavar com água muito quente.',
   },
   {
     id: 'ondulado',
-    n: 2,
     label: 'Ondulado',
-    img: { src: 'fio-ondulado', alt: 'Mecha ondulada e platinada vista de perto', w: 615, h: 615 },
-    tip: 'Desenha um S e arma em dia úmido. Creme leve no fio molhado e amassa de baixo pra cima.',
-    chem: 'Depois do nevou a onda perde a forma e vira frizz. Hidratação toda semana devolve o peso que segura o S.',
+    title: 'Ondulado',
+    kicker: 'Tipo 2',
+    diagnosis: 'Pesou, a onda some. Secou, vira frizz.',
+    text: 'O ondulado vive no meio do caminho: produto demais desmancha o S, produto de menos arma o cabelo. O guia mostra como hidratar e definir sem tirar a leveza.',
+    visual: photos.ondulado,
+    thumb: photos.ondulado,
+    marks: [],
+    signs: ['A onda some no meio do dia', 'Frizz em dia úmido', 'Raiz lisa e ponta armada'],
+    guide: ['Duas receitas caseiras feitas pro ondulado', 'A finalização que define sem pesar (bônus)', 'Cronograma pra frizz e falta de definição'],
+    avoid: 'Creme pesado e pentear o cabelo seco.',
   },
   {
     id: 'cacheado',
-    n: 3,
     label: 'Cacheado',
-    img: { src: 'fio-cacheado', alt: 'Cacho platinado em espiral visto de perto', w: 615, h: 615 },
-    tip: 'Cacho definido e volumoso. Creme no fio úmido, fitagem mecha por mecha, e nunca penteia seco.',
-    chem: 'Cacho descolorido desmancha e embaraça. Nutrição com óleo antes de lavar e desembaraço só com o cabelo cheio de creme.',
+    title: 'Cacheado',
+    kicker: 'Tipo 3',
+    diagnosis: 'Cacho seco perde a definição.',
+    text: 'Quanto mais curva, mais difícil a oleosidade natural chegar até a ponta. O cacho precisa de umectação e hidratação na frequência certa pra continuar definido e não embaraçar.',
+    visual: photos.cachos,
+    thumb: photos.cachos,
+    marks: [],
+    signs: ['Embaraça fácil', 'O cacho abre e vira só volume', 'Ponta ressecada e espigada'],
+    guide: ['Duas receitas caseiras feitas pro cacheado', 'Fitagem mecha por mecha (bônus)', 'Cronograma de nutrição pra cachos e crespos'],
+    avoid: 'Desembaraçar seco e dormir com o cabelo molhado.',
   },
   {
     id: 'crespo',
-    n: 4,
     label: 'Crespo',
-    img: { src: 'fio-crespo', alt: 'Mecha crespa e platinada, em zigue-zague fechado, vista de perto', w: 615, h: 615 },
-    tip: 'Curva fechada, encolhe até 80%. Borrifador, creme nutritivo, dedoliss e finaliza com as mãos.',
-    chem: 'Cada curva é um ponto frágil, e a química deixa ainda mais. Umectação longa, cronograma de nutrição e nada de pente fino.',
+    title: 'Crespo',
+    kicker: 'Tipo 4',
+    diagnosis: 'É o fio que mais resseca.',
+    text: 'A curva fechada em espiral segura a oleosidade perto da raiz, e o comprimento fica com sede. Hidratar e nutrir é o que deixa o crespo macio, com brilho e sem quebrar.',
+    visual: photos.crespo,
+    thumb: photos.crespo,
+    marks: [],
+    signs: ['Áspero mesmo depois de lavar', 'Quebra quando penteia', 'Encolhe e parece menor do que é'],
+    guide: ['Duas receitas caseiras feitas pro crespo', 'Umectação com óleo de cozinha, menos de R$ 0,50', 'Cronograma de nutrição pra cachos e crespos'],
+    avoid: 'Pente fino e água quente.',
   },
 ]
 
@@ -289,12 +316,8 @@ export const recipes = [
 
 export const faq = [
   {
-    q: 'O guia ensina a fazer nevou ou reflexo?',
-    a: 'Não. A química é feita na barbearia. O guia ensina o tratamento em casa depois do nevou e do reflexo: reconstrução, hidratação e nutrição pro fio não quebrar.',
-  },
-  {
     q: 'Serve pro meu tipo de cabelo?',
-    a: 'O material fala de cabelo liso, ondulado, cacheado e crespo. Se você ainda não sabe a sua curvatura, começa pelo bônus Descobrindo Meu Tipo de Cabelo.',
+    a: 'Serve. O guia tem receitas separadas pra cabelo liso, ondulado, cacheado e crespo, e cronogramas escolhidos pelo que o seu fio está sentindo. Se você ainda não sabe a sua curvatura, o bônus Descobrindo Meu Tipo de Cabelo te ajuda a descobrir.',
   },
   {
     q: 'Preciso comprar produto caro?',
@@ -305,8 +328,8 @@ export const faq = [
     a: 'Cada cronograma do guia é montado pra 4 semanas, com três cuidados por semana. A ideia é seguir as 4, observar como o fio responde e ajustar.',
   },
   {
-    q: 'Acabei de descolorir. Quando começo?',
-    a: 'Já na primeira semana, pelo cronograma com foco em reconstrução, feito pra fio elástico e quebradiço depois da química. Se tiver irritação no couro cabeludo ou quebra intensa, procura um profissional.',
+    q: 'Fiz nevou ou reflexo. Serve pra mim?',
+    a: 'Serve. O guia tem o cronograma com foco em reconstrução, feito pra fio que passou por química e ficou elástico ou quebradiço. Ele não ensina a fazer a química: isso é na barbearia.',
   },
   {
     q: 'Como eu recebo?',
@@ -325,19 +348,19 @@ export const faq = [
 /** O que o guia ensina: cada item abre um painel visual. */
 export const lessons = [
   {
-    id: 'tipo',
-    title: 'Descobrir o seu tipo de fio',
-    text: 'Liso, ondulado, cacheado ou crespo. Cada um reage diferente ao descolorante, e o teste do bônus diz o que o seu pede antes de você gastar com produto.',
-  },
-  {
     id: 'cronograma',
-    title: 'Montar o cronograma capilar',
-    text: 'Quatro cronogramas de 4 semanas: escolhe pelo que o fio está sentindo e segue hidratação, nutrição e reconstrução na ordem certa.',
+    title: 'Montar o seu cronograma capilar',
+    text: 'Quatro cronogramas de 4 semanas. Você escolhe pelo que o fio está sentindo e segue hidratação, nutrição e reconstrução na ordem certa.',
   },
   {
     id: 'receitas',
-    title: 'Receitas com produto de mercado',
-    text: '11 receitas por tipo de fio, com aveia, maizena, babosa, óleo de cozinha e creme de pote. Cada uma com medida, tempo de pausa e preço.',
+    title: 'Receitas pro seu tipo de fio',
+    text: 'Receitas separadas pra liso, ondulado, cacheado e crespo, mais três segredos de salão. Tudo com ingrediente de mercado, medida, tempo de pausa e preço.',
+  },
+  {
+    id: 'curvatura',
+    title: 'Descobrir a curvatura real',
+    text: 'O ressecamento esconde a forma de verdade do fio, e aí você compra o produto errado. O guia mostra como enxergar a sua, e o bônus aprofunda com um teste.',
   },
   {
     id: 'finalizar',

@@ -46,8 +46,8 @@ export function Footer() {
           <div className="closer-strand" aria-hidden>
             <Img photo={strands} sizes="(max-width: 960px) 100vw, 1400px" alt="" />
           </div>{' '}
-          <h2>Nevou? O cuidado começa hoje.</h2>
-          <p>Três PDFs com o tratamento pós-química do Jefinho, R$&nbsp;{offer.price}.</p>
+          <h2>Ressecado nunca mais. Começa hoje.</h2>
+          <p>Três PDFs com o tratamento do Jefinho pro seu tipo de cabelo, R$&nbsp;{offer.price}.</p>
           <Pill href="#oferta" size="lg" cta="final">
             Quero o guia
           </Pill>
@@ -56,6 +56,7 @@ export function Footer() {
         <div className="foot-row">
           <p>Guia digital do {brand.name}. Cuidado de cabelo masculino em casa, sem gastar muito.</p>
           <nav aria-label="Rodapé">
+            <a href="#seu-cabelo">Seu cabelo</a>
             <a href="#conteudo">Conteúdo</a>
             <a href="#quimica">Química</a>
             <a href="#antes-e-depois">Antes e depois</a>

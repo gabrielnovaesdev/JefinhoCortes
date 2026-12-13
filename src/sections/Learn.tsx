@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Glass } from '../components/glass'
 import { Seg } from '../components/seg'
 import { Img } from '../components/ui'
-import { hairTypes, lessons, photos, routines } from '../content'
+import { lessons, photos, routines } from '../content'
 import { blurIn, gsap, MQ, riseIn, useMotion } from '../lib/motion'
 
 const ADVANCE_MS = 7000
@@ -98,7 +98,7 @@ export function Learn() {
           <h2 className="h2" id="learn-title">
             Tudo que o seu cabelo pede. Nada que ele não precisa.
           </h2>
-          <p className="sec-sub">Quatro coisas que o guia te ensina a fazer sozinho, na ordem em que você vai precisar.</p>
+          <p className="sec-sub">Quatro coisas que o guia te ensina a fazer sozinho, seja qual for o seu tipo de fio.</p>
         </header>
 
         <div className="learn-grid">
@@ -128,7 +128,7 @@ export function Learn() {
 
           <div className="learn-panel" id="learn-panel" ref={panel} aria-live="polite">
             <div className="view" key={id}>
-              {id === 'tipo' && <TypeView />}
+              {id === 'curvatura' && <CurveView />}
               {id === 'cronograma' && <RoutineView />}
               {id === 'receitas' && <RecipeView />}
               {id === 'finalizar' && <FinishView />}
@@ -140,31 +140,15 @@ export function Learn() {
   )
 }
 
-/** The four curvatures, up close and platinum: what each one is and what changes after bleaching. */
-function TypeView() {
-  const [t, setT] = useState(2)
-  const h = hairTypes[t]
+/** The real curl hides under dryness: one of the signs the guide teaches you to read, shown, not explained. */
+function CurveView() {
   return (
-    <div className="type-view">
-      <Seg label="Tipo de fio" value={h.id} onChange={(v) => setT(hairTypes.findIndex((x) => x.id === v))} options={hairTypes.map((x) => ({ value: x.id, label: x.label }))} />
-      <figure className="type-shot" key={h.id}>
-        <Img photo={h.img} sizes="(max-width: 960px) 80vw, 340px" />
-      </figure>
-      <div className="type-tip">
-        <strong>
-          Tipo {h.n}, {h.label.toLowerCase()}
-        </strong>
-        <dl>
-          <div>
-            <dt>Como ele é</dt>
-            <dd>{h.tip}</dd>
-          </div>
-          <div>
-            <dt>Depois da química</dt>
-            <dd>{h.chem}</dd>
-          </div>
-        </dl>
-      </div>
+    <div className="recipe-view" data-cursor-label="Curvatura real">
+      <Img photo={photos.cacheadoAntes} sizes="(max-width: 960px) 92vw, 640px" />
+      <Glass tone="dark" material="regular" radius={18} className="recipe-chip">
+        <strong>O encolhimento engana</strong>
+        <span>O cacho seco parece menor e sem forma. O guia mostra cinco sinais pra enxergar a curvatura de verdade, e o bônus traz o teste.</span>
+      </Glass>
     </div>
   )
 }
@@ -202,7 +186,7 @@ function RecipeView() {
       <Img photo={photos.receita} sizes="(max-width: 960px) 92vw, 640px" />
       <Glass tone="dark" material="regular" radius={18} className="recipe-chip">
         <strong>Maizena com leite de coco</strong>
-        <span>Hidratação pra cacheados: uma das 11 receitas do guia, com medida, pausa e o preço de cada ingrediente.</span>
+        <span>Hidratação pra cacheados, uma das 11 receitas do guia. A medida, a pausa e o preço de cada ingrediente estão lá dentro.</span>
       </Glass>
     </div>
   )

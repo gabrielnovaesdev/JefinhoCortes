@@ -8,6 +8,7 @@ import { Dock } from './sections/Dock'
 import { Faq } from './sections/Faq'
 import { Footer } from './sections/Footer'
 import { Guides } from './sections/Guides'
+import { HairTypes } from './sections/HairTypes'
 import { Header } from './sections/Header'
 import { Intro } from './sections/Intro'
 import { gsap, linesUp, MQ } from './lib/motion'
@@ -63,12 +64,13 @@ export function App() {
       <main>
         <Hero onPreview={open} />
         <Statement />
+        <HairTypes />
         <Learn />
+        <Receipts />
         <Chemistry />
         <BeforeAfter />
         <Author />
         <Guides onPreview={open} />
-        <Receipts />
         <Offer />
         <Faq />
       </main>

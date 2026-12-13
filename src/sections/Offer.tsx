@@ -15,8 +15,8 @@ export function Offer() {
     const q = gsap.utils.selector(el)
     mm.add(MQ.motion, () => {
       gsap.fromTo(q('.offer-wall')[0], { scale: 1.15 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'center center', scrub: true } })
-      gsap.from(q('.offer-card')[0], { y: 90, autoAlpha: 0, duration: 1.3, scrollTrigger: { trigger: q('.offer-card')[0], start: 'top 90%', once: true } })
-      gsap.from(q('.offer-list li'), { x: -16, autoAlpha: 0, stagger: 0.07, duration: 0.8, scrollTrigger: { trigger: q('.offer-card')[0], start: 'top 70%', once: true } })
+      gsap.fromTo(q('.offer-card')[0], { y: 90, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 1.3, scrollTrigger: { trigger: q('.offer-card')[0], start: 'top 90%', once: true } })
+      gsap.fromTo(q('.offer-list li'), { x: -16, autoAlpha: 0 }, { x: 0, autoAlpha: 1, stagger: 0.07, duration: 0.8, scrollTrigger: { trigger: q('.offer-card')[0], start: 'top 70%', once: true } })
       // The old price gets struck through in front of the visitor.
       gsap.from(q('.price-from-line'), { scaleX: 0, duration: 0.9, ease: 'expo.inOut', delay: 0.5, scrollTrigger: { trigger: q('.offer-card')[0], start: 'top 75%', once: true } })
     })
@@ -27,7 +27,7 @@ export function Offer() {
     <>
       <b>{main.title}</b>, guia principal com {pagesLabel(main.pages)}
     </>,
-    <>11 receitas com o preço de cada ingrediente</>,
+    <>11 receitas pra liso, ondulado, cacheado e crespo, com o preço de cada ingrediente</>,
     <>4 cronogramas capilares de 4 semanas</>,
     ...bonus.map((g) => (
       <>

@@ -5,7 +5,7 @@ import { photos } from '../content'
 import { gsap, MQ, riseIn, useMotion } from '../lib/motion'
 
 const points = [
-  ['Na cadeira todo dia', 'Cacheado, crespo, liso e platinado: o guia sai do que ele vê no cabelo dos clientes.'],
+  ['Na cadeira todo dia', 'Liso, ondulado, cacheado e crespo: o guia sai do que ele vê no cabelo dos clientes todo dia.'],
   ['Produto que você acha', 'Nada de marca de salão. Creme de pote, óleo e receita com ingrediente de mercado.'],
   ['Do jeito que ele explica', 'Direto, sem termo difícil, como ele fala pro cliente antes de ir embora.'],
 ]
@@ -39,7 +39,7 @@ export function Author() {
         </div>
         <div className="author-copy">
           <h2 className="h2" id="author-title">
-            Da cadeira do Jefinho pra sua casa.
+            Da cadeira do barbeiro pra sua casa.
           </h2>
           <p>
             Todo cliente sai da barbearia perguntando como manter o cabelo assim. O guia é a resposta inteira, escrita do jeito que o Jefinho explica, pra você fazer sozinho no banheiro de casa.

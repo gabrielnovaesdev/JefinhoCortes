@@ -8,3 +8,4 @@ assets-src
 *.mov
 __pycache__
 *.pyc
+.reanimate

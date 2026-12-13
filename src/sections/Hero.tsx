@@ -1,53 +1,27 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef } from 'react'
 import { Glass } from '../components/glass'
 import { Img, Pill } from '../components/ui'
 import type { SplitText } from '../lib/motion'
-import { guides, offer, pages, pagesLabel } from '../content'
+import { guides, hairTypes, offer, pages, pagesLabel } from '../content'
 import { afterIntro, gsap, linesUp, MQ, useMotion } from '../lib/motion'
 
 const totalPages = guides.reduce((n, g) => n + g.pages, 0)
+const num = (v: string) => Number(v.replace(/\./g, '').replace(',', '.'))
+// Discount shown next to the struck price, only when there is a real "de" price.
+const off = offer.priceFrom ? Math.round((1 - num(offer.price) / num(offer.priceFrom)) * 100) : 0
 
-// The hero stage is a cinematic loop ("nevou": snow falls on dark hair and turns it platinum, then the care
-// seals it), made with HyperFrames/Remotion from the site's renders and real client photos. Glass sits on top.
-const film = {
-  desktop: {
-    mp4: '/media/hero-desktop.mp4?v=2',
-    webm: '/media/hero-desktop.webm?v=2',
-    poster: '/media/hero-poster-desktop.jpg?v=2',
-  },
-  mobile: {
-    mp4: '/media/hero-mobile.mp4?v=2',
-    webm: '/media/hero-mobile.webm?v=2',
-    poster: '/media/hero-poster-mobile.jpg?v=2',
-  },
-}
-
-/** Plays only while on screen, never for reduced motion; the phone gets its own portrait cut. */
-function HeroFilm() {
-  const ref = useRef<HTMLVideoElement>(null)
-  const [cut, setCut] = useState<typeof film.desktop | null>(null)
-  useEffect(() => {
-    const mq = matchMedia('(max-width: 960px)')
-    const pick = () => setCut(mq.matches ? film.mobile : film.desktop)
-    pick()
-    mq.addEventListener('change', pick)
-    return () => mq.removeEventListener('change', pick)
-  }, [])
-  useEffect(() => {
-    const v = ref.current
-    if (!v || !cut) return
-    v.load()
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return v.pause()
-    const io = new IntersectionObserver(([e]) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()), { threshold: 0.15 })
-    io.observe(v)
-    return () => io.disconnect()
-  }, [cut])
-  if (!cut) return null
+// Placeholder stage until the hero creative arrives: one real client per hair type, side by side.
+// The nevou film now opens the chemistry section (components/NevouFilm.tsx).
+function TypesStrip() {
   return (
-    <video ref={ref} className="hero-film" poster={cut.poster} muted autoPlay loop playsInline preload="auto" aria-hidden>
-      <source src={cut.webm} type="video/webm" />
-      <source src={cut.mp4} type="video/mp4" />
-    </video>
+    <ul className="hero-types">
+      {hairTypes.map((t) => (
+        <li key={t.id}>
+          <Img photo={t.visual} sizes="(max-width: 960px) 46vw, 25vw" alt={t.visual.alt} />
+          <span className="hero-type-tag">{t.label}</span>
+        </li>
+      ))}
+    </ul>
   )
 }
 
@@ -59,7 +33,7 @@ export function Hero({ onPreview }: { onPreview: (from?: Element | null) => void
     const q = gsap.utils.selector(el)
     mm.add(MQ.motion, (ctx) => {
       // Hidden until the intro curtain starts to lift, then everything comes in under it.
-      gsap.set(q('.hero-sub, .hero-actions, .hero-proof'), { autoAlpha: 0 })
+      gsap.set(q('.hero-eyebrow, .hero-sub, .hero-price, .hero-actions'), { autoAlpha: 0 })
       gsap.set(stage.current, { autoAlpha: 0 })
       let split: SplitText | null = null
       const enter = () =>
@@ -69,7 +43,8 @@ export function Hero({ onPreview }: { onPreview: (from?: Element | null) => void
             delay: 0.25,
             stagger: 0.1,
           })
-          gsap.fromTo(q('.hero-sub, .hero-actions, .hero-proof'), { y: 22, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9, delay: 0.6, stagger: 0.09 })
+          gsap.fromTo(q('.hero-eyebrow'), { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, delay: 0.15 })
+          gsap.fromTo(q('.hero-sub, .hero-price, .hero-actions'), { y: 22, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.9, delay: 0.6, stagger: 0.09 })
           gsap.fromTo(
             stage.current,
             { y: 80, autoAlpha: 0 },
@@ -81,9 +56,9 @@ export function Hero({ onPreview }: { onPreview: (from?: Element | null) => void
               ease: 'expo.out',
             },
           )
-          gsap.from(q('.hero-chip, .hero-pdf'), {
-            y: 30,
-            autoAlpha: 0,
+          gsap.fromTo(q('.hero-chip, .hero-pdf'), { y: 30, autoAlpha: 0 }, {
+            y: 0,
+            autoAlpha: 1,
             stagger: 0.12,
             duration: 1.1,
             delay: 1.2,
@@ -149,35 +124,49 @@ export function Hero({ onPreview }: { onPreview: (from?: Element | null) => void
   return (
     <section className="hero" id="inicio" ref={root} aria-labelledby="hero-title">
       <div className="wrap hero-top">
-        <h1 className="display" id="hero-title">
-          <span className="line">O nevou é na cadeira.</span> <span className="line">O cuidado é em casa.</span>
+        <p className="hero-eyebrow">O guia do Jefinho · liso, ondulado, cacheado e crespo</p>
+        <h1 className="display hero-title" id="hero-title">
+          <span className="line">Ressecado</span> <span className="line hero-title-accent">nunca mais.</span>
         </h1>
         <p className="hero-sub">
-          O guia do Jefinho pra tratar o cabelo depois do nevou e do reflexo, com produto de mercado e a ordem certa. 11 receitas, 4 cronogramas e 2 bônus.
+          O tratamento certo pro seu tipo de cabelo, feito em casa com produto de mercado: 11 receitas, 4 cronogramas e 2 bônus.
         </p>
+        <div className="hero-price" aria-label={`${offer.priceFrom ? `De R$ ${offer.priceFrom} por ` : ''}R$ ${offer.price}, pagamento único`}>
+          {offer.priceFrom && (
+            <span className="hero-price-from" aria-hidden>
+              De <s>R$&nbsp;{offer.priceFrom}</s>
+              {off > 0 && <em>−{off}%</em>}
+            </span>
+          )}
+          <span className="hero-price-now" aria-hidden>
+            <small>{offer.priceFrom ? 'por' : 'R$'}</small>
+            {offer.priceFrom && <small className="hero-price-cur">R$</small>}
+            <b>{offer.price}</b>
+          </span>
+          <span className="hero-price-note" aria-hidden>
+            pagamento único · 7 dias pra desistir
+          </span>
+        </div>
         <div className="hero-actions">
           <Pill href="#oferta" size="lg" cta="hero">
-            Quero o guia <span className="pill-price">· R$&nbsp;{offer.price}</span>
+            Quero o guia
           </Pill>
           <Pill variant="dark" size="lg" icon="eye" onClick={(e) => onPreview(e.currentTarget)} cta="hero-preview">
             Ver por dentro
           </Pill>
         </div>
-        <p className="hero-proof">
-          {offer.priceFrom && <s>R$ {offer.priceFrom}</s>} <b>R$ {offer.price}</b> · pagamento único · 7 dias pra desistir
-        </p>
       </div>
 
       <div className="hero-stage" ref={stage}>
         <div className="hero-media">
           <div className="hero-layer hero-backdrop" data-depth="10">
-            <HeroFilm />
+            <TypesStrip />
           </div>
         </div>
         <div className="hero-float hero-float-a" data-depth="80">
           <Glass tone="dark" material="regular" radius={18} className="hero-chip">
-            <strong>Nevou feito na cadeira do Jefinho</strong>
-            <span>O que fazer depois, em casa, está no guia.</span>
+            <strong>Clientes reais do Jefinho</strong>
+            <span>Cada tipo de fio tem as suas receitas no guia.</span>
           </Glass>
         </div>
         <div className="hero-float hero-float-b" data-depth="96">

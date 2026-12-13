@@ -65,11 +65,19 @@ html:not(.dark) :is([data-appearance='dark'], .offer, .compare, .closer, .hero-s
   animation-duration: 0.5s;
   animation-timing-function: var(--ease);
 }
-/* Theme switch: the new theme opens as a circle from the toggle (clip-path animated in theme.ts). */
+/* Theme switch: the new theme opens as a circle from the switch (animated in theme.ts). The new
+   page starts fully clipped to the switch, so no frame ever shows it whole before the circle runs. */
 html[data-vt='circle']::view-transition-old(root),
 html[data-vt='circle']::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
+}
+html[data-vt='circle']::view-transition-old(root) {
+  z-index: 0;
+}
+html[data-vt='circle']::view-transition-new(root) {
+  z-index: 1;
+  clip-path: circle(0px at var(--vt-x, 50%) var(--vt-y, 0px));
 }
 
 /* ─── Base ───────────────────────────────────────────────────────────────── */
@@ -453,9 +461,82 @@ html:not(.dark) .brand img {
 .hero-top .display .line {
   display: block;
 }
+/* The product's name is the headline: bigger than any other display type on the page. */
+.hero-eyebrow {
+  margin: 0 0 22px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.hero-title {
+  font-size: clamp(2.9rem, 13.6vw, 9.4rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+.hero-title-accent {
+  color: var(--nut);
+}
+/* Price block: the old price struck with the discount, the new one large. */
+.hero-price {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin-top: 30px;
+}
+.hero-price-from {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(16px, 1.4vw, 19px);
+  color: var(--mute);
+}
+.hero-price-from s {
+  color: var(--text);
+  opacity: 0.7;
+  text-decoration-color: #ff8a6b;
+  text-decoration-thickness: 2px;
+}
+.hero-price-from em {
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--nut);
+  color: #16130d;
+}
+.hero-price-now {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--display);
+  line-height: 1;
+}
+.hero-price-now small {
+  font-size: clamp(18px, 1.7vw, 24px);
+  font-weight: 500;
+  color: var(--mute);
+}
+.hero-price-now .hero-price-cur {
+  color: var(--text);
+  font-weight: 600;
+}
+.hero-price-now b {
+  font-size: clamp(3.2rem, 6vw, 5rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.hero-price-note {
+  font-size: 14px;
+  color: var(--mute);
+}
 .hero-sub {
-  margin-top: 26px;
-  max-width: 46ch;
+  margin-top: 24px;
+  max-width: 54ch;
   color: var(--mute);
   font-size: clamp(16.5px, 1.3vw, 19px);
   text-wrap: pretty;
@@ -466,19 +547,6 @@ html:not(.dark) .brand img {
   justify-content: center;
   gap: 12px;
   margin-top: 34px;
-}
-.hero-proof {
-  margin-top: 18px;
-  font-size: 14px;
-  color: var(--mute);
-}
-.hero-proof s {
-  text-decoration-color: #ff8a6b;
-  text-decoration-thickness: 1.5px;
-}
-.hero-proof b {
-  color: var(--text);
-  font-weight: 600;
 }
 .hero-stage {
   --inset: 4.5%;
@@ -2738,9 +2806,13 @@ html.intro-lock body {
   background: transparent;
 }
 .intro-word {
+  /* The tile is min(256px, shortest side / 1.75) and grows a little as the glass lets go:
+     the name sits clear of its lowest edge. Hidden until the script brings it up. */
+  --tile: min(256px, 57.14vmin);
   position: absolute;
   left: 50%;
-  top: calc(50% + min(256px, 57vmin) * 0.46);
+  top: calc(50% + var(--tile) * 0.62 + 10px);
+  visibility: hidden;
   translate: -50% 0;
   margin: 0;
   overflow: clip;
@@ -2888,4 +2960,198 @@ body {
     clip-path: inset(50%);
     white-space: nowrap;
   }
+}
+
+/* ─── Hero: the four hair types (placeholder stage) ──────────────────────── */
+.hero-types {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hero-types li {
+  position: relative;
+  overflow: hidden;
+}
+.hero-types picture,
+.hero-types img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-type-tag {
+  position: absolute;
+  left: 50%;
+  top: clamp(64px, 16%, 140px);
+  translate: -50% 0;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #f1eee8;
+  background: rgb(12 12 13 / 0.5);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  white-space: nowrap;
+}
+@media (max-width: 960px) {
+  .hero-types {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+  /* The chip sits on the bottom row, so the tags go to the top of each photo. */
+  .hero-type-tag {
+    top: 12px;
+    left: 12px;
+    translate: none;
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+  .hero-types li:nth-child(2) .hero-type-tag {
+    display: none;
+  }
+}
+
+/* ─── Chemistry: the nevou film opens the section ────────────────────────── */
+.chem-film {
+  position: relative;
+  display: grid;
+  align-items: end;
+  min-height: clamp(420px, 62vh, 640px);
+  margin-bottom: clamp(20px, 3vw, 36px);
+  border-radius: 28px;
+  overflow: hidden;
+  background: #0c0c0d;
+  color: #f1eee8;
+}
+.chem-film-video {
+  position: absolute;
+  inset: -6% 0;
+  width: 100%;
+  height: 112%;
+  object-fit: cover;
+}
+.chem-film::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 30%, rgb(12 12 13 / 0.88));
+}
+.chem-film-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  padding: clamp(24px, 4vw, 56px);
+}
+.chem-film-copy .sec-sub {
+  margin: 16px 0 0;
+  color: rgb(241 238 232 / 0.74);
+}
+.chem-film-kicker {
+  display: inline-block;
+  margin-bottom: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(241 238 232 / 0.7);
+}
+
+/* ─── Hair types: four tabs, portrait photos ─────────────────────────────── */
+.case-types .chem-tabs {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.case-types .chem-visual {
+  aspect-ratio: 4 / 3;
+}
+.case-types .chem-visual img {
+  object-position: var(--pos, 50% 35%);
+}
+@media (max-width: 960px) {
+  .case-types .chem-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .chem-film {
+    min-height: 520px;
+  }
+}
+/* With a face in every column, the guide card sits low on the right, off the crespo client's face. */
+@media (min-width: 961px) {
+  .hero-float-b {
+    top: auto;
+    bottom: clamp(18px, 4vw, 56px);
+  }
+}
+
+/* ─── Guide cards: the cover is seen whole, the details sit under it ─────────
+   The glass card used to float over the lower half of the cover and hid what the picture shows
+   (the four hair samples, the ingredients). Now the cover keeps its own frame and the card
+   only overlaps its bottom edge, so the glass still reads as glass over the photo. */
+.guide-hit {
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: auto;
+  height: 100%;
+}
+.guides {
+  align-items: stretch;
+}
+.guide {
+  display: flex;
+}
+.guide-cover {
+  position: relative;
+  inset: auto;
+  flex: none;
+  aspect-ratio: 4 / 4.4;
+}
+.guide-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, transparent 62%, rgb(12 12 13 / 0.55));
+  pointer-events: none;
+}
+.guide-info {
+  position: relative !important;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  flex: 1;
+  margin: -64px 10px 10px;
+  min-height: 0;
+}
+@media (max-width: 960px) {
+  .guide-hit {
+    aspect-ratio: auto;
+  }
+  .guide-cover {
+    aspect-ratio: 4 / 4.6;
+  }
+  .type-cover {
+    padding: 26px 22px;
+  }
+}
+/* The still-life covers fill their frame edge to edge, on every width
+   (the page-capture rules for .guide-cover would otherwise inset them on phones). */
+.guide-cover.guide-cover-type {
+  padding: 0;
+}
+.guide-cover-type .type-cover picture,
+.guide-cover-type .type-cover img {
+  width: 100%;
+  height: 100%;
+}
+
+/* Glass inside glass (a selected segment, the nav lens) casts no shadow on iOS 26: it is a brighter
+   layer of the same sheet, not a floating object. */
+[data-liquid-glass] [data-liquid-glass] {
+  box-shadow: none !important;
 }
