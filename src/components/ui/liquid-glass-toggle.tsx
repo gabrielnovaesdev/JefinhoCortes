@@ -77,6 +77,17 @@ const NT_CSS = `
 .nt-icon>span:last-child{color:var(--t-ico-on)}
 `
 
+/** Sizes the water canvas to the track plus its padding, at the current pixel ratio (max 2). */
+function fitCanvas(cv: HTMLCanvasElement, G: { w: number; h: number; PAD: number }) {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2)
+  const W = G.w + G.PAD * 2, Hh = G.h + G.PAD * 2
+  cv.width = Math.round(W * dpr)
+  cv.height = Math.round(Hh * dpr)
+  cv.style.width = `${W}px`
+  cv.style.height = `${Hh}px`
+  cv.style.left = cv.style.top = `${-G.PAD}px`
+}
+
 /* ---------- the water shader (Waterline engine + track fill) ---------- */
 const VERT = `attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`
 const FRAG = `precision highp float;
@@ -254,7 +265,12 @@ export function LiquidToggle({
     if (s.glc) {
       const { gl: c, u } = s.glc
       const S = G.S
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      // The pixel ratio can change with the page open (zoom, another monitor, device emulation).
+      // Resize the buffer when it does, and always draw at the buffer's own ratio, so the drop
+      // never comes out scaled up and off the track.
+      const cv = canvasRef.current
+      if (cv && cv.width !== Math.round((G.w + G.PAD * 2) * Math.min(window.devicePixelRatio || 1, 2))) fitCanvas(cv, G)
+      const dpr = c.drawingBufferWidth / (G.w + G.PAD * 2)
       c.viewport(0, 0, c.drawingBufferWidth, c.drawingBufferHeight)
       c.uniform2f(u.uRes, G.w + G.PAD * 2, G.h + G.PAD * 2)
       c.uniform1f(u.uDpr, dpr)
@@ -467,10 +483,14 @@ export function LiquidToggle({
     if (btnRef.current) io.observe(btnRef.current)
     const vis = () => { s.visible = document.visibilityState === "visible"; if (s.visible) loop() }
     document.addEventListener("visibilitychange", vis)
+    // A pixel-ratio change fires resize: wake the loop so the next frame refits the canvas.
+    const onResize = () => loop()
+    addEventListener("resize", onResize)
     return () => {
       cv?.removeEventListener("webglcontextlost", lost)
       io.disconnect()
       document.removeEventListener("visibilitychange", vis)
+      removeEventListener("resize", onResize)
       cancelAnimationFrame(s.raf)
       s.raf = 0
     }
@@ -489,15 +509,7 @@ export function LiquidToggle({
     s.a.v = s.b.v = 0
     s.fill.x = s.on ? G.PAD + G.w + 6 : G.PAD - 6
     const cv = canvasRef.current
-    if (cv) {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      const W = G.w + G.PAD * 2, Hh = G.h + G.PAD * 2
-      cv.width = Math.round(W * dpr)
-      cv.height = Math.round(Hh * dpr)
-      cv.style.width = `${W}px`
-      cv.style.height = `${Hh}px`
-      cv.style.left = cv.style.top = `${-G.PAD}px`
-    }
+    if (cv) fitCanvas(cv, G)
     draw()
     loop()
     // eslint-disable-next-line react-hooks/exhaustive-deps
