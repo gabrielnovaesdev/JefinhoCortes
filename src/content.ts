@@ -15,7 +15,7 @@ export const offer = {
    * (ex.: o valor cheio fora do lançamento). Preço de referência inventado é publicidade enganosa.
    */
   priceFrom: '99,90',
-  checkoutUrl: '#oferta',
+  checkoutUrl: 'https://pay.kiwify.com.br/M8dmlxX',
   /** Enquanto for true, o servidor de desenvolvimento mostra o aviso de preço ilustrativo no card da oferta. */
   priceIsDraft: true,
 }
@@ -64,6 +64,8 @@ export const photos = {
     h: 1280,
     pos: '50% 50%',
   },
+  /** Miniatura do pós-reflexo: reflexo em pontos bem visível no topo da cabeça. */
+  reflexoPontos: { src: 'real-reflexo-barba', alt: 'Cliente de barba com reflexo em pontos loiros no cabelo crespo', w: 1080, h: 1350, pos: '50% 8%' },
   reflexo: { src: 'reflexo-cachos', alt: 'Cliente com cachos volumosos e reflexos dourados, com Jefinho ao fundo', w: 960, h: 1280, pos: '50% 35%' },
 } satisfies Record<string, Photo>
 
@@ -203,7 +205,7 @@ export const chemistry: ChemCase[] = [
     diagnosis: 'A mecha clara resseca primeiro.',
     text: 'No reflexo só as mechas passam pelo descolorante, então o cabelo fica com duas texturas. Se você trata tudo igual, a raiz fica oleosa e a mecha continua seca. O guia mostra onde vai cada coisa.',
     visual: renders.reflexo,
-    thumb: photos.reflexo,
+    thumb: photos.reflexoPontos,
     marks: [
       { x: 36, y: 40, label: 'Reflexo: aberto e seco' },
       { x: 62, y: 60, label: 'Fio natural: fechado' },

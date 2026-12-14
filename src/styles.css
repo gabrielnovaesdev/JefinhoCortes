@@ -668,57 +668,56 @@ html:not(.dark) .brand img {
   opacity: 0.75;
 }
 
-/* ─── Statement: band + manifesto ────────────────────────────────────────── */
+/* ─── Statement: the promise + the four types ──────────────────────────── */
 .statement {
-  padding-top: clamp(80px, 12vh, 140px);
+  padding-block: clamp(110px, 16vh, 190px) 0;
 }
-.band {
-  overflow: hidden;
-  padding-block: 10px;
-  border-block: 1px solid var(--line);
+.manifesto-eyebrow {
+  margin: 0 0 22px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
 }
-.band-track {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-}
-.band-set {
-  display: flex;
-  flex: none;
-}
-.band-item {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.36em;
-  padding-right: 0.36em;
+.manifesto-title {
+  max-width: 17ch;
+  margin: 0;
   font-family: var(--display);
-  font-size: clamp(2.6rem, 6vw, 5.4rem);
+  font-size: clamp(2.4rem, 5.6vw, 5.6rem);
   font-weight: 500;
+  line-height: 1;
   letter-spacing: -0.035em;
-  line-height: 1.15;
-  white-space: nowrap;
+  text-wrap: balance;
 }
-.band-item:nth-child(even) {
+.manifesto-title span {
   color: var(--mute-2);
 }
-.band-item svg {
-  width: 0.42em;
-  height: 0.42em;
-  color: var(--blue);
-}
-.manifesto {
-  padding-block: clamp(110px, 17vh, 210px) 0;
-}
-.manifesto p {
-  max-width: 1080px;
-  margin-inline: auto;
-  text-align: center;
+.manifesto-end {
+  --rule: 1;
+  position: relative;
+  margin: clamp(56px, 9vh, 110px) 0 0;
+  padding-top: 26px;
   font-family: var(--display);
-  font-size: clamp(1.8rem, 3.5vw, 3.3rem);
-  font-weight: 450;
-  line-height: 1.16;
-  letter-spacing: -0.024em;
+  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
   text-wrap: balance;
+}
+/* The rule above the answer draws in from the left on scroll. */
+.manifesto-end::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--text);
+  opacity: 0.22;
+  transform: scaleX(var(--rule));
+  transform-origin: left;
+}
+.manifesto-end span {
+  display: inline-block;
 }
 
 /* ─── Learn ──────────────────────────────────────────────────────────────── */
@@ -1892,7 +1891,7 @@ button.guide-hit {
   font-family: var(--sans);
   font-size: 14px;
   font-weight: 600;
-  color: var(--nut);
+  color: rgb(255 255 255 / 0.78);
 }
 .guide-info {
   position: absolute !important;

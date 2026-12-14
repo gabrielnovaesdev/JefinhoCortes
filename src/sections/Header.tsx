@@ -8,8 +8,8 @@ import { setTheme, useTheme } from '../lib/theme'
 const links = [
   ['seu-cabelo', 'Seu cabelo'],
   ['conteudo', 'Conteúdo'],
-  ['receitas', 'Receitas'],
   ['quimica', 'Nevou'],
+  ['receitas', 'Receitas'],
   ['duvidas', 'Dúvidas'],
 ] as const
 

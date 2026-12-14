@@ -66,11 +66,11 @@ export function App() {
         <Statement />
         <HairTypes />
         <Learn />
-        <Receipts />
         <Chemistry />
         <BeforeAfter />
         <Author />
         <Guides onPreview={open} />
+        <Receipts />
         <Offer />
         <Faq />
       </main>

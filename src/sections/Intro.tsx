@@ -71,16 +71,16 @@ export function Intro() {
     document.documentElement.classList.add('intro-lock')
     lockScroll(true)
     const split = word.current ? SplitText.create(word.current, { type: 'chars', charsClass: 'ch' }) : null
-    // The name comes up from under the mark as the glass lets go (present ≈ 2.4 s).
+    // The name comes up from under the mark as the glass lets go (present ≈ 1.2 s at double speed).
     // Explicit start and end: the name stays out of sight until its moment, whatever ran before.
     if (split) {
       gsap.set(word.current, { autoAlpha: 1 })
-      gsap.fromTo(split.chars, { yPercent: 110 }, { yPercent: 0, duration: 1, stagger: 0.028, delay: 2.35, ease: 'expo.out' })
+      gsap.fromTo(split.chars, { yPercent: 110 }, { yPercent: 0, duration: 0.7, stagger: 0.02, delay: 1.15, ease: 'expo.out' })
     }
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && leave(true)
     addEventListener('keydown', onKey)
     // Safety net: never hold the page longer than this, whatever the GPU does.
-    const t = setTimeout(() => leave(), 6000)
+    const t = setTimeout(() => leave(), 3500)
     return () => {
       clearTimeout(t)
       removeEventListener('keydown', onKey)
@@ -98,11 +98,12 @@ export function Intro() {
         logo={MARK}
         label="JefinhoDoCorte"
         loop={false}
+        speed={2}
         logoScale={0.62}
         finalScale={0.82}
         {...c}
         tuning={{ startZoom: 1.3 }}
-        onEnd={() => setTimeout(() => leave(), 520)}
+        onEnd={() => setTimeout(() => leave(), 260)}
         onFallback={() => setTimeout(() => leave(), 1400)}
       />
       <p ref={word} className="intro-word" aria-hidden>
