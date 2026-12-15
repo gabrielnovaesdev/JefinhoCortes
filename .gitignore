@@ -4,10 +4,6 @@ dist
 __pycache__/
 *.pyc
 
-# motion: renders e arquivos de trabalho pesados (os vídeos finais ficam em public/media)
-motion/out/
-motion/work/
-motion/v2/work/
 *.mov
 
 .vercel
