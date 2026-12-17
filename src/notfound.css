@@ -1,0 +1,124 @@
+/* 404: same ground, type and button as the landing page (styles.css), nothing else loaded. */
+:root {
+  --bg: #0c0c0d;
+  --text: #f1eee8;
+  --mute: #a5a19a;
+  --line-2: rgb(255 255 255 / 0.16);
+  --nut: #e3a23b;
+  --display: 'Funnel Display Variable', 'Funnel Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --sans: 'Funnel Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --gutter: clamp(18px, 3.4vw, 48px);
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html {
+  color-scheme: dark;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100svh;
+  padding: max(env(safe-area-inset-top), 0px) var(--gutter) max(env(safe-area-inset-bottom), 24px);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.nf-top {
+  padding-block: 28px;
+}
+.nf-brand {
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--mute);
+}
+.nf-brand b {
+  font-weight: 600;
+  color: var(--text);
+}
+.nf {
+  align-self: center;
+  display: grid;
+  justify-items: start;
+  gap: 22px;
+  width: min(100%, 760px);
+  margin-inline: auto;
+  padding-block: 48px 12vh;
+}
+.nf-code {
+  font-family: var(--display);
+  font-size: clamp(5.5rem, 22vw, 12rem);
+  font-weight: 600;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  color: rgb(255 255 255 / 0.1);
+  font-variant-numeric: tabular-nums;
+}
+h1 {
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 7vw, 4.4rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+h1 span {
+  color: var(--nut);
+}
+.nf-text {
+  max-width: 42ch;
+  color: var(--mute);
+  font-size: 1.1rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.nf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--bg);
+  font-weight: 600;
+  font-size: 1rem;
+  transition:
+    scale 0.16s var(--ease),
+    background-color 0.3s var(--ease);
+}
+.nf-btn svg {
+  transition: translate 0.4s var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nf-btn:hover {
+    background: #fff;
+  }
+  .nf-btn:hover svg {
+    translate: 3px 0;
+  }
+}
+.nf-btn:active {
+  scale: 0.97;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nf-btn,
+  .nf-btn svg {
+    transition: none;
+  }
+}
