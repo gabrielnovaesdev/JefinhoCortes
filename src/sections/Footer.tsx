@@ -1,123 +1,88 @@
-import { useRef } from 'react'
-import { Glass } from '../components/glass'
+import { useRef, type CSSProperties } from 'react'
 import { Pill } from '../components/ui'
+import { WordmarkFooter, type FooterColumn } from '../components/ui/wordmark-footer'
 import { brand, offer } from '../content'
 import { gsap, MQ, useMotion } from '../lib/motion'
 
-const columns = [
+const instagram = `https://www.instagram.com/${brand.handle.slice(1)}/`
+
+const columns: FooterColumn[] = [
   {
     title: 'O guia',
     links: [
-      ['#seu-cabelo', 'Seu cabelo'],
-      ['#conteudo', 'O que tem dentro'],
-      ['#quimica', 'Nevou e reflexo'],
-      ['#receitas', 'Receitas'],
+      { href: '#seu-cabelo', label: 'Seu cabelo' },
+      { href: '#conteudo', label: 'O que tem dentro' },
+      { href: '#quimica', label: 'Nevou e reflexo' },
+      { href: '#receitas', label: 'Receitas' },
     ],
   },
   {
     title: 'Compra',
     links: [
-      ['#oferta', 'Preço e garantia'],
-      ['#antes-e-depois', 'Antes e depois'],
-      ['#duvidas', 'Dúvidas'],
+      { href: '#oferta', label: 'Preço e garantia' },
+      { href: '#antes-e-depois', label: 'Antes e depois' },
+      { href: '#duvidas', label: 'Dúvidas' },
     ],
   },
   {
     title: 'Jefinho',
     links: [
-      ['#jefinho', 'Quem é o Jefinho'],
-      [`https://www.instagram.com/${brand.handle.slice(1)}/`, 'Instagram'],
+      { href: instagram, label: 'Instagram' },
     ],
   },
-] as const
+]
+
+// The footer's colours are the site's own, in both themes: text, muted text, and the amber
+// that the big name fades from.
+const tokens = {
+  '--ui-background': 'var(--bg)',
+  '--ui-foreground': 'var(--text)',
+  '--ui-muted': 'var(--mute)',
+  '--ui-primary': 'var(--nut)',
+  '--color-primary': 'var(--nut)',
+  '--font-display': 'var(--display)',
+} as CSSProperties
 
 /**
- * A quiet close, after the minimal footers of this year's award pages (Edgedrop, Lando Norris):
- * the last call and its button, a hairline, one line about the guide beside three short columns,
- * then the name set as large as the page is wide, and one line of small print.
+ * The last call and its button, then the footer: a line about the guide, three short columns
+ * (folded on phones), one line of small print, and the name set large, fading into the floor.
  */
 export function Footer() {
-  const root = useRef<HTMLElement>(null)
+  const root = useRef<HTMLDivElement>(null)
 
   useMotion(root, (mm, el) => {
     const q = gsap.utils.selector(el)
     mm.add(MQ.motion, () => {
-      // The big name rises out of the floor once, letter by letter, as it comes into view.
-      gsap.from(q('.foot-word > span > span'), {
-        yPercent: 105,
-        duration: 1.2,
-        stagger: 0.035,
-        ease: 'expo.out',
-        scrollTrigger: { trigger: q('.foot-word')[0], start: 'top 92%', once: true },
-      })
+      // The big name rises out of the floor once as it comes into view.
+      const word = q('footer > p[aria-hidden]')[0]
+      gsap.from(word, { yPercent: 35, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: word, start: 'top 95%', once: true } })
     })
   })
 
   return (
-    <footer className="footer closing" ref={root}>
-      <div className="wrap">
-        <div className="close-head">
-          <div>
-            <h2>Ressecado nunca mais. Começa hoje.</h2>
-            <p>Três PDFs com o tratamento do Jefinho pro seu tipo de cabelo, R$&nbsp;{offer.price} uma vez só.</p>
-          </div>
-          <Pill href="#oferta" size="lg" cta="final">
-            Quero o guia
-          </Pill>
+    <div className="closing" ref={root}>
+      <section className="wrap close-head" aria-labelledby="close-title">
+        <div>
+          <h2 id="close-title">Ressecado nunca mais. Começa hoje.</h2>
+          <p>Três PDFs com o tratamento do Jefinho pro seu tipo de cabelo, R$&nbsp;{offer.price} uma vez só.</p>
         </div>
+        <Pill href="#oferta" size="lg" cta="final">
+          Quero o guia
+        </Pill>
+      </section>
 
-        <div className="foot-main">
-          <div className="foot-brand">
-            <p>Guia digital de cuidado pro cabelo masculino, feito em casa com produto de mercado.</p>
-            <a href={`https://www.instagram.com/${brand.handle.slice(1)}/`} target="_blank" rel="noopener noreferrer">
-              {brand.handle}
-            </a>
-          </div>
-          <nav className="foot-cols" aria-label="Rodapé">
-            {columns.map((c) => (
-              <div key={c.title}>
-                <h3>{c.title}</h3>
-                <ul>
-                  {c.links.map(([href, label]) => (
-                    <li key={href}>
-                      <a href={href} {...(href.startsWith('http') && { target: '_blank', rel: 'noopener noreferrer' })}>
-                        {label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </nav>
-        </div>
-
-        <a className="foot-word" href="#inicio" aria-label={`${brand.name}, voltar ao início`}>
-          <span aria-hidden>
-            {[...'Jefinho'].map((c, i) => (
-              <span key={`a${i}`}>{c}</span>
-            ))}
-            {[...'DoCorte'].map((c, i) => (
-              <span key={`b${i}`} className="foot-word-accent">
-                {c}
-              </span>
-            ))}
-          </span>
-        </a>
-
-        <div className="foot-legal">
-          <p>
-            © {new Date().getFullYear()} {brand.name} · Pagamento processado pela Kiwify
-          </p>
-          <Glass asChild radius={999} blur={2} shadow="inset 0 0 0 1px rgb(var(--ink) / 0.12)">
-            <a href="#inicio" className="foot-top">
-              Voltar ao topo
-              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden>
-                <path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </a>
-          </Glass>
-        </div>
-      </div>
-    </footer>
+      <WordmarkFooter
+        className="wordmark-footer"
+        style={tokens}
+        name={brand.name}
+        legalName={`${brand.name} · Pagamento processado pela Kiwify`}
+        year={new Date().getFullYear()}
+        description="Guia digital de cuidado pro cabelo masculino, feito em casa com produto de mercado."
+        status="Pagamento único, acesso na hora"
+        navLabel="Rodapé"
+        columns={columns}
+        credit={{ label: 'Feito por @gb__novaes', href: 'https://www.instagram.com/gb__novaes/' }}
+      />
+    </div>
   )
 }

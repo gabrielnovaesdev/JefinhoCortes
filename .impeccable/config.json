@@ -83,6 +83,24 @@
         ],
         "createdAt": "2026-12-12T06:32:22.670Z",
         "reason": "Claude: false positive, <Img> component always sets src from the page manifest"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/sections/Statement.tsx"
+        ],
+        "createdAt": "2026-12-17T15:24:38.598Z",
+        "reason": "Claude: false positive; L57 is the project's <Img> component, which builds src from pages.sumario; empty alt is intentional because the card's text names it"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/components/ui/wordmark-footer.tsx"
+        ],
+        "createdAt": "2026-12-17T15:28:46.356Z",
+        "reason": "user requested this footer: the large name fading into the background is its defining element"
       }
     ]
   }

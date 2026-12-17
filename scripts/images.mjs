@@ -1,5 +1,6 @@
 // Gera as versões otimizadas (AVIF + WebP) das fotos e páginas do guia.
 // Originais em assets-src/, saída em public/media/.  Rode com: npm run images
+// Só algumas: npm run images -- hero-   (processa os nomes que começam com o filtro)
 import sharp from 'sharp'
 import { mkdir, readdir } from 'node:fs/promises'
 import { basename, extname, join } from 'node:path'
@@ -11,7 +12,8 @@ await mkdir(OUT, { recursive: true })
 const photoWidths = [480, 800, 1200]
 const pageWidths = [720, 1450]
 
-const files = await readdir(SRC)
+const only = process.argv[2]
+const files = (await readdir(SRC)).filter((f) => !only || f.startsWith(only))
 for (const file of files) {
   const name = basename(file, extname(file))
   const isPage = name.startsWith('pagina-')

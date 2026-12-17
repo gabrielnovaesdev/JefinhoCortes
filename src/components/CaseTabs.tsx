@@ -3,6 +3,7 @@ import { Glass } from './glass'
 import { Icon, Img, Pill } from './ui'
 import type { ChemCase } from '../content'
 import { blurIn, gsap, MQ, riseIn, useMotion } from '../lib/motion'
+import { PICK, picked } from '../lib/pick'
 
 /**
  * A row of tabs over one panel: the picture (annotated when the case has marks), how the hair
@@ -12,8 +13,19 @@ export function CaseTabs({ cases, label, cta, id, variant }: { cases: ChemCase[]
   const root = useRef<HTMLDivElement>(null)
   const stage = useRef<HTMLDivElement>(null)
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
-  const [i, setI] = useState(0)
+  const [i, setI] = useState(() => Math.max(0, cases.findIndex((c) => c.id === picked[id])))
   const cur = cases[i]
+
+  // A link elsewhere on the page (the hero's four cards) can open this on a given case.
+  useEffect(() => {
+    const pick = (e: Event) => {
+      const d = (e as CustomEvent<{ group: string; id: string }>).detail
+      const n = cases.findIndex((c) => c.id === d.id)
+      if (d.group === id && n >= 0) setI(n)
+    }
+    addEventListener(PICK, pick)
+    return () => removeEventListener(PICK, pick)
+  }, [cases, id])
 
   useMotion(root, (mm, el) => {
     const q = gsap.utils.selector(el)

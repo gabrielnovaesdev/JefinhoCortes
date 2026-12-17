@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { Author } from './sections/Author'
 import { BeforeAfter } from './sections/BeforeAfter'
 import { Chemistry } from './sections/Chemistry'
 import { Dock } from './sections/Dock'
@@ -19,12 +18,11 @@ import { Statement } from './sections/Statement'
  */
 export function Sections({ onPreview, onDone }: { onPreview: (from?: Element | null) => void; onDone: () => void }) {
   const list = [
-    <Statement key="st" />,
+    <Statement key="st" onPreview={onPreview} />,
     <HairTypes key="ht" />,
     <Learn key="le" />,
     <Chemistry key="ch" />,
     <BeforeAfter key="ba" />,
-    <Author key="au" />,
     <Guides key="gu" onPreview={onPreview} />,
     <Receipts key="re" />,
     <Offer key="of" />,
