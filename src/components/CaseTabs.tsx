@@ -122,7 +122,7 @@ export function CaseTabs({ cases, label, cta, id, variant }: { cases: ChemCase[]
             <h3>{cur.diagnosis}</h3>
             <p>{cur.text}</p>
             <div className="chem-guide">
-              <p className="chem-label">O que o guia te dá</p>
+              <p className="chem-label">O que você leva</p>
               <ul>
                 {cur.guide.map((g) => (
                   <li key={g}>

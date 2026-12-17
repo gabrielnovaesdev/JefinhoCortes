@@ -71,7 +71,7 @@ export function Offer() {
         <div className="offer-wall" aria-hidden />
         <div className="offer-inner">
           <h2 className="h2" id="offer-title">
-            Leva os três guias juntos.
+            Tudo junto. Um preço só.
           </h2>
           <Glass tone="dark" blur={10} radius={30} className="offer-card" shadow="none">
             <div className="offer-top">
