@@ -39,7 +39,6 @@ export const photos = {
     pos: '58% 30%',
   },
   platinado: { src: 'platinado', alt: 'Cliente sorrindo com o cabelo curto platinado, o famoso nevou', w: 1086, h: 1448, pos: '50% 30%' },
-  ondulado: { src: 'ondulado', alt: 'Cabelo curto ondulado, molhado e finalizado, visto de perfil', w: 1086, h: 1448, pos: '50% 35%' },
   crespo: { src: 'crespo', alt: 'Cliente de frente, com cabelo crespo curto, na cadeira da barbearia', w: 1086, h: 1448, pos: '50% 30%' },
   jefinho: {
     src: 'jefinho-cliente',
@@ -48,7 +47,6 @@ export const photos = {
     h: 1448,
     pos: '50% 25%',
   },
-  liso: { src: 'liso-topo', alt: 'Cabelo preto e liso visto de cima, com brilho depois do tratamento', w: 960, h: 1280, pos: '55% 50%' },
   receita: {
     src: 'receita-maizena',
     alt: 'Jefinho despejando maizena na tampa de um pote de creme de tratamento que o cliente segura',
@@ -202,6 +200,14 @@ export const chemistry: ChemCase[] = [
 ]
 
 // O foco da página: o guia trata os 4 tipos. A landing conta o porquê e o que tem no guia, nunca a receita inteira.
+/** The four clients of the hero, each over the barbershop (scripts/compose-types.mjs). */
+const types = {
+  liso: { src: 'tipo-liso', alt: 'Cabelo preto e liso visto de cima, com o redemoinho à mostra, na barbearia', w: 1024, h: 1536, pos: '50% 22%' },
+  ondulado: { src: 'tipo-ondulado', alt: 'Cliente de perfil, com cabelo curto ondulado e barba, na barbearia', w: 1024, h: 1536, pos: '50% 22%' },
+  cacheado: { src: 'tipo-cacheado', alt: 'Cachos definidos e brilhantes, com degradê na lateral, na barbearia', w: 1024, h: 1536, pos: '50% 22%' },
+  crespo: { src: 'tipo-crespo', alt: 'Cliente de frente, com cabelo crespo curto e barba, na barbearia', w: 1024, h: 1536, pos: '50% 22%' },
+} satisfies Record<string, Photo>
+
 export const hairTypes: (ChemCase & { label: string })[] = [
   {
     id: 'liso',
@@ -210,8 +216,8 @@ export const hairTypes: (ChemCase & { label: string })[] = [
     kicker: 'Tipo 1',
     diagnosis: 'Raiz oleosa, ponta seca.',
     text: 'No fio reto a oleosidade desce fácil e pesa na raiz, enquanto a ponta fica sem nada. O cuidado do liso é dar brilho e maciez sem deixar o cabelo murcho.',
-    visual: photos.liso,
-    thumb: photos.liso,
+    visual: types.liso,
+    thumb: types.liso,
     marks: [],
     signs: ['Raiz oleosa já no segundo dia', 'Ponta áspera e sem brilho', 'Fica murcho com creme pesado'],
     guide: ['Duas receitas caseiras feitas pro liso', 'Onde passar o produto e onde não passar', 'Cronograma pra fio opaco e sem vida'],
@@ -224,8 +230,8 @@ export const hairTypes: (ChemCase & { label: string })[] = [
     kicker: 'Tipo 2',
     diagnosis: 'Pesou, a onda some. Secou, vira frizz.',
     text: 'O ondulado vive no meio do caminho: produto demais desmancha o S, produto de menos arma o cabelo. O guia mostra como hidratar e definir sem tirar a leveza.',
-    visual: photos.ondulado,
-    thumb: photos.ondulado,
+    visual: types.ondulado,
+    thumb: types.ondulado,
     marks: [],
     signs: ['A onda some no meio do dia', 'Frizz em dia úmido', 'Raiz lisa e ponta armada'],
     guide: ['Duas receitas caseiras feitas pro ondulado', 'A finalização que define sem pesar (bônus)', 'Cronograma pra frizz e falta de definição'],
@@ -238,8 +244,8 @@ export const hairTypes: (ChemCase & { label: string })[] = [
     kicker: 'Tipo 3',
     diagnosis: 'Cacho seco perde a definição.',
     text: 'Quanto mais curva, mais difícil a oleosidade natural chegar até a ponta. O cacho precisa de umectação e hidratação na frequência certa pra continuar definido e não embaraçar.',
-    visual: photos.cachos,
-    thumb: photos.cachos,
+    visual: types.cacheado,
+    thumb: types.cacheado,
     marks: [],
     signs: ['Embaraça fácil', 'O cacho abre e vira só volume', 'Ponta ressecada e espigada'],
     guide: ['Duas receitas caseiras feitas pro cacheado', 'Fitagem mecha por mecha (bônus)', 'Cronograma de nutrição pra cachos e crespos'],
@@ -252,8 +258,8 @@ export const hairTypes: (ChemCase & { label: string })[] = [
     kicker: 'Tipo 4',
     diagnosis: 'É o fio que mais resseca.',
     text: 'A curva fechada em espiral segura a oleosidade perto da raiz, e o comprimento fica com sede. Hidratar e nutrir é o que deixa o crespo macio, com brilho e sem quebrar.',
-    visual: photos.crespo,
-    thumb: photos.crespo,
+    visual: types.crespo,
+    thumb: types.crespo,
     marks: [],
     signs: ['Áspero mesmo depois de lavar', 'Quebra quando penteia', 'Encolhe e parece menor do que é'],
     guide: ['Duas receitas caseiras feitas pro crespo', 'Umectação com óleo de cozinha, menos de R$ 0,50', 'Cronograma de nutrição pra cachos e crespos'],

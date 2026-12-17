@@ -3026,8 +3026,15 @@ body {
 .case-types .chem-tabs {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
+/* The photos are the hero's portrait cards, so the client always fills the width: square on a
+   wide screen (a portrait frame would be taller than the screen), portrait on a phone. */
 .case-types .chem-visual {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
+}
+@media (max-width: 960px) {
+  .case-types .chem-visual {
+    aspect-ratio: 4 / 5;
+  }
 }
 .case-types .chem-visual img {
   object-position: var(--pos, 50% 35%);
