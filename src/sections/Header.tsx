@@ -153,7 +153,7 @@ export function Header() {
             <span aria-hidden />
           </button>
           <Pill href="#oferta" cta="header" icon="arrowUpRight" className="header-cta">
-            Quero o guia <span className="header-price">· R$&nbsp;{offer.price}</span>
+            Quero meu guia <span className="header-price">· R$&nbsp;{offer.price}</span>
           </Pill>
         </div>
       </Glass>

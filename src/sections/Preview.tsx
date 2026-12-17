@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import { Glass, GlassButton } from '../components/glass'
 import { Icon, Img, Pill } from '../components/ui'
-import { guides, pages, pagesLabel } from '../content'
+import { pages } from '../content'
 import { blurIn, gsap, lockScroll, scrollToId } from '../lib/motion'
 
 const list = [
-  { page: pages.sumario, caption: 'Ressecado Nunca Mais · Sumário' },
-  { page: pages.tipos, caption: 'Bônus 02 · Descobrindo Meu Tipo de Cabelo' },
+  { page: pages.sumario, caption: 'Ressecado Nunca Mais · O que você vai aprender' },
+  { page: pages.tipos, caption: 'Bônus exclusivo · Descobrindo Meu Tipo de Cabelo' },
 ]
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -115,7 +115,7 @@ export function Preview({ open, onOpenChange, origin }: { open: boolean; onOpenC
     >
       <Glass ref={pane} tone="dark" blur={14} radius={28} className="preview-pane" shadow="none">
         <h2 id="preview-title">Uma espiada no guia</h2>
-        <p id="preview-desc">Páginas reais dos PDFs. O pacote completo tem {pagesLabel(guides.reduce((n, g) => n + g.pages, 0))}.</p>
+        <p id="preview-desc">Um pedaço do que te espera lá dentro.</p>
         <div className="preview-page">
           <Img photo={cur.page} page sizes="(max-width: 960px) 94vw, 920px" />
         </div>
@@ -141,7 +141,7 @@ export function Preview({ open, onOpenChange, origin }: { open: boolean; onOpenC
               setTimeout(() => scrollToId('oferta'), 60)
             }}
           >
-            Quero o guia
+            Quero meu guia
           </Pill>
         </div>
       </Glass>

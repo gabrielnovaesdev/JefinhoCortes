@@ -12,7 +12,7 @@ export function StructuredData() {
       '@type': 'Product',
       name: offer.product,
       description:
-        'Guia digital em PDF pra tratar cabelo ressecado em casa com produto de mercado: receitas pra liso, ondulado, cacheado e crespo, 4 cronogramas capilares e 2 bônus.',
+        'Guia pra tratar cabelo ressecado em casa com produto de mercado: receitas pra liso, ondulado, cacheado e crespo, 4 cronogramas capilares e 2 bônus.',
       image: `${SITE}og-image.jpg`,
       brand: { '@type': 'Brand', name: brand.name },
       offers: {

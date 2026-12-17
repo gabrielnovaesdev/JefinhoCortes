@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { Glass } from '../components/glass'
 import { Icon, Img } from '../components/ui'
-import { guides, pagesLabel } from '../content'
+import { guides } from '../content'
 import { gsap, MQ, useMotion, useTilt } from '../lib/motion'
 
 // Each guide gets a still life of its own (generated, no people), in one series: dark stone, warm side light.
@@ -41,9 +41,9 @@ export function Guides({ onPreview }: { onPreview: (from?: Element | null) => vo
       <div className="wrap">
         <header className="sec-head">
           <h2 className="h2" id="guides-title">
-            Três PDFs. Lê no celular, consulta sempre.
+            Aprenda. Aplique. Tenha sempre à mão.
           </h2>
-          <p className="sec-sub">O guia principal e dois bônus, organizados por capítulo. Não precisa instalar nada.</p>
+          <p className="sec-sub">Um guia direto ao ponto e dois bônus exclusivos. Abre no celular, sem instalar nada.</p>
         </header>
         <ul className="guides">
           {guides.map((g, k) => (
@@ -71,13 +71,11 @@ function Guide({ g, cover, onPreview }: { g: (typeof guides)[number]; cover: (ty
       </div>
       <Glass tone="dark" blur={10} radius={20} className="guide-info">
         <h3>{g.title}</h3>
-        <span className="guide-kind">
-          {g.kind} · {pagesLabel(g.pages)}
-        </span>
+        <span className="guide-kind">{g.kind}</span>
         <p>{g.note}</p>
         {onPreview && (
           <span className="guide-more">
-            Ver páginas <Icon n="arrow" />
+            Ver por dentro <Icon n="arrow" />
           </span>
         )}
       </Glass>

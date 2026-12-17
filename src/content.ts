@@ -25,7 +25,6 @@ export const brand = {
 }
 
 /** "1 página", "12 páginas". */
-export const pagesLabel = (n: number) => `${n} ${n === 1 ? 'página' : 'páginas'}`
 
 export type Photo = { src: string; alt: string; w: number; h: number; pos?: string }
 
@@ -68,8 +67,8 @@ export const photos = {
 
 /** Páginas reais do guia (capturas dos PDFs). */
 export const pages = {
-  sumario: { src: 'pagina-sumario', alt: 'Página do sumário do guia Ressecado Nunca Mais, com oito capítulos', w: 1450, h: 981 },
-  tipos: { src: 'pagina-tipos', alt: 'Página "Os 4 tipos de cabelo masculino" do bônus Descobrindo Meu Tipo de Cabelo', w: 1450, h: 816 },
+  sumario: { src: 'pagina-sumario', alt: 'O que você aprende no guia Ressecado Nunca Mais: oito partes, do diagnóstico à finalização', w: 1450, h: 981 },
+  tipos: { src: 'pagina-tipos', alt: 'Os 4 tipos de cabelo masculino, do bônus Descobrindo Meu Tipo de Cabelo', w: 1450, h: 816 },
 }
 
 // Na ordem e numeração dos próprios PDFs (o guia chama Finalizando de Bônus 1).
@@ -77,19 +76,16 @@ export const guides = [
   {
     title: 'Ressecado Nunca Mais',
     kind: 'Guia principal',
-    pages: 12,
     note: 'Receitas caseiras pra cada tipo de cabelo, 4 cronogramas capilares e os produtos baratos que salvam.',
   },
   {
     title: 'Finalizando Meu Cabelo',
-    kind: 'Bônus 01',
-    pages: 10,
+    kind: 'Bônus exclusivo',
     note: 'Fitagem, dedoliss e amassar: a finalização do seu tipo, mais o modo turbo pros dias de pressa.',
   },
   {
     title: 'Descobrindo Meu Tipo de Cabelo',
-    kind: 'Bônus 02',
-    pages: 10,
+    kind: 'Bônus exclusivo',
     note: 'O teste em 3 passos e o teste do encolhimento pra saber se o seu fio é tipo 1, 2, 3 ou 4.',
   },
 ]
@@ -101,19 +97,19 @@ export const guides = [
  */
 export const comparisons = [
   {
-    id: 'cachos',
-    label: 'Cachos',
-    before: { ...photos.cacheadoAntes, pos: '50% 45%' },
-    after: { ...photos.cachos, alt: 'Depois: cachos curtos definidos e brilhantes, com degradê na lateral', pos: '50% 50%' },
-    note: 'Corte com degradê e cacho definido mecha por mecha',
-    demo: false,
-  },
-  {
     id: 'nevou',
     label: 'Nevou',
     before: { ...photos.crespo, pos: '50% 10%' },
     after: { ...photos.platinado, alt: 'O mesmo cliente depois do nevou, cabelo curto platinado', pos: '50% 58%' },
     note: 'Nevou feito na cadeira do barbeiro',
+    demo: false,
+  },
+  {
+    id: 'cachos',
+    label: 'Cachos',
+    before: { ...photos.cacheadoAntes, pos: '50% 45%' },
+    after: { ...photos.cachos, alt: 'Depois: cachos curtos definidos e brilhantes, com degradê na lateral', pos: '50% 50%' },
+    note: 'Corte com degradê e cacho definido mecha por mecha',
     demo: false,
   },
 ]
@@ -322,15 +318,15 @@ export const faq = [
   },
   {
     q: 'Como eu recebo?',
-    a: 'São três arquivos em PDF. Depois da confirmação do pagamento, você recebe o acesso pela plataforma de compra e lê no celular, no tablet ou no computador.',
+    a: 'Na hora. Assim que o pagamento confirma, o acesso chega e você abre direto no celular, no tablet ou no computador.',
   },
   {
     q: 'E se eu não gostar?',
-    a: 'Compra pela internet tem 7 dias de direito de arrependimento (art. 49 do Código de Defesa do Consumidor). Pede o reembolso pela plataforma de compra dentro desse prazo.',
+    a: 'Compra pela internet tem 7 dias de direito de arrependimento (art. 49 do Código de Defesa do Consumidor). Pede o reembolso nesse prazo e o dinheiro volta pra você.',
   },
   {
     q: 'É um aplicativo?',
-    a: 'Não. É um guia digital em PDF, organizado por capítulos, pra consultar sempre que precisar. Não precisa instalar nada.',
+    a: 'Não precisa baixar nada. Abre direto no celular e fica com você pra consultar sempre que precisar.',
   },
 ]
 

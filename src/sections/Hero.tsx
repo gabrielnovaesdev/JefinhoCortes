@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Img, Pill } from '../components/ui'
 import type { SplitText } from '../lib/motion'
-import { guides, offer, pagesLabel, type Photo } from '../content'
+import { guides, offer, type Photo } from '../content'
 import { afterIntro, gsap, linesUp, MQ, useMotion } from '../lib/motion'
 
-const totalPages = guides.reduce((n, g) => n + g.pages, 0)
 const num = (v: string) => Number(v.replace(/\./g, '').replace(',', '.'))
 // Discount shown next to the struck price, only when there is a real "de" price.
 const off = offer.priceFrom ? Math.round((1 - num(offer.price) / num(offer.priceFrom)) * 100) : 0
@@ -99,7 +98,7 @@ export function Hero({ onPreview }: { onPreview: (from?: Element | null) => void
     <section className="hero" id="inicio" ref={root} aria-labelledby="hero-title">
       <div className="wrap hero-grid">
         <p className="hero-meta hero-meta-r">
-          {guides.length} PDFs · {pagesLabel(totalPages)}
+          Guia + {guides.length - 1} bônus exclusivos
           <br />
           pagamento único, sem mensalidade
         </p>
@@ -129,7 +128,7 @@ export function Hero({ onPreview }: { onPreview: (from?: Element | null) => void
           </div>
           <div className="hero-actions">
             <Pill href="#oferta" size="lg" cta="hero">
-              Quero o guia
+              Quero meu guia
             </Pill>
             <Pill variant="dark" size="lg" icon="eye" onClick={(e) => onPreview(e.currentTarget)} cta="hero-preview">
               Ver por dentro

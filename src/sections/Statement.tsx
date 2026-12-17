@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { Glass } from '../components/glass'
 import { Img } from '../components/ui'
-import { guides, pages, pagesLabel } from '../content'
+import { guides, pages } from '../content'
 import { gsap, linesUp, MQ, useMotion } from '../lib/motion'
 import type { SplitText } from '../lib/motion'
 
@@ -11,7 +11,6 @@ import type { SplitText } from '../lib/motion'
  * a rule draws under it from the left and the answer follows. Beside the headline, the guide
  * itself: a glass card with its contents page, which opens the pages.
  */
-const totalPages = guides.reduce((n, g) => n + g.pages, 0)
 
 export function Statement({ onPreview }: { onPreview: (from?: Element | null) => void }) {
   const root = useRef<HTMLElement>(null)
@@ -57,9 +56,9 @@ export function Statement({ onPreview }: { onPreview: (from?: Element | null) =>
               <Img photo={pages.sumario} page sizes="(max-width: 960px) 70vw, 320px" alt="" />
             </span>
             <strong>
-              {guides.length} guias · {pagesLabel(totalPages)}
+              Guia + {guides.length - 1} bônus
             </strong>
-            <span>Folhear as páginas</span>
+            <span>Ver por dentro</span>
           </Glass>
         </button>
         <p className="manifesto-end">

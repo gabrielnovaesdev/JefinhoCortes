@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Glass } from '../components/glass'
 import { Icon, Pill } from '../components/ui'
-import { guides, offer, pagesLabel } from '../content'
+import { guides, offer } from '../content'
 import { gsap, MQ, ScrollTrigger, useMotion } from '../lib/motion'
 
 /** Percentage off, from the two prices in content.ts ("99,90" → 99.9). */
@@ -53,16 +53,16 @@ export function Offer() {
   const [main, ...bonus] = guides
   const items = [
     <>
-      <b>{main.title}</b>, guia principal com {pagesLabel(main.pages)}
+      <b>{main.title}</b>, o guia completo
     </>,
     <>11 receitas pra liso, ondulado, cacheado e crespo, com o preço de cada ingrediente</>,
     <>4 cronogramas capilares de 4 semanas</>,
     ...bonus.map((g) => (
       <>
-        <b>{g.title}</b>, {g.kind.toLowerCase()} com {pagesLabel(g.pages)}
+        <b>{g.title}</b>, bônus exclusivo
       </>
     )),
-    <>Lê no celular, no tablet ou no computador</>,
+    <>Acesso na hora, direto no celular</>,
   ]
 
   return (
@@ -107,10 +107,10 @@ export function Offer() {
             <div className="offer-safe">
               <Icon n="shield" />
               <p>
-                <b>7 dias pra desistir.</b> Não gostou? Pede o reembolso pela plataforma, como garante o Código de Defesa do Consumidor.
+                <b>7 dias de garantia.</b> Não curtiu? Pede o reembolso e o dinheiro volta pra você.
               </p>
             </div>
-            <p className="offer-fine">Depois da confirmação do pagamento, o acesso chega pela plataforma de compra.</p>
+            <p className="offer-fine">Pagamento confirmado, acesso liberado na hora.</p>
             {import.meta.env.DEV && offer.priceIsDraft && <p className="dev-note">Preço ilustrativo: confirme o preço e o preço "de" em src/content.ts</p>}
             {import.meta.env.DEV && offer.checkoutUrl.startsWith('#') && <p className="dev-note">Falta colar a URL do checkout em src/content.ts</p>}
           </Glass>

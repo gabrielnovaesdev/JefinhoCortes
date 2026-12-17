@@ -64,10 +64,10 @@ export function Footer() {
       <section className="wrap close-head" aria-labelledby="close-title">
         <div>
           <h2 id="close-title">Ressecado nunca mais. Começa hoje.</h2>
-          <p>Três PDFs com o tratamento do Jefinho pro seu tipo de cabelo, R$&nbsp;{offer.price} uma vez só.</p>
+          <p>O tratamento do Jefinho pro seu tipo de cabelo, por R$&nbsp;{offer.price} uma vez só.</p>
         </div>
         <Pill href="#oferta" size="lg" cta="final">
-          Quero o guia
+          Quero meu guia
         </Pill>
       </section>
 
@@ -77,7 +77,7 @@ export function Footer() {
         name={brand.name}
         legalName={`${brand.name} · Pagamento processado pela Kiwify`}
         year={new Date().getFullYear()}
-        description="Guia digital de cuidado pro cabelo masculino, feito em casa com produto de mercado."
+        description="O cuidado de barbeiro pro seu cabelo, feito em casa com produto de mercado."
         status="Pagamento único, acesso na hora"
         navLabel="Rodapé"
         columns={columns}
