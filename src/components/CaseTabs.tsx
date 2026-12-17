@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
-import { Glass } from './glass'
 import { HairGlyph } from './HairGlyph'
 import { Icon, Img, Pill } from './ui'
 import type { ChemCase } from '../content'
@@ -60,88 +59,86 @@ export function CaseTabs({ cases, label, cta, id, variant }: { cases: ChemCase[]
     <div className={variant ? `case-tabs ${variant}` : 'case-tabs'} ref={root}>
       <div className="chem-tabs" role="tablist" aria-label={label} onKeyDown={onKey}>
         {cases.map((c, k) => (
-          // Each tab is clear glass with a light frost, no rim: the outline is a faint hairline.
-          <Glass asChild key={c.id} blur={4} radius={22} shadow="var(--card-shadow)">
-            <button
-              ref={(b) => {
-                tabs.current[k] = b
-              }}
-              role="tab"
-              id={`${id}-tab-${c.id}`}
-              aria-selected={k === i}
-              aria-controls={`${id}-panel`}
-              tabIndex={k === i ? 0 : -1}
-              className="chem-tab"
-              onClick={() => setI(k)}
-            >
-              <span className={c.curl ? 'chem-thumb chem-curl' : 'chem-thumb'} aria-hidden>
-                {c.curl ? <HairGlyph curl={c.curl} /> : c.thumb && <Img photo={c.thumb} sizes="56px" alt="" />}
-              </span>
-              <span className="chem-text">
-                <span className="chem-name">{c.title}</span>
-                <span className="chem-kicker">{c.kicker}</span>
-              </span>
-            </button>
-          </Glass>
+          // Plain tabs, not Glass: over the flat page ground the refraction showed nothing, and the
+          // SVG backdrop filters (one per tab and the panel) cut scrolling here to about a quarter.
+          <button
+            key={c.id}
+            ref={(b) => {
+              tabs.current[k] = b
+            }}
+            role="tab"
+            id={`${id}-tab-${c.id}`}
+            aria-selected={k === i}
+            aria-controls={`${id}-panel`}
+            tabIndex={k === i ? 0 : -1}
+            className="chem-tab"
+            onClick={() => setI(k)}
+          >
+            <span className={c.curl ? 'chem-thumb chem-curl' : 'chem-thumb'} aria-hidden>
+              {c.curl ? <HairGlyph curl={c.curl} /> : c.thumb && <Img photo={c.thumb} sizes="56px" alt="" />}
+            </span>
+            <span className="chem-text">
+              <span className="chem-name">{c.title}</span>
+              <span className="chem-kicker">{c.kicker}</span>
+            </span>
+          </button>
         ))}
       </div>
 
-      <Glass asChild blur={4} radius="var(--r-xl)" shadow="var(--card-shadow)">
-        <div className="chem-stage" ref={stage} role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${cur.id}`}>
-          <div className="chem-left">
-            <figure className="chem-visual" key={cur.id}>
-              <Img photo={cur.visual} sizes="(max-width: 960px) 92vw, 680px" />
-              {cur.marks.map((m, k) => (
-                <span
-                  key={k}
-                  className={`mark ${m.x > 60 ? 'mark-l' : 'mark-r'}`}
-                  style={{
-                    left: `${m.x}%`,
-                    top: `${m.y}%`,
-                    animationDelay: `${0.35 + k * 0.18}s`,
-                  }}
-                >
-                  <i aria-hidden />
-                  <em>{m.label}</em>
-                </span>
+      <div className="chem-stage" ref={stage} role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${cur.id}`}>
+        <div className="chem-left">
+          <figure className="chem-visual" key={cur.id}>
+            <Img photo={cur.visual} sizes="(max-width: 960px) 92vw, 680px" />
+            {cur.marks.map((m, k) => (
+              <span
+                key={k}
+                className={`mark ${m.x > 60 ? 'mark-l' : 'mark-r'}`}
+                style={{
+                  left: `${m.x}%`,
+                  top: `${m.y}%`,
+                  animationDelay: `${0.35 + k * 0.18}s`,
+                }}
+              >
+                <i aria-hidden />
+                <em>{m.label}</em>
+              </span>
+            ))}
+          </figure>
+          <div className="chem-signs">
+            <p className="chem-label">Como o fio avisa</p>
+            <ul>
+              {cur.signs.map((s, k) => (
+                <li key={s}>
+                  <span aria-hidden>{String(k + 1).padStart(2, '0')}</span>
+                  {s}
+                </li>
               ))}
-            </figure>
-            <div className="chem-signs">
-              <p className="chem-label">Como o fio avisa</p>
-              <ul>
-                {cur.signs.map((s, k) => (
-                  <li key={s}>
-                    <span aria-hidden>{String(k + 1).padStart(2, '0')}</span>
-                    {s}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <div className="chem-copy">
-            <h3>{cur.diagnosis}</h3>
-            <p>{cur.text}</p>
-            <div className="chem-guide">
-              <p className="chem-label">O que você leva</p>
-              <ul>
-                {cur.guide.map((g) => (
-                  <li key={g}>
-                    <Icon n="check" />
-                    {g}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <p className="chem-avoid">
-              <strong>Evite:</strong> {cur.avoid}
-            </p>
-            <Pill href="#oferta" variant="dark" cta={`${id}-${cur.id}`}>
-              {cta(cur)}
-            </Pill>
+            </ul>
           </div>
         </div>
-      </Glass>
+
+        <div className="chem-copy">
+          <h3>{cur.diagnosis}</h3>
+          <p>{cur.text}</p>
+          <div className="chem-guide">
+            <p className="chem-label">O que você leva</p>
+            <ul>
+              {cur.guide.map((g) => (
+                <li key={g}>
+                  <Icon n="check" />
+                  {g}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p className="chem-avoid">
+            <strong>Evite:</strong> {cur.avoid}
+          </p>
+          <Pill href="#oferta" variant="dark" cta={`${id}-${cur.id}`}>
+            {cta(cur)}
+          </Pill>
+        </div>
+      </div>
     </div>
   )
 }

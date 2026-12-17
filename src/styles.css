@@ -1540,10 +1540,11 @@ p {
   padding: 12px 16px 12px 12px;
   border: 0;
   border-radius: 22px;
-  /* Liquid glass (CaseTabs): a faint veil so the tab still reads over the flat page, a hairline
-     for the outline. The glass paints its shadow from --card-shadow. */
+  /* A faint veil so the tab still reads over the flat page, a hairline
+     for the outline. The shadow comes from --card-shadow. */
   background: rgb(var(--ink) / 0.03);
   --card-shadow: inset 0 0 0 1px var(--line);
+  box-shadow: var(--card-shadow);
   text-align: left;
   cursor: pointer;
   overflow: hidden;
@@ -1653,6 +1654,7 @@ p {
   border-radius: var(--r-xl);
   background: rgb(var(--ink) / 0.03);
   --card-shadow: inset 0 0 0 1px var(--line);
+  box-shadow: var(--card-shadow);
 }
 .chem-left {
   display: grid;
@@ -2095,6 +2097,16 @@ button.guide-hit {
 .guide:hover .type-cover img {
   translate: 0 0;
 }
+/* The covers are photos with heads near the top: a shade keeps the title readable over them. */
+.type-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 55%;
+  z-index: -1;
+  background: linear-gradient(to bottom, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.35) 55%, transparent);
+  pointer-events: none;
+}
 .type-cover span {
   font-size: clamp(2.2rem, 3.4vw, 3.1rem);
   font-weight: 600;
@@ -2120,6 +2132,12 @@ button.guide-hit {
   flex-direction: column;
   min-height: 170px;
   padding: 18px 20px 18px;
+  border-radius: 20px;
+  color: rgb(241 238 232);
+  isolation: isolate;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.1), 0 8px 24px -6px rgb(0 0 0 / 0.16);
   transition: translate 0.6s var(--ease);
 }
 .guide:hover .guide-info {
@@ -2490,6 +2508,7 @@ button.guide-hit {
   /* Liquid glass like the hair type tabs: faint veil, hairline, no white rim. */
   background: rgb(var(--ink) / 0.03);
   --card-shadow: inset 0 0 0 1px var(--line);
+  box-shadow: var(--card-shadow);
   transition:
     background-color 0.45s var(--ease),
     box-shadow 0.45s var(--ease);

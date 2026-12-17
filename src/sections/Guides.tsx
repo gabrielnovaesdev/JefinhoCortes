@@ -1,15 +1,14 @@
 import { useRef } from 'react'
-import { Glass } from '../components/glass'
 import { Icon, Img } from '../components/ui'
 import { guides } from '../content'
 import { gsap, MQ, useMotion, useTilt } from '../lib/motion'
 
-// Each guide gets a still life of its own (generated, no people), in one series: dark stone, warm side light.
-// The title is set over the empty top third by the page, not baked into the picture.
+// Each guide gets a photo of its own, in one series: warm lamp light, dark room.
+// The title is set over the top of the picture by the page (with a shade behind it), not baked in.
 const covers = [
-  { img: { src: 'capa-guia', alt: '', w: 1055, h: 1491, pos: '50% 100%' }, lines: ['Ressecado', 'Nunca Mais'], tag: 'Receitas · Cronograma · Produtos' },
-  { img: { src: 'finalizacao-kit', alt: '', w: 1086, h: 1448 }, lines: ['Finalizando', 'Meu Cabelo'], tag: 'Topo · Laterais · Nuca' },
-  { img: { src: 'capa-tipos', alt: '', w: 1055, h: 1491, pos: '50% 100%' }, lines: ['Descobrindo', 'Meu Tipo'], tag: 'Liso · Ondulado · Cacheado · Crespo' },
+  { img: { src: 'capa-ressecado', alt: '', w: 1086, h: 1448, pos: '50% 30%' }, lines: ['Ressecado', 'Nunca Mais'], tag: 'Receitas · Cronograma · Produtos' },
+  { img: { src: 'capa-finalizando', alt: '', w: 1086, h: 1448, pos: '50% 30%' }, lines: ['Finalizando', 'Meu Cabelo'], tag: 'Fitagem · Dedoliss · Amassar' },
+  { img: { src: 'capa-descobrindo', alt: '', w: 1086, h: 1448, pos: '50% 30%' }, lines: ['Descobrindo', 'Meu Tipo'], tag: 'Liso · Ondulado · Cacheado · Crespo' },
 ]
 // Real page captures exist for these two: the card opens the page viewer.
 const hasPages = [true, false, true]
@@ -69,7 +68,9 @@ function Guide({ g, cover, onPreview }: { g: (typeof guides)[number]; cover: (ty
           <i>{cover.tag}</i>
         </div>
       </div>
-      <Glass tone="dark" blur={10} radius={20} className="guide-info">
+      {/* Frosted with a plain CSS blur, not Glass: the SVG refraction on its edge was barely visible
+          over the photo and three of them dropped scrolling here to about half the frame rate. */}
+      <div className="guide-info">
         <h3>{g.title}</h3>
         <span className="guide-kind">{g.kind}</span>
         <p>{g.note}</p>
@@ -78,7 +79,7 @@ function Guide({ g, cover, onPreview }: { g: (typeof guides)[number]; cover: (ty
             Ver por dentro <Icon n="arrow" />
           </span>
         )}
-      </Glass>
+      </div>
     </>
   )
   return (

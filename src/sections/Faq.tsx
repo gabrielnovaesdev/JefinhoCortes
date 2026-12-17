@@ -1,5 +1,4 @@
 import { useRef, useState } from 'react'
-import { Glass } from '../components/glass'
 import { faq } from '../content'
 import { gsap, MQ, riseIn, useMotion } from '../lib/motion'
 
@@ -27,21 +26,21 @@ export function Faq() {
           {faq.map((f, k) => {
             const on = open === k
             return (
-              <Glass asChild key={f.q} blur={4} radius={22} shadow="var(--card-shadow)">
-                <div className="faq-item" data-open={on}>
-                  <h3>
-                    <button type="button" id={`faq-q-${k}`} aria-expanded={on} aria-controls={`faq-a-${k}`} onClick={() => setOpen(on ? null : k)}>
-                      <span>{f.q}</span>
-                      <span className="faq-icon" aria-hidden />
-                    </button>
-                  </h3>
-                  <div className="faq-a" id={`faq-a-${k}`} role="region" aria-labelledby={`faq-q-${k}`}>
-                    <div>
-                      <p>{f.a}</p>
-                    </div>
+              // A plain card, not Glass: over the flat page ground the refraction showed nothing,
+              // and seven SVG backdrop filters cost about half the frame rate while scrolling past.
+              <div className="faq-item" data-open={on} key={f.q}>
+                <h3>
+                  <button type="button" id={`faq-q-${k}`} aria-expanded={on} aria-controls={`faq-a-${k}`} onClick={() => setOpen(on ? null : k)}>
+                    <span>{f.q}</span>
+                    <span className="faq-icon" aria-hidden />
+                  </button>
+                </h3>
+                <div className="faq-a" id={`faq-a-${k}`} role="region" aria-labelledby={`faq-q-${k}`}>
+                  <div>
+                    <p>{f.a}</p>
                   </div>
                 </div>
-              </Glass>
+              </div>
             )
           })}
         </div>
