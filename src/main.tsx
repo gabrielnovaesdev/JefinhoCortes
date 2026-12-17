@@ -6,7 +6,7 @@ import '@fontsource-variable/funnel-display/wght.css'
 import '@fontsource-variable/funnel-sans/wght.css'
 import '@fontsource-variable/jetbrains-mono/wght.css'
 import { App } from './App'
-import { startSmoothScroll } from './lib/motion'
+import { inPageLinks, startSmoothScroll } from './lib/motion'
 import './styles.css'
 
 createRoot(document.getElementById('root')!).render(
@@ -19,6 +19,7 @@ createRoot(document.getElementById('root')!).render(
 )
 
 startSmoothScroll()
+inPageLinks()
 
 // Conversion events: every element with data-cta reports which call to action was used.
 // Hook your analytics here (Meta Pixel, GA4, plataforma de checkout…).
@@ -28,4 +29,17 @@ document.addEventListener('click', (e) => {
   const detail = { cta: el.dataset.cta }
   window.dispatchEvent(new CustomEvent('cta-click', { detail }))
   ;(window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({ event: 'cta_click', ...detail })
+})
+
+// Campaign tags of this visit (utm_*, ad click ids) travel with the buyer to the checkout, so the
+// sale is credited to the ad or post that brought them. Only what arrived in this visit's address.
+const CAMPAIGN = /^(utm_[a-z]+|fbclid|gclid|ttclid|src|sck)$/
+document.addEventListener('click', (e) => {
+  const a = (e.target as Element | null)?.closest?.('a[href^="https://pay.kiwify.com.br/"]') as HTMLAnchorElement | null
+  if (!a) return
+  const url = new URL(a.href)
+  new URLSearchParams(location.search).forEach((v, k) => {
+    if (CAMPAIGN.test(k) && !url.searchParams.has(k)) url.searchParams.set(k, v)
+  })
+  a.href = url.toString()
 })
