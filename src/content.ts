@@ -1,3 +1,4 @@
+import type { Curl } from './components/HairGlyph'
 // ─────────────────────────────────────────────────────────────────────────────
 //  Conteúdo e configuração comercial da landing page.
 //  Tudo que muda sem mexer no layout fica aqui.
@@ -115,7 +116,9 @@ export type ChemCase = {
   diagnosis: string
   text: string
   visual: Photo
-  thumb: Photo
+  /** The tab's picture: a photo, or for the hair types the curl drawn as strands. */
+  thumb?: Photo
+  curl?: Curl
   /** Points annotated on the visual (only on the strand renders). */
   marks: { x: number; y: number; label: string }[]
   /** How the hair tells you it needs care. */
@@ -206,7 +209,7 @@ export const hairTypes: (ChemCase & { label: string })[] = [
     diagnosis: 'Raiz oleosa, ponta seca.',
     text: 'No fio reto a oleosidade desce fácil e pesa na raiz, enquanto a ponta fica sem nada. O cuidado do liso é dar brilho e maciez sem deixar o cabelo murcho.',
     visual: types.liso,
-    thumb: types.liso,
+    curl: 'liso',
     marks: [],
     signs: ['Raiz oleosa já no segundo dia', 'Ponta áspera e sem brilho', 'Fica murcho com creme pesado'],
     guide: ['Duas receitas caseiras feitas pro liso', 'Onde passar o produto e onde não passar', 'Cronograma pra fio opaco e sem vida'],
@@ -220,7 +223,7 @@ export const hairTypes: (ChemCase & { label: string })[] = [
     diagnosis: 'Pesou, a onda some. Secou, vira frizz.',
     text: 'O ondulado vive no meio do caminho: produto demais desmancha o S, produto de menos arma o cabelo. O guia mostra como hidratar e definir sem tirar a leveza.',
     visual: types.ondulado,
-    thumb: types.ondulado,
+    curl: 'ondulado',
     marks: [],
     signs: ['A onda some no meio do dia', 'Frizz em dia úmido', 'Raiz lisa e ponta armada'],
     guide: ['Duas receitas caseiras feitas pro ondulado', 'A finalização que define sem pesar (bônus)', 'Cronograma pra frizz e falta de definição'],
@@ -234,7 +237,7 @@ export const hairTypes: (ChemCase & { label: string })[] = [
     diagnosis: 'Cacho seco perde a definição.',
     text: 'Quanto mais curva, mais difícil a oleosidade natural chegar até a ponta. O cacho precisa de umectação e hidratação na frequência certa pra continuar definido e não embaraçar.',
     visual: types.cacheado,
-    thumb: types.cacheado,
+    curl: 'cacheado',
     marks: [],
     signs: ['Embaraça fácil', 'O cacho abre e vira só volume', 'Ponta ressecada e espigada'],
     guide: ['Duas receitas caseiras feitas pro cacheado', 'Fitagem mecha por mecha (bônus)', 'Cronograma de nutrição pra cachos e crespos'],
@@ -248,7 +251,7 @@ export const hairTypes: (ChemCase & { label: string })[] = [
     diagnosis: 'É o fio que mais resseca.',
     text: 'A curva fechada em espiral segura a oleosidade perto da raiz, e o comprimento fica com sede. Hidratar e nutrir é o que deixa o crespo macio, com brilho e sem quebrar.',
     visual: types.crespo,
-    thumb: types.crespo,
+    curl: 'crespo',
     marks: [],
     signs: ['Áspero mesmo depois de lavar', 'Quebra quando penteia', 'Encolhe e parece menor do que é'],
     guide: ['Duas receitas caseiras feitas pro crespo', 'Umectação com óleo de cozinha, menos de R$ 0,50', 'Cronograma de nutrição pra cachos e crespos'],

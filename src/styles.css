@@ -1596,6 +1596,26 @@ p {
   width: 22px;
   height: 22px;
 }
+/* Hair types: the curl drawn as strands, cream at rest and blue on the open tab. */
+.chem-curl {
+  background: rgb(var(--ink) / 0.05);
+  color: rgb(var(--ink) / 0.72);
+  transition: color 0.4s var(--ease), background-color 0.4s var(--ease);
+}
+.chem-thumb.chem-curl svg {
+  width: 70%;
+  height: 70%;
+  transition: scale 0.6s var(--ease);
+}
+.chem-tab[aria-selected='true'] .chem-curl {
+  color: var(--blue);
+  background: rgb(var(--ink) / 0.08);
+}
+@media (hover: hover) and (pointer: fine) {
+  .chem-tab:hover .chem-curl svg {
+    scale: 1.08;
+  }
+}
 .chem-tab:hover .chem-thumb img {
   scale: 1.12;
 }

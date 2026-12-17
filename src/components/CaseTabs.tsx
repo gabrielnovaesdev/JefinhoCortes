@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
 import { Glass } from './glass'
+import { HairGlyph } from './HairGlyph'
 import { Icon, Img, Pill } from './ui'
 import type { ChemCase } from '../content'
 import { blurIn, gsap, MQ, riseIn, useMotion } from '../lib/motion'
@@ -73,8 +74,8 @@ export function CaseTabs({ cases, label, cta, id, variant }: { cases: ChemCase[]
               className="chem-tab"
               onClick={() => setI(k)}
             >
-              <span className="chem-thumb" aria-hidden>
-                <Img photo={c.thumb} sizes="56px" alt="" />
+              <span className={c.curl ? 'chem-thumb chem-curl' : 'chem-thumb'} aria-hidden>
+                {c.curl ? <HairGlyph curl={c.curl} /> : c.thumb && <Img photo={c.thumb} sizes="56px" alt="" />}
               </span>
               <span className="chem-text">
                 <span className="chem-name">{c.title}</span>
