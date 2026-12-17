@@ -53,7 +53,8 @@ export function afterIntro(fn: () => void) {
 let lenis: Lenis | null = null
 export function startSmoothScroll() {
   if (lenis || reduced() || !matchMedia('(hover: hover) and (pointer: fine)').matches) return
-  lenis = new Lenis({ lerp: 0.105, anchors: { offset: -24 } })
+  // In-page links are handled by inPageLinks() below, so Lenis does not take anchor clicks itself.
+  lenis = new Lenis({ lerp: 0.105 })
   lenis.on('scroll', ScrollTrigger.update)
   gsap.ticker.add((t) => lenis?.raf(t * 1000))
   gsap.ticker.lagSmoothing(0)
@@ -61,12 +62,50 @@ export function startSmoothScroll() {
 /** Freezes the page under a modal (Lenis would otherwise keep scrolling it on wheel). */
 export const lockScroll = (on: boolean) => (on ? lenis?.stop() : lenis?.start())
 
-export const scrollToId = (id: string) => {
-  const el = document.getElementById(id)
-  // The section may not be mounted yet in the first second: the browser's own jump finds it later.
-  if (!el) return void (location.hash = id)
-  if (lenis) lenis.scrollTo(el, { offset: -24, duration: 1.4 })
-  else el.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' })
+/** Waits up to ~3 s for a section that is still mounting (sections below the hero mount one per task). */
+function whenMounted(id: string, fn: (el: HTMLElement) => void) {
+  const start = performance.now()
+  const look = () => {
+    const el = document.getElementById(id)
+    if (el) fn(el)
+    else if (performance.now() - start < 3000) requestAnimationFrame(look)
+  }
+  look()
+}
+
+export const scrollToId = (id: string, focus = false) =>
+  whenMounted(id, (el) => {
+    if (lenis) lenis.scrollTo(el, { offset: -24, duration: 1.4 })
+    else el.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' })
+    // Keyboard users (the skip link, a nav link activated with Enter) continue from the section.
+    if (focus) {
+      if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1')
+      el.focus({ preventScroll: true })
+    }
+  })
+
+/**
+ * Links inside the page (#oferta, #duvidas…) scroll to their section without writing the #id into
+ * the address bar, so the address stays jefinhodocorte.com. The hrefs stay real anchors: they still
+ * work without JavaScript and with "open in new tab". A link shared with a #section still lands
+ * there, and the address is cleaned once it does.
+ */
+export function inPageLinks() {
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    const a = (e.target as Element | null)?.closest?.('a[href^="#"]')
+    const id = a?.getAttribute('href')?.slice(1)
+    if (!id) return
+    e.preventDefault()
+    scrollToId(decodeURIComponent(id), e.detail === 0)
+  })
+  if (location.hash.length > 1) {
+    const id = decodeURIComponent(location.hash.slice(1))
+    whenMounted(id, (el) => {
+      el.scrollIntoView()
+      history.replaceState(history.state, '', location.pathname + location.search)
+    })
+  }
 }
 
 /**
