@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { Glass } from '../components/glass'
 import { Icon, Pill } from '../components/ui'
 import { guides, offer, pagesLabel } from '../content'
@@ -21,6 +21,23 @@ export function Offer() {
       gsap.from(q('.price-from-line'), { scaleX: 0, duration: 0.9, ease: 'expo.inOut', delay: 0.5, scrollTrigger: { trigger: q('.offer-card')[0], start: 'top 75%', once: true } })
     })
   })
+
+  // The photo behind the offer is a CSS background, which the browser would fetch at once:
+  // it only gets its picture once the section is within a screen of the viewport.
+  useEffect(() => {
+    const wall = root.current?.querySelector<HTMLElement>('.offer-wall')
+    if (!wall) return
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return
+        wall.dataset.near = ''
+        io.disconnect()
+      },
+      { rootMargin: '100% 0px' },
+    )
+    io.observe(wall)
+    return () => io.disconnect()
+  }, [])
 
   const [main, ...bonus] = guides
   const items = [
@@ -45,7 +62,7 @@ export function Offer() {
           <h2 className="h2" id="offer-title">
             Leva os três guias juntos.
           </h2>
-          <Glass tone="dark" material="regular" refraction={36} radius={30} className="offer-card" shadow="0 50px 100px -40px rgb(0 0 0 / 0.85)">
+          <Glass tone="dark" blur={10} radius={30} className="offer-card" shadow="none">
             <div className="offer-top">
               {off > 0 && <span className="offer-badge">Preço de lançamento · {off}% off</span>}
               <span className="offer-name">{offer.product} + 2 bônus</span>

@@ -9,7 +9,7 @@ export function Dock() {
   useEffect(() => {
     const hero = document.getElementById('inicio')
     const off = document.getElementById('oferta')
-    const end = document.querySelector('.closer')
+    const end = document.querySelector('.closing')
     if (!hero || !off) return
     const update = () => setShown(state.current.pastHero && !state.current.onOffer && !state.current.onEnd)
     const io = new IntersectionObserver(

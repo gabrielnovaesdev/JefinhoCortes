@@ -69,7 +69,7 @@ function Guide({ g, cover, onPreview }: { g: (typeof guides)[number]; cover: (ty
           <i>{cover.tag}</i>
         </div>
       </div>
-      <Glass tone="dark" material="regular" radius={20} className="guide-info">
+      <Glass tone="dark" blur={10} radius={20} className="guide-info">
         <h3>{g.title}</h3>
         <span className="guide-kind">
           {g.kind} · {pagesLabel(g.pages)}

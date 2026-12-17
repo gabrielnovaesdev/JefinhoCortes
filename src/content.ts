@@ -125,7 +125,6 @@ export const comparisons = [
 export const wall: (Photo & { tag: 'Nevou' | 'Reflexo' })[] = [
   { src: 'real-nevou-perfil', alt: 'Cliente de perfil com o cabelo curto todo platinado', w: 1080, h: 1350, tag: 'Nevou' },
   { src: 'real-reflexo-barba', alt: 'Cliente de barba com reflexo em pontos loiros no cabelo crespo', w: 1080, h: 1350, tag: 'Reflexo' },
-  { src: 'real-reflexo-cachos', alt: 'Cliente de perfil com cachos longos e reflexo dourado', w: 1080, h: 1350, tag: 'Reflexo' },
   { src: 'real-nevou-sorriso', alt: 'Cliente sorrindo na cadeira com o cabelo crespo platinado', w: 1080, h: 1350, tag: 'Nevou' },
   { src: 'real-reflexo-listras', alt: 'Menino com reflexo em listras e degradê baixo', w: 1080, h: 1350, tag: 'Reflexo' },
   { src: 'real-reflexo-joinha', alt: 'Cliente fazendo joinha, com reflexo em pontos no topo', w: 1080, h: 1350, tag: 'Reflexo' },

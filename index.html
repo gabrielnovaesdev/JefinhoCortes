@@ -29,8 +29,23 @@
     <meta property="og:image:alt" content="Ressecado Nunca Mais, guia do JefinhoDoCorte, com fotos de clientes de cabelo liso, ondulado, cacheado e crespo" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://jefinhocortes.vercel.app/og-image.jpg" />
-    <link rel="preload" as="image" href="/media/hero-poster-desktop.jpg?v=2" media="(min-width: 961px)" fetchpriority="high" />
-    <link rel="preload" as="image" href="/media/hero-poster-mobile.jpg?v=2" media="(max-width: 960px)" fetchpriority="high" />
+    <link rel="canonical" href="https://jefinhocortes.vercel.app/" />
+    <meta property="og:site_name" content="JefinhoDoCorte" />
+    <meta name="twitter:title" content="Ressecado Nunca Mais — JefinhoDoCorte" />
+    <meta name="twitter:description" content="Tratamento em casa pra cabelo liso, ondulado, cacheado e crespo, com produto de mercado. Guia digital + 2 bônus, do JefinhoDoCorte." />
+    <!-- The three faces the first screen sets: fetched with the page instead of after the script runs. -->
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/funnel-display/files/funnel-display-latin-wght-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/funnel-sans/files/funnel-sans-latin-wght-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2" />
+    <!-- The hero photo is the first big picture: fetched with the page, at the width the layout uses. -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/avif"
+      imagesrcset="/media/real-reflexo-cachos-480.avif 480w, /media/real-reflexo-cachos-800.avif 800w, /media/real-reflexo-cachos-1200.avif 1080w"
+      imagesizes="(max-width: 960px) 92vw, 62vw"
+      fetchpriority="high"
+    />
   </head>
   <body>
     <div id="root"></div>

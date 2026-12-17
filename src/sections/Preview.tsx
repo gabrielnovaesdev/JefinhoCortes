@@ -113,7 +113,7 @@ export function Preview({ open, onOpenChange, origin }: { open: boolean; onOpenC
         if (e.key === 'ArrowLeft') step(-1)
       }}
     >
-      <Glass ref={pane} tone="dark" material="regular" refraction={40} radius={28} className="preview-pane" shadow="0 60px 120px -40px rgb(0 0 0 / 0.9)">
+      <Glass ref={pane} tone="dark" blur={14} radius={28} className="preview-pane" shadow="none">
         <h2 id="preview-title">Uma espiada no guia</h2>
         <p id="preview-desc">Páginas reais dos PDFs. O pacote completo tem {pagesLabel(guides.reduce((n, g) => n + g.pages, 0))}.</p>
         <div className="preview-page">

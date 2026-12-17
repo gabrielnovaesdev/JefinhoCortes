@@ -118,7 +118,6 @@ export function Pill({ children, variant = 'light', size = 'md', href, onClick, 
       interactive
       material={solid ? 'regular' : 'clear'}
       tint={solid ? (theme === 'dark' ? '#f1eee8' : '#17150f') : undefined}
-      refraction={solid ? 10 : 16}
       shadow={solid ? undefined : 'none'}
       className={cls}
     >

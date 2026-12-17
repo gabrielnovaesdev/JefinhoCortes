@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useRef, type KeyboardEvent, type PointerEvent as RPointerEvent } from 'react'
 import { Glass } from '../components/glass'
 import { Icon, Img } from '../components/ui'
-import { comparisons, wall } from '../content'
+import { comparisons } from '../content'
 import { gsap, MQ, riseIn, rubber, ScrollTrigger, useMotion } from '../lib/motion'
 
-const conveyor = wall.length >= 6
 const clamp = (v: number) => Math.min(100, Math.max(0, v))
 type Pair = (typeof comparisons)[number]
 
@@ -30,29 +29,6 @@ export function BeforeAfter() {
           {comparisons.map((c) => (
             <Compare key={c.id} pair={c} />
           ))}
-        </div>
-        <div className="wall" aria-labelledby="wall-title">
-          <div className="wall-head">
-            <h3 id="wall-title">Na cadeira do barbeiro</h3>
-            <p>Nevou e reflexo de clientes reais, direto do Instagram dele.</p>
-          </div>
-          {/* A conveyor: the list runs twice end to end and slides by exactly one copy, so it never jumps.
-              It only runs with enough photos (6+) for one copy to be wider than the widest screen plus a card,
-              so a photo only comes back in after it left. With fewer, the row stands still and scrolls by hand. */}
-          <div className="wall-view" data-static={!conveyor || undefined}>
-            <div className="wall-track">
-              {(conveyor ? [0, 1] : [0]).map((copy) => (
-                <ul key={copy} className="wall-run" aria-hidden={copy === 1 || undefined}>
-                  {wall.map((w) => (
-                    <li key={w.src} className="wall-item">
-                      <Img photo={w} sizes="(max-width: 960px) 64vw, 24vw" alt={copy === 1 ? '' : w.alt} />
-                      <span className="wall-tag">{w.tag}</span>
-                    </li>
-                  ))}
-                </ul>
-              ))}
-            </div>
-          </div>
         </div>
       </div>
     </section>
@@ -235,12 +211,12 @@ function Compare({ pair }: { pair: Pair }) {
           </div>
         </div>
 
-        <Glass asChild tone="dark" material="regular" radius={999} refraction={8}>
+        <Glass asChild tone="dark" blur={4} radius={999}>
           <span ref={before} className="compare-label before">
             Antes
           </span>
         </Glass>
-        <Glass asChild tone="dark" material="regular" radius={999} refraction={8}>
+        <Glass asChild tone="dark" blur={4} radius={999}>
           <span ref={after} className="compare-label after">
             Depois
           </span>
@@ -248,7 +224,7 @@ function Compare({ pair }: { pair: Pair }) {
 
         <div className="compare-divider">
           <span className="seam" aria-hidden />
-          <Glass asChild tone="light" material="regular" refraction={20} bezel={26} dispersion={0.12} radius="50%">
+          <Glass asChild tone="light" blur={2} radius="50%">
             <div
               ref={handle}
               className="compare-handle"

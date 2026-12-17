@@ -13,7 +13,12 @@ export function Statement() {
   useMotion(root, (mm, el) => {
     const q = gsap.utils.selector(el)
     mm.add(MQ.motion, () => {
-      const split: SplitText = linesUp(q('.manifesto-title')[0], { stagger: 0.08, start: 'top 82%' })
+      // Split once the fonts are in, so the headline is measured once rather than again on load.
+      let split: SplitText | null = null
+      let live = true
+      document.fonts.ready.then(() => {
+        if (live) split = linesUp(q('.manifesto-title')[0], { stagger: 0.08, start: 'top 82%' })
+      })
       const tl = gsap.timeline({ scrollTrigger: { trigger: q('.manifesto-end')[0], start: 'top 90%', once: true } })
       tl.fromTo(q('.manifesto-end'), { '--rule': 0 }, { '--rule': 1, duration: 1.2, ease: 'expo.inOut' }).fromTo(
         q('.manifesto-end span'),
@@ -22,7 +27,8 @@ export function Statement() {
         0.45,
       )
       return () => {
-        split.revert()
+        live = false
+        split?.revert()
         tl.scrollTrigger?.kill()
         tl.kill()
       }

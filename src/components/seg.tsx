@@ -41,9 +41,9 @@ export function Seg({ label, value, options, onChange }: { label: string; value:
   }
 
   return (
-    <Glass material="regular" radius={999} refraction={12} className="seg" shadow="none">
+    <Glass radius={999} className="seg" shadow="none">
       <div ref={track} className="seg-track" role="radiogroup" aria-label={label} onKeyDown={onKey}>
-        {box && <Glass aria-hidden refraction={8} radius={999} className="seg-thumb" style={{ translate: `${box.x}px 0`, width: box.w }} />}
+        {box && <Glass aria-hidden radius={999} className="seg-thumb" style={{ translate: `${box.x}px 0`, width: box.w }} />}
         {options.map((o) => (
           <button
             key={o.value}

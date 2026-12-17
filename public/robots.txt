@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jefinhocortes.vercel.app/sitemap.xml

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { Glass } from './glass'
 import { Icon, Img, Pill } from './ui'
 import type { ChemCase } from '../content'
 import { blurIn, gsap, MQ, riseIn, useMotion } from '../lib/motion'
@@ -58,84 +59,88 @@ export function CaseTabs({ cases, label, cta, id, variant }: { cases: ChemCase[]
     <div className={variant ? `case-tabs ${variant}` : 'case-tabs'} ref={root}>
       <div className="chem-tabs" role="tablist" aria-label={label} onKeyDown={onKey}>
         {cases.map((c, k) => (
-          <button
-            key={c.id}
-            ref={(b) => {
-              tabs.current[k] = b
-            }}
-            role="tab"
-            id={`${id}-tab-${c.id}`}
-            aria-selected={k === i}
-            aria-controls={`${id}-panel`}
-            tabIndex={k === i ? 0 : -1}
-            className="chem-tab"
-            onClick={() => setI(k)}
-          >
-            <span className="chem-thumb" aria-hidden>
-              <Img photo={c.thumb} sizes="56px" alt="" />
-            </span>
-            <span className="chem-text">
-              <span className="chem-name">{c.title}</span>
-              <span className="chem-kicker">{c.kicker}</span>
-            </span>
-          </button>
+          // Each tab is clear glass with a light frost, no rim: the outline is a faint hairline.
+          <Glass asChild key={c.id} blur={4} radius={22} shadow="var(--card-shadow)">
+            <button
+              ref={(b) => {
+                tabs.current[k] = b
+              }}
+              role="tab"
+              id={`${id}-tab-${c.id}`}
+              aria-selected={k === i}
+              aria-controls={`${id}-panel`}
+              tabIndex={k === i ? 0 : -1}
+              className="chem-tab"
+              onClick={() => setI(k)}
+            >
+              <span className="chem-thumb" aria-hidden>
+                <Img photo={c.thumb} sizes="56px" alt="" />
+              </span>
+              <span className="chem-text">
+                <span className="chem-name">{c.title}</span>
+                <span className="chem-kicker">{c.kicker}</span>
+              </span>
+            </button>
+          </Glass>
         ))}
       </div>
 
-      <div className="chem-stage" ref={stage} role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${cur.id}`}>
-        <div className="chem-left">
-          <figure className="chem-visual" key={cur.id}>
-            <Img photo={cur.visual} sizes="(max-width: 960px) 92vw, 680px" />
-            {cur.marks.map((m, k) => (
-              <span
-                key={k}
-                className={`mark ${m.x > 60 ? 'mark-l' : 'mark-r'}`}
-                style={{
-                  left: `${m.x}%`,
-                  top: `${m.y}%`,
-                  animationDelay: `${0.35 + k * 0.18}s`,
-                }}
-              >
-                <i aria-hidden />
-                <em>{m.label}</em>
-              </span>
-            ))}
-          </figure>
-          <div className="chem-signs">
-            <p className="chem-label">Como o fio avisa</p>
-            <ul>
-              {cur.signs.map((s, k) => (
-                <li key={s}>
-                  <span aria-hidden>{String(k + 1).padStart(2, '0')}</span>
-                  {s}
-                </li>
+      <Glass asChild blur={4} radius="var(--r-xl)" shadow="var(--card-shadow)">
+        <div className="chem-stage" ref={stage} role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${cur.id}`}>
+          <div className="chem-left">
+            <figure className="chem-visual" key={cur.id}>
+              <Img photo={cur.visual} sizes="(max-width: 960px) 92vw, 680px" />
+              {cur.marks.map((m, k) => (
+                <span
+                  key={k}
+                  className={`mark ${m.x > 60 ? 'mark-l' : 'mark-r'}`}
+                  style={{
+                    left: `${m.x}%`,
+                    top: `${m.y}%`,
+                    animationDelay: `${0.35 + k * 0.18}s`,
+                  }}
+                >
+                  <i aria-hidden />
+                  <em>{m.label}</em>
+                </span>
               ))}
-            </ul>
+            </figure>
+            <div className="chem-signs">
+              <p className="chem-label">Como o fio avisa</p>
+              <ul>
+                {cur.signs.map((s, k) => (
+                  <li key={s}>
+                    <span aria-hidden>{String(k + 1).padStart(2, '0')}</span>
+                    {s}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-        </div>
 
-        <div className="chem-copy">
-          <h3>{cur.diagnosis}</h3>
-          <p>{cur.text}</p>
-          <div className="chem-guide">
-            <p className="chem-label">O que o guia te dá</p>
-            <ul>
-              {cur.guide.map((g) => (
-                <li key={g}>
-                  <Icon n="check" />
-                  {g}
-                </li>
-              ))}
-            </ul>
+          <div className="chem-copy">
+            <h3>{cur.diagnosis}</h3>
+            <p>{cur.text}</p>
+            <div className="chem-guide">
+              <p className="chem-label">O que o guia te dá</p>
+              <ul>
+                {cur.guide.map((g) => (
+                  <li key={g}>
+                    <Icon n="check" />
+                    {g}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <p className="chem-avoid">
+              <strong>Evite:</strong> {cur.avoid}
+            </p>
+            <Pill href="#oferta" variant="dark" cta={`${id}-${cur.id}`}>
+              {cta(cur)}
+            </Pill>
           </div>
-          <p className="chem-avoid">
-            <strong>Evite:</strong> {cur.avoid}
-          </p>
-          <Pill href="#oferta" variant="dark" cta={`${id}-${cur.id}`}>
-            {cta(cur)}
-          </Pill>
         </div>
-      </div>
+      </Glass>
     </div>
   )
 }

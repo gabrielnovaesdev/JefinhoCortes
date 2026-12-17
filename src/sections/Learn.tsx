@@ -145,7 +145,7 @@ function CurveView() {
   return (
     <div className="recipe-view" data-cursor-label="Curvatura real">
       <Img photo={photos.cacheadoAntes} sizes="(max-width: 960px) 92vw, 640px" />
-      <Glass tone="dark" material="regular" radius={18} className="recipe-chip">
+      <Glass tone="dark" blur={6} radius={18} className="recipe-chip">
         <strong>O encolhimento engana</strong>
         <span>O cacho seco parece menor e sem forma. O guia mostra cinco sinais pra enxergar a curvatura de verdade, e o bônus traz o teste.</span>
       </Glass>
@@ -184,7 +184,7 @@ function RecipeView() {
   return (
     <div className="recipe-view" data-cursor-label="Receita da barbearia">
       <Img photo={photos.receita} sizes="(max-width: 960px) 92vw, 640px" />
-      <Glass tone="dark" material="regular" radius={18} className="recipe-chip">
+      <Glass tone="dark" blur={6} radius={18} className="recipe-chip">
         <strong>Maizena com leite de coco</strong>
         <span>Hidratação pra cacheados, uma das 11 receitas do guia. A medida, a pausa e o preço de cada ingrediente estão lá dentro.</span>
       </Glass>
@@ -246,7 +246,7 @@ function FinishView() {
           ))}
         </div>
       </div>
-      <Glass tone="dark" material="regular" radius={20} className="zones-card">
+      <Glass tone="dark" blur={8} radius={20} className="zones-card">
         <ol className="zones">
           {zones.map((z) => (
             <li key={z.id}>

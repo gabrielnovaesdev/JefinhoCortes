@@ -82,7 +82,7 @@ function Receipt({ r, n }: { r: (typeof recipes)[number]; n: number }) {
           <i />
           <i />
           <i />
-          <Glass tone="light" material="regular" radius={999} refraction={10} className="receipt-lock">
+          <Glass tone="light" radius={999} className="receipt-lock">
             <Icon n="lock" /> No guia
           </Glass>
         </div>

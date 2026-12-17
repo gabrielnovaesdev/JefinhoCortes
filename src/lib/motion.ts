@@ -63,19 +63,66 @@ export const lockScroll = (on: boolean) => (on ? lenis?.stop() : lenis?.start())
 
 export const scrollToId = (id: string) => {
   const el = document.getElementById(id)
-  if (!el) return
+  // The section may not be mounted yet in the first second: the browser's own jump finds it later.
+  if (!el) return void (location.hash = id)
   if (lenis) lenis.scrollTo(el, { offset: -24, duration: 1.4 })
   else el.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth' })
 }
 
-/** Runs GSAP code scoped to a section with matchMedia, reverted on unmount. */
-export function useMotion(scope: RefObject<HTMLElement | null>, build: (mm: gsap.MatchMedia, root: HTMLElement) => void, deps: unknown[] = []) {
+/**
+ * Sections are set up only as they come within a screen and a half of the viewport, so opening the
+ * page does not split, measure and wire every section at once. One observer serves them all.
+ */
+type Wake = () => void
+const sleepers = new Map<Element, Wake>()
+let wakeGate: IntersectionObserver | null = null
+function whenNear(el: Element, wake: Wake) {
+  if (typeof IntersectionObserver === 'undefined') {
+    wake()
+    return () => {}
+  }
+  wakeGate ??= new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue
+        const w = sleepers.get(e.target)
+        sleepers.delete(e.target)
+        wakeGate!.unobserve(e.target)
+        w?.()
+      }
+    },
+    { rootMargin: '150% 0px' },
+  )
+  sleepers.set(el, wake)
+  wakeGate.observe(el)
+  return () => {
+    if (sleepers.delete(el)) wakeGate?.unobserve(el)
+  }
+}
+
+/**
+ * Runs GSAP code scoped to a section with matchMedia, reverted on unmount.
+ * `eager` builds at once (the first screen); everything else waits until it is near the viewport.
+ */
+export function useMotion(
+  scope: RefObject<HTMLElement | null>,
+  build: (mm: gsap.MatchMedia, root: HTMLElement) => void,
+  deps: unknown[] = [],
+  eager = false,
+) {
   useLayoutEffect(() => {
     const root = scope.current
     if (!root) return
-    const mm = gsap.matchMedia(root)
-    build(mm, root)
-    return () => mm.revert()
+    let mm: gsap.MatchMedia | null = null
+    const run = () => {
+      mm = gsap.matchMedia(root)
+      build(mm, root)
+    }
+    const stop = eager ? (run(), () => {}) : whenNear(root, run)
+    return () => {
+      stop()
+      mm?.revert()
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps)
 }
@@ -167,27 +214,33 @@ export function useTilt(ref: RefObject<HTMLElement | null>, max = 4) {
   useEffect(() => {
     const el = ref.current
     if (!el || !matchMedia(MQ.fine).matches) return
-    const rx = gsap.quickTo(el, 'rotationX', {
-      duration: 0.8,
-      ease: 'expo.out',
-    })
-    const ry = gsap.quickTo(el, 'rotationY', {
-      duration: 0.8,
-      ease: 'expo.out',
-    })
-    gsap.set(el, { transformPerspective: 1100 })
+    // Chromium drops backdrop-filter inside 3D-transformed content, so a card that holds glass
+    // drifts flat towards the pointer instead of tilting. It moves on the CSS `translate`
+    // property, apart from the transform its entrance animation uses.
+    const flat = Boolean(el.querySelector('[data-liquid-glass]'))
+    const rx = flat ? null : gsap.quickTo(el, 'rotationX', { duration: 0.8, ease: 'expo.out' })
+    const ry = flat ? null : gsap.quickTo(el, 'rotationY', { duration: 0.8, ease: 'expo.out' })
+    // Keeps the stage-the-focus fade and scale of styles.css running alongside.
+    if (flat) el.style.transition = 'translate 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s var(--ease), scale 0.6s var(--ease)'
+    else gsap.set(el, { transformPerspective: 1100 })
     const move = (e: PointerEvent) => {
       const r = el.getBoundingClientRect()
       const px = (e.clientX - r.left) / r.width
       const py = (e.clientY - r.top) / r.height
-      ry((px - 0.5) * max * 2)
-      rx(-(py - 0.5) * max * 2)
+      if (flat) el.style.translate = `${((px - 0.5) * max * 2).toFixed(2)}px ${((py - 0.5) * max * 2).toFixed(2)}px`
+      else {
+        ry!((px - 0.5) * max * 2)
+        rx!(-(py - 0.5) * max * 2)
+      }
       el.style.setProperty('--mx', `${px * 100}%`)
       el.style.setProperty('--my', `${py * 100}%`)
     }
     const leave = () => {
-      rx(0)
-      ry(0)
+      if (flat) el.style.translate = ''
+      else {
+        rx!(0)
+        ry!(0)
+      }
     }
     el.addEventListener('pointermove', move)
     el.addEventListener('pointerleave', leave)

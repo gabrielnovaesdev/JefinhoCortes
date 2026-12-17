@@ -33,7 +33,7 @@ export function Author() {
       <div className="wrap author-grid">
         <div className="author-photo">
           <Img photo={photos.jefinho} sizes="(max-width: 960px) 92vw, 600px" />
-          <Glass tone="dark" material="regular" radius={999} refraction={10} className="author-tag">
+          <Glass tone="dark" blur={4} radius={999} className="author-tag">
             Jefinho, atrás da cadeira
           </Glass>
         </div>
