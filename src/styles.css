@@ -1027,7 +1027,18 @@ p {
 
 /* ─── Statement: the promise + the four types ──────────────────────────── */
 .statement {
-  padding-block: var(--section) 0;
+  --wide: 1.45;
+  padding-block: calc(var(--section) * var(--wide)) 0;
+}
+/* The hero, the statement and the hair types are the opening argument: more air between them. */
+.types-sec {
+  --wide: 1.45;
+  padding-top: calc(var(--section) * var(--wide));
+}
+@media (max-width: 960px) {
+  :is(.statement, .types-sec) {
+    --wide: 1.25;
+  }
 }
 /* The headline on the left, the guide card beside it, the answer under both. */
 .manifesto {
