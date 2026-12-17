@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jefinhocortes.vercel.app/sitemap.xml
+Sitemap: https://jefinhodocorte.com/sitemap.xml

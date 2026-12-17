@@ -1,6 +1,6 @@
 import { brand, faq, offer } from '../content'
 
-const SITE = 'https://jefinhocortes.vercel.app/'
+const SITE = 'https://jefinhodocorte.com/'
 const num = (v: string) => v.replace(/\./g, '').replace(',', '.')
 
 /** JSON-LD built only from what the page shows: the product and its price, and the visible FAQ. */

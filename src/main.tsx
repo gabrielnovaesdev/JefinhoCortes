@@ -1,4 +1,6 @@
 import { StrictMode } from 'react'
+import { Analytics } from '@vercel/analytics/react'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource-variable/funnel-display/wght.css'
 import '@fontsource-variable/funnel-sans/wght.css'
@@ -10,6 +12,9 @@ import './styles.css'
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
+    {/* Vercel: visitas (Web Analytics) e velocidade medida em visitantes reais (Speed Insights). */}
+    <Analytics />
+    <SpeedInsights />
   </StrictMode>,
 )
 
