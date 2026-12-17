@@ -160,8 +160,8 @@ export function Header() {
       {/* Phones and narrow tablets: the chapters drop down under the bar, with the theme switch. */}
       <nav id="menu-celular" className="bar-drop" aria-label="Seções" data-open={menu || undefined} inert={!menu}>
         <ul>
-          {links.map(([id, label]) => (
-            <li key={id}>
+          {links.map(([id, label], k) => (
+            <li key={id} style={{ '--k': k } as React.CSSProperties}>
               <a href={`#${id}`} aria-current={active === id ? 'location' : undefined} onClick={() => setMenu(false)}>
                 {label}
               </a>
