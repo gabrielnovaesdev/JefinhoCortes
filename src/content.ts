@@ -30,13 +30,6 @@ export type Photo = { src: string; alt: string; w: number; h: number; pos?: stri
 
 /** Fotografias do cliente (geradas por `npm run images` em public/media). */
 export const photos = {
-  cachos: {
-    src: 'cachos-definidos',
-    alt: 'Cachos definidos e brilhantes, com degradê na lateral, em frente a um muro grafitado',
-    w: 1232,
-    h: 1277,
-    pos: '58% 30%',
-  },
   platinado: { src: 'platinado', alt: 'Cliente sorrindo com o cabelo curto platinado, o famoso nevou', w: 1086, h: 1448, pos: '50% 30%' },
   crespo: { src: 'crespo', alt: 'Cliente de frente, com cabelo crespo curto, na cadeira da barbearia', w: 1086, h: 1448, pos: '50% 30%' },
   jefinho: {
@@ -105,11 +98,11 @@ export const comparisons = [
     demo: false,
   },
   {
-    id: 'cachos',
-    label: 'Cachos',
-    before: { ...photos.cacheadoAntes, pos: '50% 45%' },
-    after: { ...photos.cachos, alt: 'Depois: cachos curtos definidos e brilhantes, com degradê na lateral', pos: '50% 50%' },
-    note: 'Corte com degradê e cacho definido mecha por mecha',
+    id: 'reflexo',
+    label: 'Reflexo',
+    before: { src: 'reflexo-antes', alt: 'Antes: cliente de frente, com cabelo crespo curto e escuro, na barbearia', w: 864, h: 1152, pos: '50% 22%' },
+    after: { src: 'reflexo-depois', alt: 'Depois: o mesmo cliente de perfil, com reflexo em bolinhas loiras no cabelo crespo', w: 800, h: 800, pos: '50% 50%' },
+    note: 'Reflexo feito na cadeira do barbeiro',
     demo: false,
   },
 ]
