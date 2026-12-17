@@ -551,34 +551,54 @@ function createRenderer(canvas: HTMLCanvasElement) {
     const sh = gl.createShader(type)!
     gl.shaderSource(sh, src)
     gl.compileShader(sh)
-    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh) || 'shader')
     return sh
   }
   const prog = gl.createProgram()!
-  gl.attachShader(prog, compile(gl.VERTEX_SHADER, VERT))
-  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, FRAG))
+  const vs = compile(gl.VERTEX_SHADER, VERT)
+  const fs = compile(gl.FRAGMENT_SHADER, FRAG)
+  gl.attachShader(prog, vs)
+  gl.attachShader(prog, fs)
   gl.linkProgram(prog)
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog) || 'program')
-  gl.useProgram(prog)
-
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer())
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
-  const loc = gl.getAttribLocation(prog, 'aPos')
-  gl.enableVertexAttribArray(loc)
-  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0)
-
+  // Where the browser can compile in the background, nothing below asks for the program until it
+  // is done: asking earlier would hold the page while the GPU driver compiles (a long task on phones).
+  const parallel = gl.getExtension('KHR_parallel_shader_compile')
+  let ready = false
+  let failed = false
   const U: Record<string, WebGLUniformLocation | null> = {}
-  const count = gl.getProgramParameter(prog, gl.ACTIVE_UNIFORMS) as number
-  for (let i = 0; i < count; i++) {
-    const info = gl.getActiveUniform(prog, i)!
-    U[info.name] = gl.getUniformLocation(prog, info.name)
-  }
-
   const sdfTex = gl.createTexture()
   const colTex = gl.createTexture()
-  gl.uniform1i(U.uSdf, 0)
-  gl.uniform1i(U.uCol, 1)
   let hasLogo = false
+  let pendingLogo: LogoData | null = null
+
+  function finish() {
+    if (!gl!.getProgramParameter(prog, gl!.LINK_STATUS)) {
+      failed = true
+      throw new Error(gl!.getShaderInfoLog(fs) || gl!.getShaderInfoLog(vs) || gl!.getProgramInfoLog(prog) || 'program')
+    }
+    gl!.useProgram(prog)
+    gl!.bindBuffer(gl!.ARRAY_BUFFER, gl!.createBuffer())
+    gl!.bufferData(gl!.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl!.STATIC_DRAW)
+    const loc = gl!.getAttribLocation(prog, 'aPos')
+    gl!.enableVertexAttribArray(loc)
+    gl!.vertexAttribPointer(loc, 2, gl!.FLOAT, false, 0, 0)
+    const count = gl!.getProgramParameter(prog, gl!.ACTIVE_UNIFORMS) as number
+    for (let i = 0; i < count; i++) {
+      const info = gl!.getActiveUniform(prog, i)!
+      U[info.name] = gl!.getUniformLocation(prog, info.name)
+    }
+    gl!.uniform1i(U.uSdf, 0)
+    gl!.uniform1i(U.uCol, 1)
+    ready = true
+    if (pendingLogo) setLogo(pendingLogo)
+  }
+  /** True once the program is linked and set up; polls the background compile until then. */
+  function poll() {
+    if (ready || failed) return ready
+    if (parallel && !gl!.getProgramParameter(prog, parallel.COMPLETION_STATUS_KHR)) return false
+    finish()
+    return ready
+  }
+  if (!parallel) finish()
 
   const params = (filter: number) => {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter)
@@ -588,6 +608,10 @@ function createRenderer(canvas: HTMLCanvasElement) {
   }
 
   function setLogo(logo: LogoData) {
+    if (!ready) {
+      pendingLogo = logo
+      return
+    }
     gl!.activeTexture(gl!.TEXTURE0)
     gl!.bindTexture(gl!.TEXTURE_2D, sdfTex)
     gl!.pixelStorei(gl!.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false)
@@ -605,7 +629,7 @@ function createRenderer(canvas: HTMLCanvasElement) {
   }
 
   function render(fr: Frame, w: number, h: number, tilePx: number) {
-    if (!hasLogo) return
+    if (!ready || !hasLogo) return
     gl!.viewport(0, 0, w, h)
     gl!.uniform2f(U.uCenter, w / 2, h / 2)
     gl!.uniform1f(U.uTile, tilePx)
@@ -626,7 +650,7 @@ function createRenderer(canvas: HTMLCanvasElement) {
     gl!.getExtension('WEBGL_lose_context')?.loseContext()
   }
 
-  return { setLogo, render, dispose }
+  return { setLogo, render, dispose, poll }
 }
 
 /* ------------------------------------------------------------------ *
@@ -956,12 +980,20 @@ function startEngine(wrap: HTMLDivElement, live: React.RefObject<Live>) {
     const dt = Math.min(0.1, (now - last) / 1000)
     last = now
     const { settings: P, loop, speed, time: fixed } = live.current!
+    // The clock waits for the shader: the reveal starts from its first frame once it can draw.
+    let compiling = false
+    try {
+      compiling = !!renderer && !lost && !renderer.poll()
+    } catch (err) {
+      console.error(err)
+      renderer = null
+    }
     const end = P.present + TAIL
     if (fixed !== undefined) {
       playing = false
       time = fixed
       outro = clamp01((fixed - end - Math.max(0.05, P.hold)) / OUTRO)
-    } else if (playing && logo) {
+    } else if (playing && logo && !compiling) {
       if (pauseLeft > 0) {
         pauseLeft -= dt
         const was = outro
@@ -988,7 +1020,7 @@ function startEngine(wrap: HTMLDivElement, live: React.RefObject<Live>) {
         dirty = true
       }
     }
-    if (dirty && logo && renderer && !lost) {
+    if (dirty && logo && renderer && !lost && !compiling) {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
       const cw = canvas.clientWidth
       const ch = canvas.clientHeight
@@ -1002,7 +1034,7 @@ function startEngine(wrap: HTMLDivElement, live: React.RefObject<Live>) {
       renderer.render(frameAt(Math.min(time, end), P, outro), w, h, tile * dpr)
       dirty = false
     }
-    if (visible && playing && logo && !lost) raf = requestAnimationFrame(tick)
+    if (visible && ((playing && logo) || compiling) && !lost) raf = requestAnimationFrame(tick)
   }
 
   function kick() {

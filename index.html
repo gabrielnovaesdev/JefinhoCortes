@@ -36,14 +36,14 @@
     <!-- The three faces the first screen sets: fetched with the page instead of after the script runs. -->
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/funnel-display/files/funnel-display-latin-wght-normal.woff2" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/funnel-sans/files/funnel-sans-latin-wght-normal.woff2" />
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2" />
-    <!-- The hero photo is the first big picture: fetched with the page, at the width the layout uses. -->
+    <!-- The hero's barbershop is the first big picture, shared by the four hair-type cards:
+         fetched with the page, at the width the layout uses. -->
     <link
       rel="preload"
       as="image"
       type="image/avif"
-      imagesrcset="/media/real-reflexo-cachos-480.avif 480w, /media/real-reflexo-cachos-800.avif 800w, /media/real-reflexo-cachos-1200.avif 1080w"
-      imagesizes="(max-width: 960px) 92vw, 62vw"
+      imagesrcset="/media/hero-fundo-480.avif 480w, /media/hero-fundo-800.avif 800w, /media/hero-fundo-1200.avif 1200w"
+      imagesizes="(max-width: 960px) 184vw, 66vw"
       fetchpriority="high"
     />
   </head>
