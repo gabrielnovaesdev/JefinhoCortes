@@ -801,10 +801,16 @@ p {
   position: relative;
   min-width: 0;
 }
-.hero-type a {
+.hero-type-card {
   position: absolute;
   inset: 0;
   display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   overflow: hidden;
   isolation: isolate;
   border-radius: 16px;
@@ -812,7 +818,7 @@ p {
   color: #fff;
   text-decoration: none;
 }
-.hero-type a:focus-visible {
+.hero-type-card:focus-visible {
   outline: 2px solid var(--blue);
   outline-offset: 3px;
 }
@@ -856,18 +862,37 @@ p {
   white-space: nowrap;
   transition: opacity 0.8s var(--ease);
 }
-/* The card pointed at comes forward; the others soften and darken behind it. */
-.hero-type a:is(:hover, :focus-visible) .hero-type-person {
+/* The card tapped, or pointed at with a mouse, comes forward; the others soften and darken
+   behind it. Hover only counts on a real pointer: on a phone it would stick after a tap and
+   leave the others blurred with no way back. A tap toggles the card instead (data-on), and a
+   tap anywhere else lets it go. */
+.hero-type[data-on] .hero-type-person,
+.hero-type-card:focus-visible .hero-type-person {
   scale: 1.07;
 }
-.hero-type a:is(:hover, :focus-visible) .hero-type-bg {
+.hero-type[data-on] .hero-type-bg,
+.hero-type-card:focus-visible .hero-type-bg {
   scale: 1.03;
 }
-.hero-types:has(a:is(:hover, :focus-visible)) a:not(:hover, :focus-visible) .hero-type-media {
+.hero-types:is([data-picked], :has(.hero-type-card:focus-visible)) .hero-type:not([data-on]) .hero-type-card:not(:focus-visible) .hero-type-media {
   filter: blur(5px) brightness(0.55);
 }
-.hero-types:has(a:is(:hover, :focus-visible)) a:not(:hover, :focus-visible) .hero-type-tag {
+.hero-types:is([data-picked], :has(.hero-type-card:focus-visible)) .hero-type:not([data-on]) .hero-type-card:not(:focus-visible) .hero-type-tag {
   opacity: 0.45;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero-type-card:hover .hero-type-person {
+    scale: 1.07;
+  }
+  .hero-type-card:hover .hero-type-bg {
+    scale: 1.03;
+  }
+  .hero-types:has(.hero-type-card:hover) .hero-type-card:not(:hover) .hero-type-media {
+    filter: blur(5px) brightness(0.55);
+  }
+  .hero-types:has(.hero-type-card:hover) .hero-type-card:not(:hover) .hero-type-tag {
+    opacity: 0.45;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-type-bg,

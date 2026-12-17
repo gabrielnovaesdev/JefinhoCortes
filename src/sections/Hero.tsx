@@ -1,9 +1,8 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Img, Pill } from '../components/ui'
 import type { SplitText } from '../lib/motion'
 import { guides, offer, pagesLabel, type Photo } from '../content'
 import { afterIntro, gsap, linesUp, MQ, useMotion } from '../lib/motion'
-import { pickCase } from '../lib/pick'
 
 const totalPages = guides.reduce((n, g) => n + g.pages, 0)
 const num = (v: string) => Number(v.replace(/\./g, '').replace(',', '.'))
@@ -30,6 +29,21 @@ const SCENE: Photo = { src: 'hero-fundo', alt: '', w: 1672, h: 941, pos: '50% 50
 export function Hero({ onPreview }: { onPreview: (from?: Element | null) => void }) {
   const root = useRef<HTMLElement>(null)
   const shot = useRef<HTMLDivElement>(null)
+  // The card tapped (phones) or clicked: it stays forward until another one or the page is tapped.
+  const [picked, setPicked] = useState<number | null>(null)
+  useEffect(() => {
+    if (picked === null) return
+    const away = (e: PointerEvent) => {
+      if (!(e.target as Element).closest?.('.hero-type')) setPicked(null)
+    }
+    const key = (e: KeyboardEvent) => e.key === 'Escape' && setPicked(null)
+    addEventListener('pointerdown', away)
+    addEventListener('keydown', key)
+    return () => {
+      removeEventListener('pointerdown', away)
+      removeEventListener('keydown', key)
+    }
+  }, [picked])
 
   useMotion(root, (mm, el) => {
     const q = gsap.utils.selector(el)
@@ -124,10 +138,10 @@ export function Hero({ onPreview }: { onPreview: (from?: Element | null) => void
         </div>
 
         <div className="hero-shot" ref={shot}>
-          <ul className="hero-types">
+          <ul className="hero-types" data-picked={picked !== null || undefined}>
             {TYPES.map((t, i) => (
-              <li key={t.label} className="hero-type" style={{ '--i': i, '--m': i % 2, '--r': Math.floor(i / 2) } as React.CSSProperties}>
-                <a href="#seu-cabelo" aria-label={`${t.label}: ver o tratamento desse tipo de cabelo`} onClick={() => pickCase('tipo', t.label.toLowerCase())}>
+              <li key={t.label} className="hero-type" data-on={picked === i || undefined} style={{ '--i': i, '--m': i % 2, '--r': Math.floor(i / 2) } as React.CSSProperties}>
+                <button type="button" className="hero-type-card" aria-label={`Destacar o cabelo ${t.label.toLowerCase()}`} aria-pressed={picked === i} onClick={() => !matchMedia('(hover: hover) and (pointer: fine)').matches && setPicked((p) => (p === i ? null : i))}>
                   <span className="hero-type-media">
                     <span className="hero-type-bg">
                       <Img photo={SCENE} eager sizes="(max-width: 960px) 184vw, 66vw" alt="" />
@@ -137,7 +151,7 @@ export function Hero({ onPreview }: { onPreview: (from?: Element | null) => void
                     </span>
                   </span>
                   <span className="hero-type-tag">{t.label}</span>
-                </a>
+                </button>
               </li>
             ))}
           </ul>
