@@ -151,17 +151,6 @@ p {
   outline-offset: 3px;
   border-radius: 8px;
 }
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-.nowrap {
-  white-space: nowrap;
-}
 .skip {
   position: fixed;
   left: 12px;
@@ -211,19 +200,6 @@ p {
   text-align: center;
   max-width: 900px;
   margin: 0 auto clamp(44px, 7vh, 80px);
-}
-.sec-head-split {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: 24px 48px;
-  align-items: end;
-  max-width: none;
-  text-align: left;
-}
-.sec-head-split .sec-sub {
-  margin: 0;
-  justify-self: end;
-  max-width: 40ch;
 }
 .sec-sub {
   margin: 20px auto 0;
@@ -648,14 +624,6 @@ p {
     font-size: 17px;
   }
 }
-.theme-toggle {
-  pointer-events: auto;
-}
-/* On the light bar the empty track needs a touch more body to read as a switch. */
-html:not(.dark) .nimbus-toggle.theme-toggle {
-  --t-tint: rgb(22 20 15 / 0.1);
-  --t-rim: rgb(255 255 255 / 0.9);
-}
 /* Small dark glass that carries text over photos gets a faint veil, so the words hold
    even where the picture behind is bright (a light shirt, the white wall). */
 :is(.offer-card, .preview-pane)::after {
@@ -681,7 +649,7 @@ html:not(.dark) .nimbus-toggle.theme-toggle {
   /* No filter here: a filter would cut the glass off from what's behind it. */
   color: #fff;
 }
-:is(.hero-chip, .pdf-peek, .zones-card, .recipe-chip, .guide-info, .compare-label)::after {
+:is(.pdf-peek, .zones-card, .recipe-chip, .guide-info, .compare-label)::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -1307,35 +1275,10 @@ html:not(.dark) .nimbus-toggle.theme-toggle {
   overflow-x: auto;
   scrollbar-width: none;
 }
-.type-view,
 .routine-view {
   display: grid;
   height: 100%;
   padding: clamp(22px, 3vw, 36px);
-}
-.type-view {
-  grid-template-rows: auto 1fr auto;
-  justify-items: center;
-  text-align: center;
-  background: radial-gradient(70% 60% at 50% 55%, rgb(122 162 255 / 0.1), transparent 70%);
-}
-.type-shot {
-  position: relative;
-  align-self: center;
-  width: min(100%, 300px);
-  aspect-ratio: 1;
-  margin: 14px 0;
-  border-radius: 24px;
-  overflow: hidden;
-  background: #0c0c0d;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
-  animation: type-in 0.9s var(--ease) both;
-}
-.type-shot picture,
-.type-shot img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 @keyframes type-in {
   from {
@@ -1343,33 +1286,6 @@ html:not(.dark) .nimbus-toggle.theme-toggle {
     scale: 1.06;
     filter: blur(6px);
   }
-}
-.type-tip strong {
-  display: block;
-  font-family: var(--display);
-  font-size: 1.4rem;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-}
-.type-tip dl {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-  margin: 14px 0 0;
-  text-align: left;
-}
-.type-tip dt {
-  margin-bottom: 4px;
-  font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--blue);
-}
-.type-tip dd {
-  margin: 0;
-  color: var(--mute);
-  font-size: 14.5px;
-  line-height: 1.45;
 }
 .routine-view {
   grid-template-rows: none;
@@ -1977,105 +1893,7 @@ html:not(.dark) .nimbus-toggle.theme-toggle {
   outline-offset: 4px;
   border-radius: 999px;
 }
-.wall {
-  margin-top: clamp(64px, 9vw, 120px);
-}
-.wall-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 24px;
-  margin-bottom: 24px;
-}
-.wall-head h3 {
-  margin: 0;
-  font-family: var(--display);
-  font-size: clamp(1.6rem, 3vw, 2.4rem);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-}
-.wall-head p {
-  margin: 0;
-  color: rgb(var(--text-rgb) / 0.66);
-}
-.wall-view {
-  overflow: hidden;
-  margin-inline: calc(50% - 50vw);
-}
-.wall-track {
-  display: flex;
-  width: max-content;
-  animation: wall-run 60s linear infinite;
-}
-.wall-view:hover .wall-track {
-  animation-play-state: paused;
-}
-@keyframes wall-run {
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-.wall-run {
-  display: flex;
-  gap: 14px;
-  margin: 0;
-  padding: 0 14px 0 0;
-  list-style: none;
-}
 /* 7 cards at 22vw are ~1.6 screens wide: a card is always gone before its copy enters. */
-.wall-item {
-  position: relative;
-  width: clamp(240px, 22vw, 420px);
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  border-radius: 22px;
-  background: #18181a;
-}
-.wall-item picture,
-.wall-item img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: scale 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-@media (hover: hover) {
-  .wall-item:hover img {
-    scale: 1.05;
-  }
-}
-.wall-tag {
-  position: absolute;
-  left: 12px;
-  bottom: 12px;
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: rgb(12 12 13 / 0.62);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  color: #fff;
-  font-size: 12.5px;
-  font-weight: 600;
-}
-@media (max-width: 960px) {
-  .wall-item {
-    width: 64vw;
-  }
-  .wall-track {
-    animation-duration: 42s;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .wall-track {
-    animation: none;
-  }
-  .wall-view {
-    overflow-x: auto;
-  }
-  .wall-run[aria-hidden] {
-    display: none;
-  }
-}
 .ba-list {
   display: grid;
   gap: clamp(56px, 9vh, 96px);
@@ -2907,12 +2725,8 @@ button.guide-hit {
   .guides {
     grid-template-columns: 1fr;
   }
-  .sec-head-split,
   .faq-wrap {
     grid-template-columns: 1fr;
-  }
-  .sec-head-split .sec-sub {
-    justify-self: start;
   }
   .faq-head {
     position: static;
@@ -2936,20 +2750,12 @@ button.guide-hit {
   }
 }
 @media (max-width: 520px) {
-  .type-view,
   .routine-view {
     padding: 16px 12px 20px;
   }
   /* Two labels are all a phone-wide strand has room for. */
   .chem-visual .mark:nth-of-type(n + 3) {
     display: none;
-  }
-  .type-tip dl {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-  .type-shot {
-    width: min(100%, 220px);
   }
   .seg-track > button {
     height: 34px;
@@ -3088,16 +2894,10 @@ html.intro-lock body {
   .receipt {
     transition: opacity 0.45s var(--ease), scale 0.6s var(--ease);
   }
-  .wall-item {
-    transition: opacity 0.45s var(--ease);
-  }
   .guides:has(.guide:hover) .guide:not(:hover),
   .receipts:has(.receipt:hover) .receipt:not(:hover) {
     opacity: 0.45;
     scale: 0.985;
-  }
-  .wall-track:has(.wall-item:hover) .wall-item:not(:hover) {
-    opacity: 0.4;
   }
   .chem-tabs:has(.chem-tab:hover) .chem-tab:not(:hover, [aria-selected='true']) {
     opacity: 0.55;
@@ -3136,15 +2936,6 @@ body {
 }
 .pill-price {
   white-space: nowrap;
-}
-/* Too few photos for a conveyor: a still row the visitor scrolls by hand, each photo once. */
-.wall-view[data-static] .wall-track {
-  animation: none;
-  width: auto;
-}
-.wall-view[data-static] {
-  overflow-x: auto;
-  scrollbar-width: none;
 }
 @media (max-width: 960px) {
   /* The four hair types fit a 320 px phone without cutting the last one. */
@@ -3289,7 +3080,7 @@ body {
 }
 
 /* ─── Clear glass over photos: no tint behind the words, so the words carry their own shade ─ */
-:is(.hero-chip, .pdf-peek, .recipe-chip, .zones-card, .compare-label, .guide-info, .offer-card, .preview-pane) {
+:is(.pdf-peek, .recipe-chip, .zones-card, .compare-label, .guide-info, .offer-card, .preview-pane) {
   text-shadow: 0 1px 2px rgb(0 0 0 / 0.55), 0 0 18px rgb(0 0 0 / 0.35);
 }
 

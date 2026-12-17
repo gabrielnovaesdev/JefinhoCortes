@@ -3,7 +3,6 @@
 //  Tudo que muda sem mexer no layout fica aqui.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { applyMin, applyWorst } from './content.worst'
 
 /** ⚠ Antes de publicar: preço real e URL do checkout (Hotmart, Kiwify, Eduzz…). */
 export const offer = {
@@ -118,23 +117,6 @@ export const comparisons = [
     after: { ...photos.platinado, alt: 'O mesmo cliente depois do nevou, cabelo curto platinado', pos: '50% 58%' },
     note: 'Nevou feito na cadeira do barbeiro',
     demo: false,
-  },
-]
-
-/** Mural "Na cadeira do barbeiro": resultados reais de clientes, tirados do Instagram @jefinhodocortee. */
-export const wall: (Photo & { tag: 'Nevou' | 'Reflexo' })[] = [
-  { src: 'real-nevou-perfil', alt: 'Cliente de perfil com o cabelo curto todo platinado', w: 1080, h: 1350, tag: 'Nevou' },
-  { src: 'real-reflexo-barba', alt: 'Cliente de barba com reflexo em pontos loiros no cabelo crespo', w: 1080, h: 1350, tag: 'Reflexo' },
-  { src: 'real-nevou-sorriso', alt: 'Cliente sorrindo na cadeira com o cabelo crespo platinado', w: 1080, h: 1350, tag: 'Nevou' },
-  { src: 'real-reflexo-listras', alt: 'Menino com reflexo em listras e degradê baixo', w: 1080, h: 1350, tag: 'Reflexo' },
-  { src: 'real-reflexo-joinha', alt: 'Cliente fazendo joinha, com reflexo em pontos no topo', w: 1080, h: 1350, tag: 'Reflexo' },
-  {
-    src: 'real-reflexo-rubro',
-    alt: 'Cliente de camisa rubro-negra com reflexo em pontos e risco na lateral',
-    w: 1440,
-    h: 1800,
-    pos: '50% 30%',
-    tag: 'Reflexo',
   },
 ]
 
@@ -369,12 +351,3 @@ export const lessons = [
     text: 'Topo, laterais e nuca têm texturas diferentes na mesma cabeça. Você aprende a acertar cada área e a técnica certa pro seu tipo.',
   },
 ]
-
-// DEV ONLY: ?data=worst / ?data=min swaps in the stress-test content (src/content.worst.ts).
-// The branch is dead code in the production build.
-if (import.meta.env.DEV) {
-  const mode = new URLSearchParams(location.search).get('data')
-  const all = { offer, brand, guides, comparisons, wall, chemistry, hairTypes, routines, recipes, faq, lessons }
-  if (mode === 'worst') applyWorst(all)
-  if (mode === 'min') applyMin(all)
-}

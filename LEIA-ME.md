@@ -10,7 +10,7 @@ no desktop) e o LiquidGlass "Tahoe" em `src/components/ui/`. Fontes: Funnel Disp
 npm install
 npm run dev        # http://localhost:5173
 npm run build      # gera dist/ para publicar
-npm run images     # regera public/media a partir de assets-src/ (AVIF + WebP)
+npm run images     # regera public/media a partir de assets-src/ (AVIF + WebP; os originais ficam só na máquina, fora do Git)
 ```
 
 ## Antes de publicar (src/content.ts)

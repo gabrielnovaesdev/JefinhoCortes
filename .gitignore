@@ -9,3 +9,10 @@ __pycache__/
 .vercel
 .env*
 .reanimate/
+
+# Ficam só na máquina: originais das imagens (npm run images gera public/media a partir deles)
+# e configurações de ferramentas de design e do editor.
+assets-src/
+.impeccable/
+.claude/
+PRODUCT.md

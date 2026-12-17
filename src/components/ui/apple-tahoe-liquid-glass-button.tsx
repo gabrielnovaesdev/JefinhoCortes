@@ -1306,29 +1306,4 @@ LiquidGlassButton.displayName = "LiquidGlassButton";
 // Back-compat
 // --------------------------------------------------------------------------
 
-export interface LiquidGlassViewportProps extends React.HTMLAttributes<HTMLDivElement> {
-  bgImage?: string;
-  /** Ignored. Kept so existing call sites compile. */
-  fallbackMode?: "webgl" | "blur";
-}
-
-/** Not needed any more: glass refracts whatever is behind it. */
-export const LiquidGlassViewport = React.forwardRef<HTMLDivElement, LiquidGlassViewportProps>(
-  ({ bgImage, fallbackMode: _fallbackMode, className, style, children, ...props }, ref) => (
-    <div
-      ref={ref}
-      className={cn("relative h-full w-full overflow-hidden bg-black", className)}
-      style={
-        bgImage
-          ? { backgroundImage: `url(${bgImage})`, backgroundSize: "cover", backgroundPosition: "center", ...style }
-          : style
-      }
-      {...props}
-    >
-      {children}
-    </div>
-  )
-);
-LiquidGlassViewport.displayName = "LiquidGlassViewport";
-
 export { glassVariants, glassButtonVariants };

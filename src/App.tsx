@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Cursor } from './components/Cursor'
-import { DataToggle } from './components/DataToggle'
 import { StructuredData } from './components/StructuredData'
 import { Header } from './sections/Header'
 import { Intro } from './sections/Intro'
@@ -93,7 +92,6 @@ export function App() {
       )}
       <Cursor />
       <StructuredData />
-      {import.meta.env.DEV && <DataToggle />}
       {wanted && (
         <Suspense fallback={null}>
           <Preview open={preview} onOpenChange={setPreview} origin={origin} />

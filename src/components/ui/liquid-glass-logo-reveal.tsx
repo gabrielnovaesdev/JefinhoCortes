@@ -658,7 +658,6 @@ function createRenderer(canvas: HTMLCanvasElement) {
  * ------------------------------------------------------------------ */
 const TAIL = 1.1
 const OUTRO = 0.5
-export const revealLength = (present = LIGHT.present) => present + TAIL
 
 const clamp01 = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x)
 const mix = (a: number, b: number, t: number) => a + (b - a) * t
