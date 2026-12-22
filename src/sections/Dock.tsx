@@ -52,7 +52,7 @@ export function Dock() {
   }, [])
   return (
     <div className="dock" data-shown={shown} aria-hidden={!shown} inert={!shown}>
-      <Pill href="#oferta" size="lg" cta="dock" className="dock-btn">
+      <Pill href={offer.checkoutUrl} size="lg" cta="dock" className="dock-btn">
         Quero meu guia <span className="pill-price">· R$&nbsp;{offer.price}</span>
       </Pill>
     </div>
