@@ -25,6 +25,15 @@ export const brand = {
   handle: '@jefinhodocortee',
 }
 
+/** Botão de suporte no canto da tela: o mini chat e a conversa que ele abre no WhatsApp. */
+export const support = {
+  /** Só números, com 55 e DDD. */
+  whatsapp: '5521990459736',
+  messages: ['Oi! Ficou com alguma dúvida sobre o guia?', 'Me chama no WhatsApp que eu te ajudo por lá.'],
+  /** Texto que já aparece escrito quando a conversa abre. */
+  prefilled: 'Oi, Jefinho! Vim pelo site e tenho uma dúvida sobre o guia Ressecado Nunca Mais.',
+}
+
 /** "1 página", "12 páginas". */
 
 export type Photo = { src: string; alt: string; w: number; h: number; pos?: string }

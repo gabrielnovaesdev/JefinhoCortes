@@ -5,6 +5,7 @@ import { Header } from './sections/Header'
 import { Intro } from './sections/Intro'
 import { gsap, linesUp, MQ } from './lib/motion'
 import { Hero } from './sections/Hero'
+import { Support } from './sections/Support'
 
 // The page-preview dialog loads only the first time someone asks for it.
 const loadPreview = () => import('./sections/Preview')
@@ -90,6 +91,7 @@ export function App() {
           <Closing />
         </Suspense>
       )}
+      <Support />
       <Cursor />
       <StructuredData />
       {wanted && (
