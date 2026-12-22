@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Cursor } from './components/Cursor'
 import { StructuredData } from './components/StructuredData'
+import { CookieNotice } from './sections/CookieNotice'
 import { Header } from './sections/Header'
 import { Intro } from './sections/Intro'
 import { gsap, linesUp, MQ } from './lib/motion'
@@ -91,6 +92,7 @@ export function App() {
           <Closing />
         </Suspense>
       )}
+      <CookieNotice />
       <Support />
       <Cursor />
       <StructuredData />

@@ -28,6 +28,8 @@ const columns: FooterColumn[] = [
     title: 'Jefinho',
     links: [
       { href: instagram, label: 'Instagram' },
+      { href: '/privacidade/', label: 'Privacidade' },
+      { href: '/privacidade/#cookies', label: 'Escolha de cookies' },
     ],
   },
 ]

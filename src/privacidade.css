@@ -1,0 +1,101 @@
+:root {
+  --bg: #f4f1ec;
+  --text: #16140f;
+  --mute: #5e5950;
+  --line: rgb(22 20 15 / 0.16);
+  --fill: rgb(22 20 15 / 0.08);
+  --focus: #2f63e0;
+}
+html.dark {
+  --bg: #0c0c0d;
+  --text: #f1eee8;
+  --mute: #a5a19a;
+  --line: rgb(255 255 255 / 0.16);
+  --fill: rgb(255 255 255 / 0.1);
+  --focus: #7aa2ff;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-top: 24px;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 28px 20px 96px;
+  font: 17px/1.6 'Funnel Sans Variable', system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  overflow-wrap: break-word;
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+:is(a, button):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 19px;
+  text-decoration: none;
+}
+h1,
+h2 {
+  font-family: 'Funnel Display Variable', 'Funnel Sans Variable', sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+h1 {
+  margin: 56px 0 12px;
+  font-size: clamp(2.3rem, 8vw, 3.6rem);
+}
+h2 {
+  margin: 56px 0 12px;
+  font-size: 1.55rem;
+}
+p,
+ul {
+  margin: 0 0 16px;
+}
+ul {
+  padding-left: 1.2em;
+}
+li {
+  margin-bottom: 8px;
+}
+.date {
+  color: var(--mute);
+}
+.choice {
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+}
+.choice div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+button {
+  min-height: 44px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--fill);
+  cursor: pointer;
+}
+button[aria-pressed='true'] {
+  color: var(--bg);
+  background: var(--text);
+}

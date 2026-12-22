@@ -9,6 +9,6 @@ export default defineConfig({
     cssMinify: true,
     assetsInlineLimit: 0,
     // 404.html is a page of its own: Vercel serves it, with status 404, for any address that does not exist.
-    rollupOptions: { input: { main: 'index.html', notFound: '404.html' } },
+    rollupOptions: { input: { main: 'index.html', notFound: '404.html', privacidade: 'privacidade/index.html' } },
   },
 })

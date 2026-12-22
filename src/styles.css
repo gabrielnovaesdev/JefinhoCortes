@@ -2827,6 +2827,80 @@ button.guide-hit {
   }
 }
 
+/* ─── Cookie notice ──────────────────────────────────────────────────────── */
+/* On the right, over the photos and above the support button: on the left it would cover the hero's
+   price and buy button. It steps aside while the support chat is open. */
+.cookies {
+  position: fixed;
+  right: 20px;
+  bottom: calc(max(20px, env(safe-area-inset-bottom)) + 68px);
+  z-index: 65;
+  width: 380px;
+  padding: 18px;
+  border-radius: 22px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text);
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--line-2), 0 24px 60px -20px rgb(0 0 0 / 0.6);
+  transform-origin: 100% 100%;
+  transition: bottom 0.6s var(--ease);
+  animation: support-in 0.5s var(--ease);
+}
+.cookies p {
+  margin: 0 0 14px;
+}
+.cookies a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cookies div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.cookies button {
+  min-height: 44px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+  background: rgb(var(--ink) / 0.1);
+  cursor: pointer;
+  transition: background 0.3s var(--ease);
+}
+.cookies button:hover {
+  background: rgb(var(--ink) / 0.18);
+}
+.cookies :is(a, button):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+body:has(.support-panel) .cookies {
+  visibility: hidden;
+}
+/* On phones the notice takes the foot of the screen, above the buy button, and the support button
+   waits for the answer. */
+@media (max-width: 960px) {
+  .cookies {
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: auto;
+    max-width: 460px;
+    padding: 14px;
+    font-size: 14px;
+  }
+  body:has(.dock[data-shown='true']) .cookies {
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 70px);
+  }
+  body:has(.cookies) .support {
+    visibility: hidden;
+  }
+}
+
 /* ─── Cursor label ───────────────────────────────────────────────────────── */
 .cursor {
   position: fixed;
