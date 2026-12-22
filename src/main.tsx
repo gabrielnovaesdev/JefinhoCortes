@@ -7,6 +7,7 @@ import '@fontsource-variable/funnel-sans/wght.css'
 import '@fontsource-variable/jetbrains-mono/wght.css'
 import { App } from './App'
 import { inPageLinks, startSmoothScroll } from './lib/motion'
+import { startPixel } from './lib/pixel'
 import './styles.css'
 
 createRoot(document.getElementById('root')!).render(
@@ -20,9 +21,10 @@ createRoot(document.getElementById('root')!).render(
 
 startSmoothScroll()
 inPageLinks()
+startPixel()
 
 // Conversion events: every element with data-cta reports which call to action was used.
-// Hook your analytics here (Meta Pixel, GA4, plataforma de checkout…).
+// Hook other analytics here (GA4…). The Meta Pixel lives in lib/pixel.ts.
 document.addEventListener('click', (e) => {
   const el = (e.target as Element | null)?.closest?.('[data-cta]') as HTMLElement | null
   if (!el) return

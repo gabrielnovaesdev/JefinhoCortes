@@ -25,6 +25,9 @@ export const brand = {
   handle: '@jefinhodocortee',
 }
 
+/** ID do Pixel da Meta (Gerenciador de Eventos). Vazio = pixel desligado. */
+export const metaPixelId = '1166462162411339'
+
 /** Botão de suporte no canto da tela: o mini chat e a conversa que ele abre no WhatsApp. */
 export const support = {
   /** Só números, com 55 e DDD. */
