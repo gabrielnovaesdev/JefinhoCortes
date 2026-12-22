@@ -152,7 +152,7 @@ export function Header() {
             <span aria-hidden />
             <span aria-hidden />
           </button>
-          <Pill href="#oferta" cta="header" icon="arrowUpRight" className="header-cta">
+          <Pill href={offer.checkoutUrl} cta="header" icon="arrowUpRight" className="header-cta">
             Quero meu guia <span className="header-price">· R$&nbsp;{offer.price}</span>
           </Pill>
         </div>

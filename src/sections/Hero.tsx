@@ -127,7 +127,7 @@ export function Hero({ onPreview }: { onPreview: (from?: Element | null) => void
             </span>
           </div>
           <div className="hero-actions">
-            <Pill href="#oferta" size="lg" cta="hero">
+            <Pill href={offer.checkoutUrl} size="lg" cta="hero">
               Quero meu guia
             </Pill>
             <Pill variant="dark" size="lg" icon="eye" onClick={(e) => onPreview(e.currentTarget)} cta="hero-preview">
