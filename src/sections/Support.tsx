@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Icon } from '../components/ui'
-import { photos, support } from '../content'
+import { support } from '../content'
 import { afterIntro, MQ } from '../lib/motion'
 
 const link = `https://wa.me/${support.whatsapp}?text=${encodeURIComponent(support.prefilled)}`
@@ -54,7 +54,7 @@ export function Support() {
         <div ref={panel} id="suporte" className="support-panel" role="dialog" aria-label="Suporte pelo WhatsApp" tabIndex={-1}>
           <div className="support-head">
             <span className="support-face" aria-hidden>
-              <img src={`/media/${photos.jefinho.src}-480.webp`} alt="" width={480} height={640} />
+              <img src={support.photo} alt="" width={176} height={176} />
             </span>
             <p>
               <b>Jefinho</b>

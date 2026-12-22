@@ -29,6 +29,8 @@ export const brand = {
 export const support = {
   /** Só números, com 55 e DDD. */
   whatsapp: '5521990459736',
+  /** Foto quadrada do Jefinho no topo do chat. */
+  photo: '/media/jefinho-suporte.webp',
   messages: ['Oi! Ficou com alguma dúvida sobre o guia?', 'Me chama no WhatsApp que eu te ajudo por lá.'],
   /** Texto que já aparece escrito quando a conversa abre. */
   prefilled: 'Oi, Jefinho! Vim pelo site e tenho uma dúvida sobre o guia Ressecado Nunca Mais.',
