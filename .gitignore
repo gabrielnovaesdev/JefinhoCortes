@@ -16,3 +16,14 @@ assets-src/
 .impeccable/
 .claude/
 PRODUCT.md
+
+# Sistema
+Thumbs.db
+
+# Ferramentas locais (não fazem parte do projeto)
+.agents/
+.claude-flow/
+.swarm/
+CLAUDE.md
+AGENTS.md
+.mcp.json
